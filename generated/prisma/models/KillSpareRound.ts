@@ -29,11 +29,13 @@ export type AggregateKillSpareRound = {
 export type KillSpareRoundAvgAggregateOutputType = {
   id: number | null
   user_id: number | null
+  production_ids: number | null
 }
 
 export type KillSpareRoundSumAggregateOutputType = {
   id: number | null
   user_id: number | null
+  production_ids: number[]
 }
 
 export type KillSpareRoundMinAggregateOutputType = {
@@ -52,6 +54,7 @@ export type KillSpareRoundCountAggregateOutputType = {
   id: number
   user_id: number
   played_at: number
+  production_ids: number
   _all: number
 }
 
@@ -59,11 +62,13 @@ export type KillSpareRoundCountAggregateOutputType = {
 export type KillSpareRoundAvgAggregateInputType = {
   id?: true
   user_id?: true
+  production_ids?: true
 }
 
 export type KillSpareRoundSumAggregateInputType = {
   id?: true
   user_id?: true
+  production_ids?: true
 }
 
 export type KillSpareRoundMinAggregateInputType = {
@@ -82,6 +87,7 @@ export type KillSpareRoundCountAggregateInputType = {
   id?: true
   user_id?: true
   played_at?: true
+  production_ids?: true
   _all?: true
 }
 
@@ -175,6 +181,7 @@ export type KillSpareRoundGroupByOutputType = {
   id: number
   user_id: number
   played_at: Date
+  production_ids: number[]
   _count: KillSpareRoundCountAggregateOutputType | null
   _avg: KillSpareRoundAvgAggregateOutputType | null
   _sum: KillSpareRoundSumAggregateOutputType | null
@@ -204,6 +211,7 @@ export type KillSpareRoundWhereInput = {
   id?: Prisma.IntFilter<"KillSpareRound"> | number
   user_id?: Prisma.IntFilter<"KillSpareRound"> | number
   played_at?: Prisma.DateTimeFilter<"KillSpareRound"> | Date | string
+  production_ids?: Prisma.IntNullableListFilter<"KillSpareRound">
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   votes?: Prisma.KillSpareVoteListRelationFilter
 }
@@ -212,6 +220,7 @@ export type KillSpareRoundOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   played_at?: Prisma.SortOrder
+  production_ids?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   votes?: Prisma.KillSpareVoteOrderByRelationAggregateInput
 }
@@ -223,6 +232,7 @@ export type KillSpareRoundWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.KillSpareRoundWhereInput | Prisma.KillSpareRoundWhereInput[]
   user_id?: Prisma.IntFilter<"KillSpareRound"> | number
   played_at?: Prisma.DateTimeFilter<"KillSpareRound"> | Date | string
+  production_ids?: Prisma.IntNullableListFilter<"KillSpareRound">
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   votes?: Prisma.KillSpareVoteListRelationFilter
 }, "id">
@@ -231,6 +241,7 @@ export type KillSpareRoundOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   played_at?: Prisma.SortOrder
+  production_ids?: Prisma.SortOrder
   _count?: Prisma.KillSpareRoundCountOrderByAggregateInput
   _avg?: Prisma.KillSpareRoundAvgOrderByAggregateInput
   _max?: Prisma.KillSpareRoundMaxOrderByAggregateInput
@@ -245,10 +256,12 @@ export type KillSpareRoundScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"KillSpareRound"> | number
   user_id?: Prisma.IntWithAggregatesFilter<"KillSpareRound"> | number
   played_at?: Prisma.DateTimeWithAggregatesFilter<"KillSpareRound"> | Date | string
+  production_ids?: Prisma.IntNullableListFilter<"KillSpareRound">
 }
 
 export type KillSpareRoundCreateInput = {
   played_at?: Date | string
+  production_ids?: Prisma.KillSpareRoundCreateproduction_idsInput | number[]
   user: Prisma.UserCreateNestedOneWithoutKill_spare_roundsInput
   votes?: Prisma.KillSpareVoteCreateNestedManyWithoutRoundInput
 }
@@ -257,11 +270,13 @@ export type KillSpareRoundUncheckedCreateInput = {
   id?: number
   user_id: number
   played_at?: Date | string
+  production_ids?: Prisma.KillSpareRoundCreateproduction_idsInput | number[]
   votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutRoundInput
 }
 
 export type KillSpareRoundUpdateInput = {
   played_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  production_ids?: Prisma.KillSpareRoundUpdateproduction_idsInput | number[]
   user?: Prisma.UserUpdateOneRequiredWithoutKill_spare_roundsNestedInput
   votes?: Prisma.KillSpareVoteUpdateManyWithoutRoundNestedInput
 }
@@ -270,6 +285,7 @@ export type KillSpareRoundUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   played_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  production_ids?: Prisma.KillSpareRoundUpdateproduction_idsInput | number[]
   votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutRoundNestedInput
 }
 
@@ -277,16 +293,19 @@ export type KillSpareRoundCreateManyInput = {
   id?: number
   user_id: number
   played_at?: Date | string
+  production_ids?: Prisma.KillSpareRoundCreateproduction_idsInput | number[]
 }
 
 export type KillSpareRoundUpdateManyMutationInput = {
   played_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  production_ids?: Prisma.KillSpareRoundUpdateproduction_idsInput | number[]
 }
 
 export type KillSpareRoundUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   played_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  production_ids?: Prisma.KillSpareRoundUpdateproduction_idsInput | number[]
 }
 
 export type KillSpareRoundListRelationFilter = {
@@ -299,15 +318,25 @@ export type KillSpareRoundOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type IntNullableListFilter<$PrismaModel = never> = {
+  equals?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  has?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  hasEvery?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  hasSome?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type KillSpareRoundCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   played_at?: Prisma.SortOrder
+  production_ids?: Prisma.SortOrder
 }
 
 export type KillSpareRoundAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  production_ids?: Prisma.SortOrder
 }
 
 export type KillSpareRoundMaxOrderByAggregateInput = {
@@ -325,6 +354,7 @@ export type KillSpareRoundMinOrderByAggregateInput = {
 export type KillSpareRoundSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  production_ids?: Prisma.SortOrder
 }
 
 export type KillSpareRoundScalarRelationFilter = {
@@ -374,6 +404,15 @@ export type KillSpareRoundUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.KillSpareRoundScalarWhereInput | Prisma.KillSpareRoundScalarWhereInput[]
 }
 
+export type KillSpareRoundCreateproduction_idsInput = {
+  set: number[]
+}
+
+export type KillSpareRoundUpdateproduction_idsInput = {
+  set?: number[]
+  push?: number | number[]
+}
+
 export type KillSpareRoundCreateNestedOneWithoutVotesInput = {
   create?: Prisma.XOR<Prisma.KillSpareRoundCreateWithoutVotesInput, Prisma.KillSpareRoundUncheckedCreateWithoutVotesInput>
   connectOrCreate?: Prisma.KillSpareRoundCreateOrConnectWithoutVotesInput
@@ -390,12 +429,14 @@ export type KillSpareRoundUpdateOneRequiredWithoutVotesNestedInput = {
 
 export type KillSpareRoundCreateWithoutUserInput = {
   played_at?: Date | string
+  production_ids?: Prisma.KillSpareRoundCreateproduction_idsInput | number[]
   votes?: Prisma.KillSpareVoteCreateNestedManyWithoutRoundInput
 }
 
 export type KillSpareRoundUncheckedCreateWithoutUserInput = {
   id?: number
   played_at?: Date | string
+  production_ids?: Prisma.KillSpareRoundCreateproduction_idsInput | number[]
   votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutRoundInput
 }
 
@@ -432,10 +473,12 @@ export type KillSpareRoundScalarWhereInput = {
   id?: Prisma.IntFilter<"KillSpareRound"> | number
   user_id?: Prisma.IntFilter<"KillSpareRound"> | number
   played_at?: Prisma.DateTimeFilter<"KillSpareRound"> | Date | string
+  production_ids?: Prisma.IntNullableListFilter<"KillSpareRound">
 }
 
 export type KillSpareRoundCreateWithoutVotesInput = {
   played_at?: Date | string
+  production_ids?: Prisma.KillSpareRoundCreateproduction_idsInput | number[]
   user: Prisma.UserCreateNestedOneWithoutKill_spare_roundsInput
 }
 
@@ -443,6 +486,7 @@ export type KillSpareRoundUncheckedCreateWithoutVotesInput = {
   id?: number
   user_id: number
   played_at?: Date | string
+  production_ids?: Prisma.KillSpareRoundCreateproduction_idsInput | number[]
 }
 
 export type KillSpareRoundCreateOrConnectWithoutVotesInput = {
@@ -463,6 +507,7 @@ export type KillSpareRoundUpdateToOneWithWhereWithoutVotesInput = {
 
 export type KillSpareRoundUpdateWithoutVotesInput = {
   played_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  production_ids?: Prisma.KillSpareRoundUpdateproduction_idsInput | number[]
   user?: Prisma.UserUpdateOneRequiredWithoutKill_spare_roundsNestedInput
 }
 
@@ -470,27 +515,32 @@ export type KillSpareRoundUncheckedUpdateWithoutVotesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   played_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  production_ids?: Prisma.KillSpareRoundUpdateproduction_idsInput | number[]
 }
 
 export type KillSpareRoundCreateManyUserInput = {
   id?: number
   played_at?: Date | string
+  production_ids?: Prisma.KillSpareRoundCreateproduction_idsInput | number[]
 }
 
 export type KillSpareRoundUpdateWithoutUserInput = {
   played_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  production_ids?: Prisma.KillSpareRoundUpdateproduction_idsInput | number[]
   votes?: Prisma.KillSpareVoteUpdateManyWithoutRoundNestedInput
 }
 
 export type KillSpareRoundUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   played_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  production_ids?: Prisma.KillSpareRoundUpdateproduction_idsInput | number[]
   votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutRoundNestedInput
 }
 
 export type KillSpareRoundUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   played_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  production_ids?: Prisma.KillSpareRoundUpdateproduction_idsInput | number[]
 }
 
 
@@ -528,6 +578,7 @@ export type KillSpareRoundSelect<ExtArgs extends runtime.Types.Extensions.Intern
   id?: boolean
   user_id?: boolean
   played_at?: boolean
+  production_ids?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   votes?: boolean | Prisma.KillSpareRound$votesArgs<ExtArgs>
   _count?: boolean | Prisma.KillSpareRoundCountOutputTypeDefaultArgs<ExtArgs>
@@ -537,6 +588,7 @@ export type KillSpareRoundSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   id?: boolean
   user_id?: boolean
   played_at?: boolean
+  production_ids?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["killSpareRound"]>
 
@@ -544,6 +596,7 @@ export type KillSpareRoundSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   id?: boolean
   user_id?: boolean
   played_at?: boolean
+  production_ids?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["killSpareRound"]>
 
@@ -551,9 +604,10 @@ export type KillSpareRoundSelectScalar = {
   id?: boolean
   user_id?: boolean
   played_at?: boolean
+  production_ids?: boolean
 }
 
-export type KillSpareRoundOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "played_at", ExtArgs["result"]["killSpareRound"]>
+export type KillSpareRoundOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "played_at" | "production_ids", ExtArgs["result"]["killSpareRound"]>
 export type KillSpareRoundInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   votes?: boolean | Prisma.KillSpareRound$votesArgs<ExtArgs>
@@ -576,6 +630,7 @@ export type $KillSpareRoundPayload<ExtArgs extends runtime.Types.Extensions.Inte
     id: number
     user_id: number
     played_at: Date
+    production_ids: number[]
   }, ExtArgs["result"]["killSpareRound"]>
   composites: {}
 }
@@ -1004,6 +1059,7 @@ export interface KillSpareRoundFieldRefs {
   readonly id: Prisma.FieldRef<"KillSpareRound", 'Int'>
   readonly user_id: Prisma.FieldRef<"KillSpareRound", 'Int'>
   readonly played_at: Prisma.FieldRef<"KillSpareRound", 'DateTime'>
+  readonly production_ids: Prisma.FieldRef<"KillSpareRound", 'Int[]'>
 }
     
 

@@ -2500,7 +2500,8 @@ export type ThousandTimesHistoryScalarFieldEnum = (typeof ThousandTimesHistorySc
 export const KillSpareRoundScalarFieldEnum = {
   id: 'id',
   user_id: 'user_id',
-  played_at: 'played_at'
+  played_at: 'played_at',
+  production_ids: 'production_ids'
 } as const
 
 export type KillSpareRoundScalarFieldEnum = (typeof KillSpareRoundScalarFieldEnum)[keyof typeof KillSpareRoundScalarFieldEnum]

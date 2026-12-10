@@ -21,6 +21,7 @@ const NAV_LINKS: NavLink[] = [
   { href: "/diario", labelKey: "diary" },
   { href: "/listas", labelKey: "lists" },
   { href: "/feed", labelKey: "feed" },
+  { href: "/identidad", labelKey: "identity" },
 ];
 
 // ---------------------------------------------------------------------------

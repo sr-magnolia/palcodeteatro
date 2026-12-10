@@ -407,6 +407,8 @@ model KillSpareRound {
   id        Int      @id @default(autoincrement())
   user_id   Int
   played_at DateTime @default(now())
+  // The 4 productions offered in this round (fixed when the round is generated).
+  production_ids Int[] @default([])
 
   user  User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
   votes KillSpareVote[]
