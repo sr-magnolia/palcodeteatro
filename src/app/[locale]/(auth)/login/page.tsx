@@ -71,6 +71,9 @@ export default function LoginPage() {
 
   return (
     <div className="w-full max-w-sm rounded-lg border border-gray-800 bg-palco-dark-2 p-8 shadow-xl">
+      <div className="mb-6 text-center">
+        <p className="text-sm text-gray-400">Red social para amantes del teatro</p>
+      </div>
       <h2 className="mb-6 text-center font-serif text-2xl font-bold text-white">
         Iniciar sesión
       </h2>

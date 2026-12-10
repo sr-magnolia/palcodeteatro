@@ -31,7 +31,7 @@
   - Crear el componente `LanguageSwitcher` en la barra de navegación
   - **Criterio:** cambiar el idioma en la UI conmuta los textos de navegación sin recargar la sesión
 
-- [ ] 5. Implementar el layout base y el sistema de diseño
+- [x] 5. Implementar el layout base y el sistema de diseño
   - Crear el layout principal con barra de navegación (logo, búsqueda, idioma, menú de usuario)
   - Definir las variables de color (dorado, granate, fondos oscuros) en `tailwind.config.ts`
   - Crear los componentes base: `Button`, `Card`, `Badge`, `StarRating`, `RegionTag`
