@@ -486,5 +486,14 @@
     "streakAtRisk": "Log an action this week to keep your streak.",
     "streakEmpty": "Log a performance, review or answer to start your streak.",
     "loadError": "Could not load your daily activity."
+  },
+  "wrapped": {
+    "title": "Palco Wrapped {year}",
+    "hint": "Your year in review: shows, countries, favorite genre and top-rated play.",
+    "generate": "Generate my {year} Wrapped",
+    "generating": "Generating…",
+    "summary": "{plays, plural, one {# show} other {# shows}} in {countries, plural, one {# country} other {# countries}}.",
+    "open": "Open image",
+    "error": "Could not generate your Wrapped."
   }
 }

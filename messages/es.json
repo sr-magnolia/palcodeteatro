@@ -486,5 +486,14 @@
     "streakAtRisk": "Registra una acción esta semana para mantener tu racha.",
     "streakEmpty": "Registra una función, reseña o respuesta para empezar tu racha.",
     "loadError": "No se pudo cargar tu actividad diaria."
+  },
+  "wrapped": {
+    "title": "Palco Wrapped {year}",
+    "hint": "Tu resumen del año: funciones, países, género favorito y mejor valorada.",
+    "generate": "Generar mi Wrapped {year}",
+    "generating": "Generando…",
+    "summary": "{plays, plural, one {# función} other {# funciones}} en {countries, plural, one {# país} other {# países}}.",
+    "open": "Abrir imagen",
+    "error": "No se pudo generar tu Wrapped."
   }
 }

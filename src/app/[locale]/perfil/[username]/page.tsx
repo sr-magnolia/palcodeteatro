@@ -8,6 +8,7 @@ import { StarRating } from "@/components/ui/StarRating";
 import { FollowButton } from "@/components/profile/FollowButton";
 import { Passport } from "@/components/passport/Passport";
 import { RetentionSection } from "@/components/profile/RetentionSection";
+import { WrappedButton } from "@/components/profile/WrappedButton";
 import { fetchApi } from "@/lib/api-server";
 import { pickText } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
@@ -70,6 +71,7 @@ export default async function ProfilePage({
       </header>
 
       <RetentionSection username={profile.user.username} />
+      <WrappedButton username={profile.user.username} />
 
       <section className="mt-10">
         <Passport userId={profile.user.id} />

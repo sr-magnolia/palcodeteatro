@@ -116,7 +116,15 @@ function bodyFor(type: CardType, m: CardMetadata): Body {
       return {
         eyebrow: `PALCO WRAPPED ${m.year}`,
         title: `${m.total_plays} funciones`,
-        lines: [m.top_production, m.top_theater, m.top_city].filter((v): v is string => !!v),
+        lines: [
+          m.countries ? `${m.countries} ${m.countries === "1" ? "país" : "países"}` : undefined,
+          m.top_genre ? `Género favorito: ${m.top_genre}` : undefined,
+          m.top_production
+            ? `Mejor valorada: ${m.top_production}${m.top_score ? ` ★ ${m.top_score}` : ""}`
+            : undefined,
+          m.top_theater,
+          m.top_city,
+        ].filter((v): v is string => !!v),
       };
     case "playbill":
       return {
