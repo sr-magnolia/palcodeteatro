@@ -9,6 +9,7 @@ import { FollowButton } from "@/components/profile/FollowButton";
 import { fetchApi } from "@/lib/api-server";
 import { pickText } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
+import { GENRES } from "@/lib/onboarding-constants";
 import type { CountItem, Profile, ProfileProduction } from "@/lib/profile";
 
 function StatList({ title, items }: { title: string; items: CountItem[] }) {
@@ -39,6 +40,7 @@ export default async function ProfilePage({
   if (!profile) notFound();
 
   const t = await getTranslations("profile");
+  const tOnboarding = await getTranslations("onboarding");
   const title = (p: ProfileProduction) => pickText(p.title_es, p.title_en, locale).text ?? "";
   const productionLink = (p: ProfileProduction) => (
     <Link href={`/producciones/${p.id}`} className="text-white hover:text-palco-gold">
@@ -46,7 +48,7 @@ export default async function ProfilePage({
     </Link>
   );
 
-  const { stats, progress } = profile;
+  const { stats, progress, tastes } = profile;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
@@ -64,6 +66,23 @@ export default async function ProfilePage({
         </div>
         <FollowButton username={profile.user.username} />
       </header>
+
+      {(tastes.genres.length > 0 || tastes.region || tastes.city) && (
+        <section className="mt-6" aria-label={t("tastesTitle")}>
+          <div className="flex flex-wrap items-center gap-2">
+            {tastes.genres.map((g) => {
+              const genre = GENRES.find((x) => x.value === g);
+              return (
+                <Badge key={g} variant="outline">
+                  {genre ? tOnboarding(`genres.${genre.key}`) : g}
+                </Badge>
+              );
+            })}
+            {tastes.region && <RegionTag region={tastes.region} />}
+            {tastes.city && <span className="text-sm text-gray-400">{tastes.city}</span>}
+          </div>
+        </section>
+      )}
 
       <section className="mt-8 grid gap-4 sm:grid-cols-2">
         <Card>
@@ -188,12 +207,14 @@ export default async function ProfilePage({
           <ul className="grid gap-3 sm:grid-cols-2">
             {profile.lists.map((l) => (
               <li key={l.id}>
-                <Card>
-                  <p className="font-medium text-white">{l.name}</p>
-                  <p className="text-sm text-gray-500">
-                    {t("itemsCount", { count: l.item_count })}
-                  </p>
-                </Card>
+                <Link href={`/listas/${l.id}`} className="block">
+                  <Card className="transition-colors hover:border-palco-gold/50">
+                    <p className="font-medium text-white">{l.name}</p>
+                    <p className="text-sm text-gray-500">
+                      {t("itemsCount", { count: l.item_count })}
+                    </p>
+                  </Card>
+                </Link>
               </li>
             ))}
           </ul>

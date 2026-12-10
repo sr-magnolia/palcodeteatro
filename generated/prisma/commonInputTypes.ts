@@ -250,6 +250,13 @@ export type EnumReviewLanguageFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumReviewLanguageFilter<$PrismaModel> | $Enums.ReviewLanguage
 }
 
+export type EnumRegionTagNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.RegionTag | Prisma.EnumRegionTagFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel> | $Enums.RegionTag | null
+}
+
 export type EnumUiLanguageWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.UiLanguage | Prisma.EnumUiLanguageFieldRefInput<$PrismaModel>
   in?: $Enums.UiLanguage[] | Prisma.ListEnumUiLanguageFieldRefInput<$PrismaModel>
@@ -270,6 +277,16 @@ export type EnumReviewLanguageWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumReviewLanguageFilter<$PrismaModel>
 }
 
+export type EnumRegionTagNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RegionTag | Prisma.EnumRegionTagFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumRegionTagNullableWithAggregatesFilter<$PrismaModel> | $Enums.RegionTag | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel>
+}
+
 export type EnumUserRoleTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.UserRoleType | Prisma.EnumUserRoleTypeFieldRefInput<$PrismaModel>
   in?: $Enums.UserRoleType[] | Prisma.ListEnumUserRoleTypeFieldRefInput<$PrismaModel>
@@ -285,23 +302,6 @@ export type EnumUserRoleTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumUserRoleTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumUserRoleTypeFilter<$PrismaModel>
-}
-
-export type EnumRegionTagNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.RegionTag | Prisma.EnumRegionTagFieldRefInput<$PrismaModel> | null
-  in?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel> | $Enums.RegionTag | null
-}
-
-export type EnumRegionTagNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.RegionTag | Prisma.EnumRegionTagFieldRefInput<$PrismaModel> | null
-  in?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumRegionTagNullableWithAggregatesFilter<$PrismaModel> | $Enums.RegionTag | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel>
 }
 
 export type DecimalNullableFilter<$PrismaModel = never> = {
@@ -631,6 +631,13 @@ export type NestedEnumReviewLanguageFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumReviewLanguageFilter<$PrismaModel> | $Enums.ReviewLanguage
 }
 
+export type NestedEnumRegionTagNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.RegionTag | Prisma.EnumRegionTagFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel> | $Enums.RegionTag | null
+}
+
 export type NestedEnumUiLanguageWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.UiLanguage | Prisma.EnumUiLanguageFieldRefInput<$PrismaModel>
   in?: $Enums.UiLanguage[] | Prisma.ListEnumUiLanguageFieldRefInput<$PrismaModel>
@@ -651,6 +658,16 @@ export type NestedEnumReviewLanguageWithAggregatesFilter<$PrismaModel = never> =
   _max?: Prisma.NestedEnumReviewLanguageFilter<$PrismaModel>
 }
 
+export type NestedEnumRegionTagNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RegionTag | Prisma.EnumRegionTagFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumRegionTagNullableWithAggregatesFilter<$PrismaModel> | $Enums.RegionTag | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel>
+}
+
 export type NestedEnumUserRoleTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.UserRoleType | Prisma.EnumUserRoleTypeFieldRefInput<$PrismaModel>
   in?: $Enums.UserRoleType[] | Prisma.ListEnumUserRoleTypeFieldRefInput<$PrismaModel>
@@ -666,23 +683,6 @@ export type NestedEnumUserRoleTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumUserRoleTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumUserRoleTypeFilter<$PrismaModel>
-}
-
-export type NestedEnumRegionTagNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.RegionTag | Prisma.EnumRegionTagFieldRefInput<$PrismaModel> | null
-  in?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel> | $Enums.RegionTag | null
-}
-
-export type NestedEnumRegionTagNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.RegionTag | Prisma.EnumRegionTagFieldRefInput<$PrismaModel> | null
-  in?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.RegionTag[] | Prisma.ListEnumRegionTagFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumRegionTagNullableWithAggregatesFilter<$PrismaModel> | $Enums.RegionTag | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumRegionTagNullableFilter<$PrismaModel>
 }
 
 export type NestedDecimalNullableFilter<$PrismaModel = never> = {

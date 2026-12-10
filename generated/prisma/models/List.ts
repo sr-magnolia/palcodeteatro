@@ -440,10 +440,6 @@ export type ListUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.ListScalarWhereInput | Prisma.ListScalarWhereInput[]
 }
 
-export type NullableEnumRegionTagFieldUpdateOperationsInput = {
-  set?: $Enums.RegionTag | null
-}
-
 export type ListCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.ListCreateWithoutItemsInput, Prisma.ListUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.ListCreateOrConnectWithoutItemsInput

@@ -44,6 +44,9 @@ export type UserMinAggregateOutputType = {
   ui_language: $Enums.UiLanguage | null
   review_language: $Enums.ReviewLanguage | null
   allow_actor_tracking: boolean | null
+  main_region: $Enums.RegionTag | null
+  home_city: string | null
+  onboarding_completed_at: Date | null
   created_at: Date | null
 }
 
@@ -57,6 +60,9 @@ export type UserMaxAggregateOutputType = {
   ui_language: $Enums.UiLanguage | null
   review_language: $Enums.ReviewLanguage | null
   allow_actor_tracking: boolean | null
+  main_region: $Enums.RegionTag | null
+  home_city: string | null
+  onboarding_completed_at: Date | null
   created_at: Date | null
 }
 
@@ -70,6 +76,10 @@ export type UserCountAggregateOutputType = {
   ui_language: number
   review_language: number
   allow_actor_tracking: number
+  favorite_genres: number
+  main_region: number
+  home_city: number
+  onboarding_completed_at: number
   created_at: number
   _all: number
 }
@@ -93,6 +103,9 @@ export type UserMinAggregateInputType = {
   ui_language?: true
   review_language?: true
   allow_actor_tracking?: true
+  main_region?: true
+  home_city?: true
+  onboarding_completed_at?: true
   created_at?: true
 }
 
@@ -106,6 +119,9 @@ export type UserMaxAggregateInputType = {
   ui_language?: true
   review_language?: true
   allow_actor_tracking?: true
+  main_region?: true
+  home_city?: true
+  onboarding_completed_at?: true
   created_at?: true
 }
 
@@ -119,6 +135,10 @@ export type UserCountAggregateInputType = {
   ui_language?: true
   review_language?: true
   allow_actor_tracking?: true
+  favorite_genres?: true
+  main_region?: true
+  home_city?: true
+  onboarding_completed_at?: true
   created_at?: true
   _all?: true
 }
@@ -219,6 +239,10 @@ export type UserGroupByOutputType = {
   ui_language: $Enums.UiLanguage
   review_language: $Enums.ReviewLanguage
   allow_actor_tracking: boolean
+  favorite_genres: string[]
+  main_region: $Enums.RegionTag | null
+  home_city: string | null
+  onboarding_completed_at: Date | null
   created_at: Date
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
@@ -255,6 +279,10 @@ export type UserWhereInput = {
   ui_language?: Prisma.EnumUiLanguageFilter<"User"> | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFilter<"User"> | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFilter<"User"> | boolean
+  favorite_genres?: Prisma.StringNullableListFilter<"User">
+  main_region?: Prisma.EnumRegionTagNullableFilter<"User"> | $Enums.RegionTag | null
+  home_city?: Prisma.StringNullableFilter<"User"> | string | null
+  onboarding_completed_at?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   roles?: Prisma.UserRoleListRelationFilter
   verified_roles?: Prisma.UserRoleListRelationFilter
@@ -273,6 +301,10 @@ export type UserOrderByWithRelationInput = {
   ui_language?: Prisma.SortOrder
   review_language?: Prisma.SortOrder
   allow_actor_tracking?: Prisma.SortOrder
+  favorite_genres?: Prisma.SortOrder
+  main_region?: Prisma.SortOrderInput | Prisma.SortOrder
+  home_city?: Prisma.SortOrderInput | Prisma.SortOrder
+  onboarding_completed_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   roles?: Prisma.UserRoleOrderByRelationAggregateInput
   verified_roles?: Prisma.UserRoleOrderByRelationAggregateInput
@@ -294,6 +326,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   ui_language?: Prisma.EnumUiLanguageFilter<"User"> | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFilter<"User"> | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFilter<"User"> | boolean
+  favorite_genres?: Prisma.StringNullableListFilter<"User">
+  main_region?: Prisma.EnumRegionTagNullableFilter<"User"> | $Enums.RegionTag | null
+  home_city?: Prisma.StringNullableFilter<"User"> | string | null
+  onboarding_completed_at?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   roles?: Prisma.UserRoleListRelationFilter
   verified_roles?: Prisma.UserRoleListRelationFilter
@@ -312,6 +348,10 @@ export type UserOrderByWithAggregationInput = {
   ui_language?: Prisma.SortOrder
   review_language?: Prisma.SortOrder
   allow_actor_tracking?: Prisma.SortOrder
+  favorite_genres?: Prisma.SortOrder
+  main_region?: Prisma.SortOrderInput | Prisma.SortOrder
+  home_city?: Prisma.SortOrderInput | Prisma.SortOrder
+  onboarding_completed_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
@@ -333,6 +373,10 @@ export type UserScalarWhereWithAggregatesInput = {
   ui_language?: Prisma.EnumUiLanguageWithAggregatesFilter<"User"> | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageWithAggregatesFilter<"User"> | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  favorite_genres?: Prisma.StringNullableListFilter<"User">
+  main_region?: Prisma.EnumRegionTagNullableWithAggregatesFilter<"User"> | $Enums.RegionTag | null
+  home_city?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  onboarding_completed_at?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
 
@@ -345,6 +389,10 @@ export type UserCreateInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
@@ -363,6 +411,10 @@ export type UserUncheckedCreateInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
@@ -380,6 +432,10 @@ export type UserUpdateInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
@@ -398,6 +454,10 @@ export type UserUncheckedUpdateInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
@@ -416,6 +476,10 @@ export type UserCreateManyInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
 }
 
@@ -428,6 +492,10 @@ export type UserUpdateManyMutationInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -441,7 +509,19 @@ export type UserUncheckedUpdateManyInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -454,6 +534,10 @@ export type UserCountOrderByAggregateInput = {
   ui_language?: Prisma.SortOrder
   review_language?: Prisma.SortOrder
   allow_actor_tracking?: Prisma.SortOrder
+  favorite_genres?: Prisma.SortOrder
+  main_region?: Prisma.SortOrder
+  home_city?: Prisma.SortOrder
+  onboarding_completed_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -471,6 +555,9 @@ export type UserMaxOrderByAggregateInput = {
   ui_language?: Prisma.SortOrder
   review_language?: Prisma.SortOrder
   allow_actor_tracking?: Prisma.SortOrder
+  main_region?: Prisma.SortOrder
+  home_city?: Prisma.SortOrder
+  onboarding_completed_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -484,6 +571,9 @@ export type UserMinOrderByAggregateInput = {
   ui_language?: Prisma.SortOrder
   review_language?: Prisma.SortOrder
   allow_actor_tracking?: Prisma.SortOrder
+  main_region?: Prisma.SortOrder
+  home_city?: Prisma.SortOrder
+  onboarding_completed_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -501,12 +591,25 @@ export type UserNullableScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput | null
 }
 
+export type UserCreatefavorite_genresInput = {
+  set: string[]
+}
+
 export type EnumUiLanguageFieldUpdateOperationsInput = {
   set?: $Enums.UiLanguage
 }
 
 export type EnumReviewLanguageFieldUpdateOperationsInput = {
   set?: $Enums.ReviewLanguage
+}
+
+export type UserUpdatefavorite_genresInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type NullableEnumRegionTagFieldUpdateOperationsInput = {
+  set?: $Enums.RegionTag | null
 }
 
 export type UserCreateNestedOneWithoutRolesInput = {
@@ -590,6 +693,10 @@ export type UserCreateWithoutRolesInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
@@ -607,6 +714,10 @@ export type UserUncheckedCreateWithoutRolesInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
@@ -628,6 +739,10 @@ export type UserCreateWithoutVerified_rolesInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
@@ -645,6 +760,10 @@ export type UserUncheckedCreateWithoutVerified_rolesInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
@@ -677,6 +796,10 @@ export type UserUpdateWithoutRolesInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
@@ -694,6 +817,10 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
@@ -721,6 +848,10 @@ export type UserUpdateWithoutVerified_rolesInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
@@ -738,6 +869,10 @@ export type UserUncheckedUpdateWithoutVerified_rolesInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
@@ -754,6 +889,10 @@ export type UserCreateWithoutFollowingInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
@@ -771,6 +910,10 @@ export type UserUncheckedCreateWithoutFollowingInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
@@ -792,6 +935,10 @@ export type UserCreateWithoutFollowersInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
@@ -809,6 +956,10 @@ export type UserUncheckedCreateWithoutFollowersInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
@@ -841,6 +992,10 @@ export type UserUpdateWithoutFollowingInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
@@ -858,6 +1013,10 @@ export type UserUncheckedUpdateWithoutFollowingInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
@@ -885,6 +1044,10 @@ export type UserUpdateWithoutFollowersInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
@@ -902,6 +1065,10 @@ export type UserUncheckedUpdateWithoutFollowersInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
@@ -918,6 +1085,10 @@ export type UserCreateWithoutListsInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
@@ -935,6 +1106,10 @@ export type UserUncheckedCreateWithoutListsInput = {
   ui_language?: $Enums.UiLanguage
   review_language?: $Enums.ReviewLanguage
   allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
   created_at?: Date | string
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
@@ -967,6 +1142,10 @@ export type UserUpdateWithoutListsInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
@@ -984,6 +1163,10 @@ export type UserUncheckedUpdateWithoutListsInput = {
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
   allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
@@ -1068,6 +1251,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   ui_language?: boolean
   review_language?: boolean
   allow_actor_tracking?: boolean
+  favorite_genres?: boolean
+  main_region?: boolean
+  home_city?: boolean
+  onboarding_completed_at?: boolean
   created_at?: boolean
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   verified_roles?: boolean | Prisma.User$verified_rolesArgs<ExtArgs>
@@ -1087,6 +1274,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   ui_language?: boolean
   review_language?: boolean
   allow_actor_tracking?: boolean
+  favorite_genres?: boolean
+  main_region?: boolean
+  home_city?: boolean
+  onboarding_completed_at?: boolean
   created_at?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -1100,6 +1291,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   ui_language?: boolean
   review_language?: boolean
   allow_actor_tracking?: boolean
+  favorite_genres?: boolean
+  main_region?: boolean
+  home_city?: boolean
+  onboarding_completed_at?: boolean
   created_at?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -1113,10 +1308,14 @@ export type UserSelectScalar = {
   ui_language?: boolean
   review_language?: boolean
   allow_actor_tracking?: boolean
+  favorite_genres?: boolean
+  main_region?: boolean
+  home_city?: boolean
+  onboarding_completed_at?: boolean
   created_at?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cognito_sub" | "email" | "display_name" | "username" | "origin_country" | "ui_language" | "review_language" | "allow_actor_tracking" | "created_at", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cognito_sub" | "email" | "display_name" | "username" | "origin_country" | "ui_language" | "review_language" | "allow_actor_tracking" | "favorite_genres" | "main_region" | "home_city" | "onboarding_completed_at" | "created_at", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   verified_roles?: boolean | Prisma.User$verified_rolesArgs<ExtArgs>
@@ -1147,6 +1346,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     ui_language: $Enums.UiLanguage
     review_language: $Enums.ReviewLanguage
     allow_actor_tracking: boolean
+    favorite_genres: string[]
+    main_region: $Enums.RegionTag | null
+    home_city: string | null
+    onboarding_completed_at: Date | null
     created_at: Date
   }, ExtArgs["result"]["user"]>
   composites: {}
@@ -1585,6 +1788,10 @@ export interface UserFieldRefs {
   readonly ui_language: Prisma.FieldRef<"User", 'UiLanguage'>
   readonly review_language: Prisma.FieldRef<"User", 'ReviewLanguage'>
   readonly allow_actor_tracking: Prisma.FieldRef<"User", 'Boolean'>
+  readonly favorite_genres: Prisma.FieldRef<"User", 'String[]'>
+  readonly main_region: Prisma.FieldRef<"User", 'RegionTag'>
+  readonly home_city: Prisma.FieldRef<"User", 'String'>
+  readonly onboarding_completed_at: Prisma.FieldRef<"User", 'DateTime'>
   readonly created_at: Prisma.FieldRef<"User", 'DateTime'>
 }
     

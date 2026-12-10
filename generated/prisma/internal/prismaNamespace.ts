@@ -1663,6 +1663,10 @@ export const UserScalarFieldEnum = {
   ui_language: 'ui_language',
   review_language: 'review_language',
   allow_actor_tracking: 'allow_actor_tracking',
+  favorite_genres: 'favorite_genres',
+  main_region: 'main_region',
+  home_city: 'home_city',
+  onboarding_completed_at: 'onboarding_completed_at',
   created_at: 'created_at'
 } as const
 
@@ -1899,20 +1903,6 @@ export type ListEnumReviewLanguageFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
- * Reference to a field of type 'UserRoleType'
- */
-export type EnumUserRoleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRoleType'>
-    
-
-
-/**
- * Reference to a field of type 'UserRoleType[]'
- */
-export type ListEnumUserRoleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRoleType[]'>
-    
-
-
-/**
  * Reference to a field of type 'RegionTag'
  */
 export type EnumRegionTagFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RegionTag'>
@@ -1923,6 +1913,20 @@ export type EnumRegionTagFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'RegionTag[]'
  */
 export type ListEnumRegionTagFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RegionTag[]'>
+    
+
+
+/**
+ * Reference to a field of type 'UserRoleType'
+ */
+export type EnumUserRoleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRoleType'>
+    
+
+
+/**
+ * Reference to a field of type 'UserRoleType[]'
+ */
+export type ListEnumUserRoleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRoleType[]'>
     
 
 

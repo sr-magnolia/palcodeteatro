@@ -17,7 +17,15 @@ const DIARY_FIELDS = [
   "private_note",
 ] as const;
 
-export function validateDiaryEntry(body: Record<string, unknown>, partial: boolean) {
+/**
+ * `simplified` is the onboarding history-import mode (Requirement 2.3): the
+ * theater and the seat section are both optional.
+ */
+export function validateDiaryEntry(
+  body: Record<string, unknown>,
+  partial: boolean,
+  opts: { simplified?: boolean } = {},
+) {
   rejectUnknownKeys(body, DIARY_FIELDS);
   const req = !partial;
 
@@ -38,7 +46,7 @@ export function validateDiaryEntry(body: Record<string, unknown>, partial: boole
     private_note: str(body, "private_note", { max: 5000, nullable: true }),
   });
 
-  if (req && data.theater_id == null && data.seat_section == null) {
+  if (req && !opts.simplified && data.theater_id == null && data.seat_section == null) {
     throw new HttpError(400, `Either "theater_id" or "seat_section" is required.`);
   }
   return data;

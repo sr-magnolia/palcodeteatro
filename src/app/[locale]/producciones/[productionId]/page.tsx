@@ -15,6 +15,7 @@ import {
   type ProductionDetail,
 } from "@/lib/catalog";
 import { formatRunDates } from "@/lib/format";
+import { AddToListButton } from "@/components/lists/AddToListButton";
 import { ProductionReviews } from "@/components/reviews/ProductionReviews";
 
 const ROLE_ORDER: CastMember["role"][] = ["actor", "director", "playwright", "designer"];
@@ -81,6 +82,9 @@ export default async function ProductionPage({
               ? `${production.rating.average.toFixed(1)} (${production.rating.count})`
               : tc("unrated")}
           </span>
+        </div>
+        <div className="mt-4">
+          <AddToListButton productionId={production.id} />
         </div>
       </header>
 

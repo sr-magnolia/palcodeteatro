@@ -167,6 +167,10 @@ export const UserScalarFieldEnum = {
   ui_language: 'ui_language',
   review_language: 'review_language',
   allow_actor_tracking: 'allow_actor_tracking',
+  favorite_genres: 'favorite_genres',
+  main_region: 'main_region',
+  home_city: 'home_city',
+  onboarding_completed_at: 'onboarding_completed_at',
   created_at: 'created_at'
 } as const
 

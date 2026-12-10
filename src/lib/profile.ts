@@ -22,6 +22,8 @@ export type ProfileProduction = {
 
 export type Profile = {
   user: { username: string; display_name: string; created_at: string };
+  /** Taste preferences captured during onboarding (public). */
+  tastes: { genres: string[]; region: "mx" | "us" | "intl" | null; city: string | null };
   followers: number;
   following: number;
   viewed: {
@@ -94,6 +96,9 @@ export async function getProfile(user: {
   username: string;
   display_name: string;
   created_at: Date;
+  favorite_genres?: string[];
+  main_region?: "mx" | "us" | "intl" | null;
+  home_city?: string | null;
 }): Promise<Profile> {
   const sub = user.cognito_sub;
 
@@ -157,6 +162,11 @@ export async function getProfile(user: {
       username: user.username,
       display_name: user.display_name,
       created_at: user.created_at.toISOString(),
+    },
+    tastes: {
+      genres: user.favorite_genres ?? [],
+      region: user.main_region ?? null,
+      city: user.home_city ?? null,
     },
     followers,
     following,

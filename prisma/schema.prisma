@@ -164,6 +164,12 @@ model User {
   review_language      ReviewLanguage @default(es)
   // Opt-in: actors only see audience data of users who enable this.
   allow_actor_tracking Boolean        @default(false)
+  // Onboarding taste wizard (Requirement 10): favourite genres (Play.genre values),
+  // main region and home city (used to suggest productions nearby).
+  favorite_genres      String[]       @default([])
+  main_region          RegionTag?
+  home_city            String?
+  onboarding_completed_at DateTime?
   created_at           DateTime       @default(now())
 
   roles          UserRole[] @relation("UserRoleUser")
