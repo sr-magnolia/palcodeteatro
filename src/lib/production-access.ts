@@ -1,0 +1,48 @@
+/**
+ * Access control and reference checks for production write endpoints.
+ */
+
+import { AuthError, requireAuth, type CognitoUser } from "@/lib/auth";
+import { HttpError } from "@/lib/api";
+import { prisma } from "@/lib/prisma";
+
+/**
+ * Allows `admin` and `producer` groups. The `producer` Cognito group is only
+ * granted after an admin verifies the role (task 29), so group membership is
+ * the "verified producer" check. Others get 403.
+ */
+export async function requireProductionWriter(
+  request: Request,
+): Promise<{ user: CognitoUser; isAdmin: boolean }> {
+  const user = await requireAuth(request);
+  const isAdmin = user.groups.includes("admin");
+  if (!isAdmin && !user.groups.includes("producer")) {
+    throw new AuthError(
+      403,
+      `Access denied. Required role: "admin" or verified "producer". Your roles: ${user.groups.join(", ") || "none"}.`,
+    );
+  }
+  return { user, isAdmin };
+}
+
+/** Throws 400 if a referenced play/company/theater does not exist. */
+export async function assertReferencesExist(data: {
+  play_id?: number;
+  company_id?: number | null;
+  theater_id?: number | null;
+}) {
+  const [play, company, theater] = await Promise.all([
+    data.play_id !== undefined
+      ? prisma.play.findUnique({ where: { id: data.play_id }, select: { id: true } })
+      : true,
+    data.company_id
+      ? prisma.company.findUnique({ where: { id: data.company_id }, select: { id: true } })
+      : true,
+    data.theater_id
+      ? prisma.theater.findUnique({ where: { id: data.theater_id }, select: { id: true } })
+      : true,
+  ]);
+  if (!play) throw new HttpError(400, `"play_id" does not reference an existing play.`);
+  if (!company) throw new HttpError(400, `"company_id" does not reference an existing company.`);
+  if (!theater) throw new HttpError(400, `"theater_id" does not reference an existing theater.`);
+}

@@ -51,6 +51,8 @@ export type ProductionMinAggregateOutputType = {
   end_date: Date | null
   language: string | null
   created_at: Date | null
+  approval_status: $Enums.ApprovalStatus | null
+  created_by_sub: string | null
 }
 
 export type ProductionMaxAggregateOutputType = {
@@ -64,6 +66,8 @@ export type ProductionMaxAggregateOutputType = {
   end_date: Date | null
   language: string | null
   created_at: Date | null
+  approval_status: $Enums.ApprovalStatus | null
+  created_by_sub: string | null
 }
 
 export type ProductionCountAggregateOutputType = {
@@ -77,6 +81,8 @@ export type ProductionCountAggregateOutputType = {
   end_date: number
   language: number
   created_at: number
+  approval_status: number
+  created_by_sub: number
   _all: number
 }
 
@@ -106,6 +112,8 @@ export type ProductionMinAggregateInputType = {
   end_date?: true
   language?: true
   created_at?: true
+  approval_status?: true
+  created_by_sub?: true
 }
 
 export type ProductionMaxAggregateInputType = {
@@ -119,6 +127,8 @@ export type ProductionMaxAggregateInputType = {
   end_date?: true
   language?: true
   created_at?: true
+  approval_status?: true
+  created_by_sub?: true
 }
 
 export type ProductionCountAggregateInputType = {
@@ -132,6 +142,8 @@ export type ProductionCountAggregateInputType = {
   end_date?: true
   language?: true
   created_at?: true
+  approval_status?: true
+  created_by_sub?: true
   _all?: true
 }
 
@@ -232,6 +244,8 @@ export type ProductionGroupByOutputType = {
   end_date: Date | null
   language: string
   created_at: Date
+  approval_status: $Enums.ApprovalStatus
+  created_by_sub: string | null
   _count: ProductionCountAggregateOutputType | null
   _avg: ProductionAvgAggregateOutputType | null
   _sum: ProductionSumAggregateOutputType | null
@@ -268,6 +282,8 @@ export type ProductionWhereInput = {
   end_date?: Prisma.DateTimeNullableFilter<"Production"> | Date | string | null
   language?: Prisma.StringFilter<"Production"> | string
   created_at?: Prisma.DateTimeFilter<"Production"> | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFilter<"Production"> | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.StringNullableFilter<"Production"> | string | null
   play?: Prisma.XOR<Prisma.PlayScalarRelationFilter, Prisma.PlayWhereInput>
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   theater?: Prisma.XOR<Prisma.TheaterNullableScalarRelationFilter, Prisma.TheaterWhereInput> | null
@@ -285,6 +301,8 @@ export type ProductionOrderByWithRelationInput = {
   end_date?: Prisma.SortOrderInput | Prisma.SortOrder
   language?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  approval_status?: Prisma.SortOrder
+  created_by_sub?: Prisma.SortOrderInput | Prisma.SortOrder
   play?: Prisma.PlayOrderByWithRelationInput
   company?: Prisma.CompanyOrderByWithRelationInput
   theater?: Prisma.TheaterOrderByWithRelationInput
@@ -305,6 +323,8 @@ export type ProductionWhereUniqueInput = Prisma.AtLeast<{
   end_date?: Prisma.DateTimeNullableFilter<"Production"> | Date | string | null
   language?: Prisma.StringFilter<"Production"> | string
   created_at?: Prisma.DateTimeFilter<"Production"> | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFilter<"Production"> | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.StringNullableFilter<"Production"> | string | null
   play?: Prisma.XOR<Prisma.PlayScalarRelationFilter, Prisma.PlayWhereInput>
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   theater?: Prisma.XOR<Prisma.TheaterNullableScalarRelationFilter, Prisma.TheaterWhereInput> | null
@@ -322,6 +342,8 @@ export type ProductionOrderByWithAggregationInput = {
   end_date?: Prisma.SortOrderInput | Prisma.SortOrder
   language?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  approval_status?: Prisma.SortOrder
+  created_by_sub?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProductionCountOrderByAggregateInput
   _avg?: Prisma.ProductionAvgOrderByAggregateInput
   _max?: Prisma.ProductionMaxOrderByAggregateInput
@@ -343,6 +365,8 @@ export type ProductionScalarWhereWithAggregatesInput = {
   end_date?: Prisma.DateTimeNullableWithAggregatesFilter<"Production"> | Date | string | null
   language?: Prisma.StringWithAggregatesFilter<"Production"> | string
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Production"> | Date | string
+  approval_status?: Prisma.EnumApprovalStatusWithAggregatesFilter<"Production"> | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.StringNullableWithAggregatesFilter<"Production"> | string | null
 }
 
 export type ProductionCreateInput = {
@@ -352,6 +376,8 @@ export type ProductionCreateInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -369,6 +395,8 @@ export type ProductionUncheckedCreateInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
 }
 
@@ -379,6 +407,8 @@ export type ProductionUpdateInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -396,6 +426,8 @@ export type ProductionUncheckedUpdateInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
 }
 
@@ -410,6 +442,8 @@ export type ProductionCreateManyInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
 }
 
 export type ProductionUpdateManyMutationInput = {
@@ -419,6 +453,8 @@ export type ProductionUpdateManyMutationInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProductionUncheckedUpdateManyInput = {
@@ -432,6 +468,8 @@ export type ProductionUncheckedUpdateManyInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProductionListRelationFilter = {
@@ -455,6 +493,8 @@ export type ProductionCountOrderByAggregateInput = {
   end_date?: Prisma.SortOrder
   language?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  approval_status?: Prisma.SortOrder
+  created_by_sub?: Prisma.SortOrder
 }
 
 export type ProductionAvgOrderByAggregateInput = {
@@ -475,6 +515,8 @@ export type ProductionMaxOrderByAggregateInput = {
   end_date?: Prisma.SortOrder
   language?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  approval_status?: Prisma.SortOrder
+  created_by_sub?: Prisma.SortOrder
 }
 
 export type ProductionMinOrderByAggregateInput = {
@@ -488,6 +530,8 @@ export type ProductionMinOrderByAggregateInput = {
   end_date?: Prisma.SortOrder
   language?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  approval_status?: Prisma.SortOrder
+  created_by_sub?: Prisma.SortOrder
 }
 
 export type ProductionSumOrderByAggregateInput = {
@@ -632,6 +676,10 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type EnumApprovalStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ApprovalStatus
+}
+
 export type ProductionCreateNestedOneWithoutPersonsInput = {
   create?: Prisma.XOR<Prisma.ProductionCreateWithoutPersonsInput, Prisma.ProductionUncheckedCreateWithoutPersonsInput>
   connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutPersonsInput
@@ -653,6 +701,8 @@ export type ProductionCreateWithoutPlayInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
   company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
@@ -668,6 +718,8 @@ export type ProductionUncheckedCreateWithoutPlayInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
 }
 
@@ -711,6 +763,8 @@ export type ProductionScalarWhereInput = {
   end_date?: Prisma.DateTimeNullableFilter<"Production"> | Date | string | null
   language?: Prisma.StringFilter<"Production"> | string
   created_at?: Prisma.DateTimeFilter<"Production"> | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFilter<"Production"> | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.StringNullableFilter<"Production"> | string | null
 }
 
 export type ProductionCreateWithoutTheaterInput = {
@@ -720,6 +774,8 @@ export type ProductionCreateWithoutTheaterInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
@@ -735,6 +791,8 @@ export type ProductionUncheckedCreateWithoutTheaterInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
 }
 
@@ -771,6 +829,8 @@ export type ProductionCreateWithoutCompanyInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
@@ -786,6 +846,8 @@ export type ProductionUncheckedCreateWithoutCompanyInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
 }
 
@@ -822,6 +884,8 @@ export type ProductionCreateWithoutPersonsInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -838,6 +902,8 @@ export type ProductionUncheckedCreateWithoutPersonsInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
 }
 
 export type ProductionCreateOrConnectWithoutPersonsInput = {
@@ -863,6 +929,8 @@ export type ProductionUpdateWithoutPersonsInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -879,6 +947,8 @@ export type ProductionUncheckedUpdateWithoutPersonsInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProductionCreateManyPlayInput = {
@@ -891,6 +961,8 @@ export type ProductionCreateManyPlayInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
 }
 
 export type ProductionUpdateWithoutPlayInput = {
@@ -900,6 +972,8 @@ export type ProductionUpdateWithoutPlayInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
@@ -915,6 +989,8 @@ export type ProductionUncheckedUpdateWithoutPlayInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
 }
 
@@ -928,6 +1004,8 @@ export type ProductionUncheckedUpdateManyWithoutPlayInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProductionCreateManyTheaterInput = {
@@ -940,6 +1018,8 @@ export type ProductionCreateManyTheaterInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
 }
 
 export type ProductionUpdateWithoutTheaterInput = {
@@ -949,6 +1029,8 @@ export type ProductionUpdateWithoutTheaterInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
@@ -964,6 +1046,8 @@ export type ProductionUncheckedUpdateWithoutTheaterInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
 }
 
@@ -977,6 +1061,8 @@ export type ProductionUncheckedUpdateManyWithoutTheaterInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProductionCreateManyCompanyInput = {
@@ -989,6 +1075,8 @@ export type ProductionCreateManyCompanyInput = {
   end_date?: Date | string | null
   language: string
   created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
 }
 
 export type ProductionUpdateWithoutCompanyInput = {
@@ -998,6 +1086,8 @@ export type ProductionUpdateWithoutCompanyInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
@@ -1013,6 +1103,8 @@ export type ProductionUncheckedUpdateWithoutCompanyInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
 }
 
@@ -1026,6 +1118,8 @@ export type ProductionUncheckedUpdateManyWithoutCompanyInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1070,6 +1164,8 @@ export type ProductionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   end_date?: boolean
   language?: boolean
   created_at?: boolean
+  approval_status?: boolean
+  created_by_sub?: boolean
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
   company?: boolean | Prisma.Production$companyArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
@@ -1088,6 +1184,8 @@ export type ProductionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   end_date?: boolean
   language?: boolean
   created_at?: boolean
+  approval_status?: boolean
+  created_by_sub?: boolean
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
   company?: boolean | Prisma.Production$companyArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
@@ -1104,6 +1202,8 @@ export type ProductionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   end_date?: boolean
   language?: boolean
   created_at?: boolean
+  approval_status?: boolean
+  created_by_sub?: boolean
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
   company?: boolean | Prisma.Production$companyArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
@@ -1120,9 +1220,11 @@ export type ProductionSelectScalar = {
   end_date?: boolean
   language?: boolean
   created_at?: boolean
+  approval_status?: boolean
+  created_by_sub?: boolean
 }
 
-export type ProductionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "play_id" | "company_id" | "country" | "city" | "theater_id" | "start_date" | "end_date" | "language" | "created_at", ExtArgs["result"]["production"]>
+export type ProductionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "play_id" | "company_id" | "country" | "city" | "theater_id" | "start_date" | "end_date" | "language" | "created_at" | "approval_status" | "created_by_sub", ExtArgs["result"]["production"]>
 export type ProductionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
   company?: boolean | Prisma.Production$companyArgs<ExtArgs>
@@ -1160,6 +1262,8 @@ export type $ProductionPayload<ExtArgs extends runtime.Types.Extensions.Internal
     end_date: Date | null
     language: string
     created_at: Date
+    approval_status: $Enums.ApprovalStatus
+    created_by_sub: string | null
   }, ExtArgs["result"]["production"]>
   composites: {}
 }
@@ -1597,6 +1701,8 @@ export interface ProductionFieldRefs {
   readonly end_date: Prisma.FieldRef<"Production", 'DateTime'>
   readonly language: Prisma.FieldRef<"Production", 'String'>
   readonly created_at: Prisma.FieldRef<"Production", 'DateTime'>
+  readonly approval_status: Prisma.FieldRef<"Production", 'ApprovalStatus'>
+  readonly created_by_sub: Prisma.FieldRef<"Production", 'String'>
 }
     
 

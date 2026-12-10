@@ -17,3 +17,12 @@ export const PersonRole = {
 } as const
 
 export type PersonRole = (typeof PersonRole)[keyof typeof PersonRole]
+
+
+export const ApprovalStatus = {
+  pending: 'pending',
+  approved: 'approved',
+  rejected: 'rejected'
+} as const
+
+export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus]
