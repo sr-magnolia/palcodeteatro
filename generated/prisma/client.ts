@@ -116,3 +116,48 @@ export type ReviewCategory = Prisma.ReviewCategoryModel
  * 
  */
 export type ReviewLike = Prisma.ReviewLikeModel
+/**
+ * Model DailyQuestion
+ * 
+ */
+export type DailyQuestion = Prisma.DailyQuestionModel
+/**
+ * Model DailyAnswer
+ * 
+ */
+export type DailyAnswer = Prisma.DailyAnswerModel
+/**
+ * Model Streak
+ * 
+ */
+export type Streak = Prisma.StreakModel
+/**
+ * Model IdentityGame
+ * 
+ */
+export type IdentityGame = Prisma.IdentityGameModel
+/**
+ * Model ThousandTimesHistory
+ * 
+ */
+export type ThousandTimesHistory = Prisma.ThousandTimesHistoryModel
+/**
+ * Model KillSpareRound
+ * 
+ */
+export type KillSpareRound = Prisma.KillSpareRoundModel
+/**
+ * Model KillSpareVote
+ * 
+ */
+export type KillSpareVote = Prisma.KillSpareVoteModel
+/**
+ * Model Badge
+ * 
+ */
+export type Badge = Prisma.BadgeModel
+/**
+ * Model UserBadge
+ * 
+ */
+export type UserBadge = Prisma.UserBadgeModel

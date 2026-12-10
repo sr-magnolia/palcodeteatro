@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "tsx --test src/lib/streak-logic.test.ts",
     "lint": "eslint src --ext .ts,.tsx --max-warnings 0",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",

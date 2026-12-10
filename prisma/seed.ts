@@ -414,6 +414,70 @@ async function main() {
     },
   })
 
+  // ── Daily questions (one per day, starting today, UTC) ──────────────────
+  const opt = (key: string, label_es: string, label_en: string) => ({ key, label_es, label_en })
+  const dailyQuestions = [
+    {
+      question_es: '¿Qué prefieres ver esta noche?',
+      question_en: 'What would you rather see tonight?',
+      options: [
+        opt('musical', 'Un musical', 'A musical'),
+        opt('drama', 'Un drama', 'A drama'),
+        opt('comedy', 'Una comedia', 'A comedy'),
+      ],
+    },
+    {
+      question_es: '¿Dónde te gusta sentarte?',
+      question_en: 'Where do you like to sit?',
+      options: [
+        opt('front', 'Primeras filas', 'Front rows'),
+        opt('middle', 'Centro del patio', 'Middle of the stalls'),
+        opt('balcony', 'Balcón', 'Balcony'),
+      ],
+    },
+    {
+      question_es: '¿Clásico o contemporáneo?',
+      question_en: 'Classic or contemporary?',
+      options: [opt('classic', 'Clásico', 'Classic'), opt('contemporary', 'Contemporáneo', 'Contemporary')],
+    },
+    {
+      question_es: '¿Qué pesa más al elegir una obra?',
+      question_en: 'What matters most when choosing a play?',
+      options: [
+        opt('text', 'El texto', 'The text'),
+        opt('cast', 'El elenco', 'The cast'),
+        opt('staging', 'La puesta en escena', 'The staging'),
+      ],
+    },
+    {
+      question_es: '¿Aplaudes de pie con facilidad?',
+      question_en: 'Do you give standing ovations easily?',
+      options: [opt('yes', 'Sí', 'Yes'), opt('rarely', 'Rara vez', 'Rarely'), opt('never', 'Nunca', 'Never')],
+    },
+  ]
+  const now = new Date()
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+  for (const [i, q] of dailyQuestions.entries()) {
+    const play_date = new Date(todayUtc + i * 24 * 60 * 60 * 1000)
+    await prisma.dailyQuestion.upsert({
+      where: { play_date },
+      update: {},
+      create: { ...q, play_date },
+    })
+  }
+
+  // ── Badges ────────────────────────────────────────────────────────────────
+  const badges = [
+    { slug: 'broadway-debut', name_es: 'Debut en Broadway', name_en: 'Broadway Debut', icon: '🎭' },
+    { slug: 'foro-alternativo', name_es: 'Foro Alternativo', name_en: 'Alternative Stage', icon: '🕯️' },
+    { slug: 'espectador-global', name_es: 'Espectador Global', name_en: 'Global Spectator', icon: '🌎' },
+    { slug: 'productor-viajero', name_es: 'Productor Viajero', name_en: 'Traveling Producer', icon: '🧳' },
+    { slug: 'palco-veterano', name_es: 'Palco Veterano', name_en: 'Palco Veteran', icon: '🏅' },
+  ]
+  for (const b of badges) {
+    await prisma.badge.upsert({ where: { slug: b.slug }, update: b, create: b })
+  }
+
   console.log('✅ Seed complete.')
   console.log(`   Plays:             ${await prisma.play.count()}`)
   console.log(`   Productions:       ${await prisma.production.count()}`)

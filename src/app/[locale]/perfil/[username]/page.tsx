@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
 import { StarRating } from "@/components/ui/StarRating";
 import { FollowButton } from "@/components/profile/FollowButton";
+import { RetentionSection } from "@/components/profile/RetentionSection";
 import { fetchApi } from "@/lib/api-server";
 import { pickText } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
@@ -66,6 +67,8 @@ export default async function ProfilePage({
         </div>
         <FollowButton username={profile.user.username} />
       </header>
+
+      <RetentionSection username={profile.user.username} />
 
       {(tastes.genres.length > 0 || tastes.region || tastes.city) && (
         <section className="mt-6" aria-label={t("tastesTitle")}>

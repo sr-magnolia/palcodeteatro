@@ -83,3 +83,11 @@ export const UiLanguage = {
 } as const
 
 export type UiLanguage = (typeof UiLanguage)[keyof typeof UiLanguage]
+
+
+export const KillSpareVoteType = {
+  kill: 'kill',
+  spare: 'spare'
+} as const
+
+export type KillSpareVoteType = (typeof KillSpareVoteType)[keyof typeof KillSpareVoteType]

@@ -27,6 +27,7 @@ import {
   type ReviewLanguageValue,
 } from "@/lib/review-validation";
 import { prisma } from "@/lib/prisma";
+import { recordActivity } from "@/lib/streak";
 
 function intParam(sp: URLSearchParams, key: string, def: number, min: number, max: number) {
   const raw = sp.get(key);
@@ -104,6 +105,7 @@ export async function POST(request: Request) {
       },
       include: { categories: { orderBy: { id: "asc" } }, _count: { select: { likes: true } } },
     });
+    await recordActivity(user);
     return Response.json(toPublicReview(review, user.sub), { status: 201 });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);

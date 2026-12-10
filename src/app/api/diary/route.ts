@@ -20,6 +20,7 @@ import {
   validateDiaryEntry,
 } from "@/lib/diary-validation";
 import { prisma } from "@/lib/prisma";
+import { recordActivity } from "@/lib/streak";
 
 function intParam(sp: URLSearchParams, key: string, def: number, min: number, max: number) {
   const raw = sp.get(key);
@@ -78,6 +79,7 @@ export async function POST(request: Request) {
         private_note: data.private_note,
       },
     });
+    await recordActivity(user);
     return Response.json(toPublicEntry(entry), { status: 201 });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);

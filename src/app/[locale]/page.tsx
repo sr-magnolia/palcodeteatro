@@ -1,39 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/Badge";
-import { PlayCard } from "@/components/ui/Card";
-import { RegionTag } from "@/components/ui/RegionTag";
-
-// ---------------------------------------------------------------------------
-// Static placeholder data — will be replaced with real DB data in later tasks
-// ---------------------------------------------------------------------------
-
-const FEATURED_PLAYS = [
-  {
-    id: "1",
-    title: "El año en que nací",
-    region: "mx" as const,
-    rating: "4.5",
-  },
-  {
-    id: "2",
-    title: "Hamilton",
-    region: "us" as const,
-    rating: "4.8",
-  },
-  {
-    id: "3",
-    title: "The Lehman Trilogy",
-    region: "intl" as const,
-    rating: "4.7",
-  },
-  {
-    id: "4",
-    title: "Almería",
-    region: "mx" as const,
-    rating: "4.2",
-  },
-];
+import { HomeView } from "@/components/home/HomeView";
 
 // ---------------------------------------------------------------------------
 // Page
@@ -48,6 +16,7 @@ export default async function Home({
   setRequestLocale(locale);
 
   const t = await getTranslations("nav");
+  const th = await getTranslations("home");
 
   return (
     <>
@@ -90,37 +59,13 @@ export default async function Home({
         </div>
       </section>
 
-      {/* Region tabs */}
+      {/* Personalised content */}
       <section className="border-y border-palco-border bg-palco-surface px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="font-serif text-2xl font-semibold text-white">
-              En cartelera esta semana
-            </h2>
-            <div className="flex gap-2">
-              {(["mx", "us", "intl"] as const).map((r) => (
-                <RegionTag key={r} region={r} />
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {FEATURED_PLAYS.map((play) => (
-              <PlayCard
-                key={play.id}
-                title={play.title}
-                rating={play.rating}
-                regionLabel={<RegionTag region={play.region} compact />}
-              />
-            ))}
-          </div>
-
+          <HomeView />
           <div className="mt-8 text-center">
-            <Link
-              href="/cartelera"
-              className="text-sm text-palco-gold hover:underline"
-            >
-              Ver toda la cartelera →
+            <Link href="/cartelera" className="text-sm text-palco-gold hover:underline">
+              {th("seeBillboard")}
             </Link>
           </div>
         </div>
