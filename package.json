@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "tsx --test src/lib/streak-logic.test.ts src/lib/identity-logic.test.ts src/lib/kill-spare-logic.test.ts src/lib/badges-logic.test.ts",
+    "test": "tsx --test src/lib/streak-logic.test.ts src/lib/identity-logic.test.ts src/lib/kill-spare-logic.test.ts src/lib/badges-logic.test.ts src/lib/cards-logic.test.ts",
     "lint": "eslint src --ext .ts,.tsx --max-warnings 0",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
@@ -17,8 +17,11 @@
   },
   "dependencies": {
     "@aws-amplify/auth": "^6.21.2",
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@fontsource/inter": "^5.3.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@resvg/resvg-js": "^2.6.2",
     "aws-amplify": "^6.22.2",
     "dotenv": "^18.0.10",
     "jose": "^6.3.1",
@@ -26,13 +29,16 @@
     "next": "^16.5.1",
     "next-intl": "^4.17.1",
     "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "recharts": "^3.11.3"
+    "recharts": "^3.11.3",
+    "satori": "^0.64.3"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@typescript-eslint/eslint-plugin": "^8",
