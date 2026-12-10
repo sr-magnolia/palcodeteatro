@@ -73,13 +73,54 @@ Attach an inline IAM policy to the Lambda execution role:
 }
 ```
 
-Also grant Cognito permission to invoke the Lambda:
-- In the Lambda console → **Configuration → Permissions → Resource-based policy**, add a statement that allows `cognito-idp.amazonaws.com` to call `lambda:InvokeFunction`.
+Cognito also needs permission to call your Lambda. The IAM policy above lets the Lambda talk to Cognito. This second permission works the other way: it lets Cognito run the Lambda.
+
+**You can usually skip this step.** When you attach the trigger from the Cognito console in 3c, AWS adds this permission automatically. Do it by hand only if 3c shows that the statement is missing, or if you attached the trigger with the CLI or Infrastructure as Code.
+
+To add it by hand:
+
+1. Open the [Lambda console](https://console.aws.amazon.com/lambda/home) and click your function.
+2. Open the **Configuration** tab, then **Permissions** in the left menu.
+3. Scroll down to **Resource-based policy statements** and click **Add permissions**.
+4. Choose **AWS service**, then fill in the form:
+   - **Service:** `Other`
+   - **Statement ID:** `cognito-post-confirmation` (any unique name)
+   - **Principal:** `cognito-idp.amazonaws.com`
+   - **Source ARN:** the ARN of your User Pool, for example `arn:aws:cognito-idp:us-west-1:123456789012:userpool/us-west-1_XXXXXXXXX`. You can copy it from the User Pool → **Overview** → **User pool ARN**.
+   - **Action:** `lambda:InvokeFunction`
+5. Click **Save**.
+
+The Source ARN limits the permission to your User Pool. Without it, any Cognito pool could invoke the function.
+
+You can do the same with the AWS CLI:
+
+```bash
+aws lambda add-permission \
+  --function-name <your-function-name> \
+  --statement-id cognito-post-confirmation \
+  --action lambda:InvokeFunction \
+  --principal cognito-idp.amazonaws.com \
+  --source-arn arn:aws:cognito-idp:REGION:ACCOUNT_ID:userpool/USER_POOL_ID
+```
+
+If this permission is missing, sign-up still works, but the user is not added to `spectator`. Cognito may also show a "User is not authorized to invoke Lambda" error after you confirm the email code.
 
 ### 3c. Attach the trigger
 
-In the User Pool → **User pool properties → Lambda triggers**, set:
-- **Post confirmation trigger:** select the Lambda function you just created.
+This step tells Cognito to run your Lambda right after a user confirms their email. Without it, new users stay in no group.
+
+Before you start, check that the Lambda is in the **same AWS region** as the User Pool. Cognito can't attach a Lambda from another region.
+
+1. Open the [AWS Console → Cognito](https://console.aws.amazon.com/cognito/home) and click your user pool (`palco-users`).
+2. Open the **Extensions** tab. In the older console layout, this is **User pool properties → Lambda triggers**.
+3. In the **Lambda triggers** section, click **Add Lambda trigger**.
+4. For **Trigger type**, choose **Sign-up**. Then, under **Sign-up**, choose **Post confirmation trigger**.
+5. In **Assign Lambda function**, pick the function you created in 3a from the dropdown.
+6. Click **Add Lambda trigger**.
+
+When you attach the trigger from the Cognito console, AWS usually adds the resource-based policy to the Lambda for you. That policy is the "allow `cognito-idp.amazonaws.com` to invoke" statement from 3b. Open the Lambda → **Configuration → Permissions → Resource-based policy statements** and check that a statement for `cognito-idp.amazonaws.com` exists. If it's missing, add it by hand as described in 3b.
+
+To check that the trigger works, register a test user at `/registro` and confirm the email code. The user should then appear under **Groups → `spectator` → Users** in the User Pool. If the user doesn't appear, open **CloudWatch → Log groups → `/aws/lambda/<your-function-name>`** and read the latest log stream. An `AccessDeniedException` there means the IAM policy from 3b is missing or has the wrong User Pool ARN.
 
 ---
 
