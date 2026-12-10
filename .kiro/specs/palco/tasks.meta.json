@@ -36,6 +36,18 @@
         "chatSessionId": "sess_bc092725-8529-4ab9-8c87-876e1c2db5d0",
         "timestamp": 1796867274719
       }
+    ],
+    "4. Configurar next-intl para internacionalización ES/EN": [
+      {
+        "executionId": "24b6383b-d0e7-4949-a9d8-8605464dea20",
+        "chatSessionId": "sess_9c1c3770-08b8-40f5-97de-94343d2bb1e3",
+        "timestamp": 1796867395891
+      },
+      {
+        "executionId": "24b6383b-d0e7-4949-a9d8-8605464dea20",
+        "chatSessionId": "sess_9c1c3770-08b8-40f5-97de-94343d2bb1e3",
+        "timestamp": 1796868622533
+      }
     ]
   }
 }

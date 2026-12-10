@@ -42,9 +42,7 @@ export default function LoginPage() {
         return;
       }
 
-      // Handle additional steps (e.g. MFA, new password required)
       if (nextStep.signInStep === "CONFIRM_SIGN_UP") {
-        // User registered but hasn't confirmed their email yet
         router.push(`/registro?email=${encodeURIComponent(form.email)}&confirm=1`);
         return;
       }
@@ -54,7 +52,6 @@ export default function LoginPage() {
     } catch (err: unknown) {
       setStatus("error");
       if (err instanceof Error) {
-        // Map Cognito error codes to friendly Spanish messages
         if (
           err.name === "NotAuthorizedException" ||
           err.name === "UserNotFoundException"
@@ -79,7 +76,6 @@ export default function LoginPage() {
       </h2>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-        {/* Email */}
         <div>
           <label htmlFor="email" className="mb-1 block text-sm text-gray-300">
             Correo electrónico
@@ -97,7 +93,6 @@ export default function LoginPage() {
           />
         </div>
 
-        {/* Password */}
         <div>
           <label htmlFor="password" className="mb-1 block text-sm text-gray-300">
             Contraseña
@@ -115,14 +110,12 @@ export default function LoginPage() {
           />
         </div>
 
-        {/* Error */}
         {status === "error" && (
           <p role="alert" className="rounded-md bg-palco-crimson/20 px-3 py-2 text-sm text-red-300">
             {errorMsg}
           </p>
         )}
 
-        {/* Submit */}
         <button
           type="submit"
           disabled={status === "loading"}

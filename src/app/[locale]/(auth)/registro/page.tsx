@@ -18,7 +18,7 @@
  * -------------------------------------------------
  */
 
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signUp, confirmSignUp } from "@aws-amplify/auth";
@@ -33,12 +33,11 @@ type RegisterForm = {
 
 type Status = "idle" | "loading" | "error";
 
-export default function RegistroPage() {
+// Inner component that uses useSearchParams — must be wrapped in Suspense
+function RegistroForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // Support being redirected here from login with a pre-filled email and
-  // the confirmation step already active (e.g. user registered but didn't confirm).
   const initialEmail = searchParams.get("email") ?? "";
   const startAtConfirm = searchParams.get("confirm") === "1";
 
@@ -56,8 +55,6 @@ export default function RegistroPage() {
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
-
-  // ── Step 1: Register ──────────────────────────────────────────────────────
 
   async function handleRegister(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -81,10 +78,7 @@ export default function RegistroPage() {
         username: form.email,
         password: form.password,
         options: {
-          userAttributes: {
-            email: form.email,
-          },
-          // autoSignIn enables automatic sign-in after confirmation
+          userAttributes: { email: form.email },
           autoSignIn: true,
         },
       });
@@ -100,9 +94,7 @@ export default function RegistroPage() {
       setStatus("error");
       if (err instanceof Error) {
         if (err.name === "UsernameExistsException") {
-          setErrorMsg(
-            "Ya existe una cuenta con este correo. ¿Quieres iniciar sesión?",
-          );
+          setErrorMsg("Ya existe una cuenta con este correo. ¿Quieres iniciar sesión?");
         } else if (err.name === "InvalidPasswordException") {
           setErrorMsg(
             "La contraseña no cumple los requisitos de seguridad (mínimo 8 caracteres, letras y números).",
@@ -115,8 +107,6 @@ export default function RegistroPage() {
       }
     }
   }
-
-  // ── Step 2: Confirm email ─────────────────────────────────────────────────
 
   async function handleConfirm(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -157,8 +147,6 @@ export default function RegistroPage() {
     }
   }
 
-  // ── Render ────────────────────────────────────────────────────────────────
-
   return (
     <div className="w-full max-w-sm rounded-lg border border-gray-800 bg-palco-dark-2 p-8 shadow-xl">
       {step === "register" ? (
@@ -168,7 +156,6 @@ export default function RegistroPage() {
           </h2>
 
           <form onSubmit={handleRegister} noValidate className="flex flex-col gap-4">
-            {/* Email */}
             <div>
               <label htmlFor="email" className="mb-1 block text-sm text-gray-300">
                 Correo electrónico
@@ -186,7 +173,6 @@ export default function RegistroPage() {
               />
             </div>
 
-            {/* Password */}
             <div>
               <label htmlFor="password" className="mb-1 block text-sm text-gray-300">
                 Contraseña
@@ -204,7 +190,6 @@ export default function RegistroPage() {
               />
             </div>
 
-            {/* Confirm password */}
             <div>
               <label htmlFor="confirmPassword" className="mb-1 block text-sm text-gray-300">
                 Confirmar contraseña
@@ -222,14 +207,12 @@ export default function RegistroPage() {
               />
             </div>
 
-            {/* Error */}
             {status === "error" && (
               <p role="alert" className="rounded-md bg-palco-crimson/20 px-3 py-2 text-sm text-red-300">
                 {errorMsg}
               </p>
             )}
 
-            {/* Submit */}
             <button
               type="submit"
               disabled={status === "loading"}
@@ -276,14 +259,12 @@ export default function RegistroPage() {
               />
             </div>
 
-            {/* Error */}
             {status === "error" && (
               <p role="alert" className="rounded-md bg-palco-crimson/20 px-3 py-2 text-sm text-red-300">
                 {errorMsg}
               </p>
             )}
 
-            {/* Submit */}
             <button
               type="submit"
               disabled={status === "loading" || code.length !== 6}
@@ -292,7 +273,6 @@ export default function RegistroPage() {
               {status === "loading" ? "Verificando…" : "Verificar cuenta"}
             </button>
 
-            {/* Back link */}
             <button
               type="button"
               onClick={() => { setStep("register"); setStatus("idle"); setErrorMsg(""); }}
@@ -304,5 +284,14 @@ export default function RegistroPage() {
         </>
       )}
     </div>
+  );
+}
+
+// Wrap the form in Suspense so useSearchParams() doesn't block static prerendering
+export default function RegistroPage() {
+  return (
+    <Suspense>
+      <RegistroForm />
+    </Suspense>
   );
 }

@@ -24,7 +24,7 @@
   - Crear el helper `lib/auth.ts` que extrae y valida el token JWT de Cognito en las API Routes
   - **Criterio:** un usuario puede registrarse, iniciar sesión y el token válido es verificable en una API Route protegida
 
-- [ ] 4. Configurar next-intl para internacionalización ES/EN
+- [x] 4. Configurar next-intl para internacionalización ES/EN
   - Instalar `next-intl`
   - Crear `/messages/es.json` y `/messages/en.json` con las claves base de navegación y UI
   - Configurar el middleware de next-intl para detectar locale por cookie y `Accept-Language`

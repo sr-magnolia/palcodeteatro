@@ -1,7 +1,7 @@
-import type { NextConfig } from "next";
+import withNextIntl from "next-intl/plugin";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-};
+const nextConfig = withNextIntl("./src/i18n/request.ts")({
+  // Additional Next.js config goes here
+});
 
 export default nextConfig;
