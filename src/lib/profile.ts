@@ -42,7 +42,12 @@ export type Profile = {
   lists: { id: number; name: string; item_count: number }[];
   wishlist: ProfileProduction[];
   /** Null until the user has `progress.target` registered performances. */
-  stats: { countries: CountItem[]; cities: CountItem[]; genres: CountItem[]; companies: CountItem[] } | null;
+  stats: {
+    countries: CountItem[];
+    cities: CountItem[];
+    genres: CountItem[];
+    companies: CountItem[];
+  } | null;
   progress: { count: number; target: number };
 };
 
@@ -185,7 +190,7 @@ export async function getProfile(user: {
     stats: enough
       ? {
           countries: tally(
-            entries.map((e) => e.seen_country ?? e.theater?.country ?? e.production.country),
+            entries.map((e) => e.seen_country ?? e.theater?.country ?? e.production.country)
           ),
           cities: tally(entries.map((e) => e.seen_city ?? e.theater?.city ?? e.production.city)),
           genres: tally(entries.map((e) => e.production.play.genre)),

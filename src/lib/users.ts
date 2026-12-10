@@ -5,7 +5,7 @@
  * tables use `users.id`. `users.cognito_sub` links the two. Rows are created
  * lazily the first time an authenticated user needs one (profile, follow).
  *
- * Public handle (`users.username`): lowercase, [a-z0-9_.-], 3-30 chars. It is
+ * Public handle (`users.username`): lowercase, [a-z0-9_-], 3-30 chars. It is
  * derived from the email local part and, on collision, suffixed with the first
  * characters of the Cognito sub.
  */
@@ -13,7 +13,7 @@
 import type { CognitoUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
-export const USERNAME_PATTERN = /^[a-z0-9_.-]{3,30}$/;
+export const USERNAME_PATTERN = /^[a-z0-9_-]{3,30}$/;
 
 export function normalizeUsername(raw: string): string | null {
   const u = raw.trim().toLowerCase();
@@ -24,7 +24,7 @@ function baseUsername(user: CognitoUser): string {
   const local = user.email.split("@")[0] ?? "";
   const cleaned = local
     .toLowerCase()
-    .replace(/[^a-z0-9_.-]/g, "")
+    .replace(/[^a-z0-9_-]/g, "")
     .slice(0, 24);
   return cleaned.length >= 3 ? cleaned : `user${user.sub.replace(/-/g, "").slice(0, 8)}`;
 }

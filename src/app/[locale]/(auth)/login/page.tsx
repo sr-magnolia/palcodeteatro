@@ -52,6 +52,11 @@ export default function LoginPage() {
     } catch (err: unknown) {
       setStatus("error");
       if (err instanceof Error) {
+        if (err.name === "UserAlreadyAuthenticatedException") {
+          // A session is already active: nothing to sign in, go home.
+          router.push("/");
+          return;
+        }
         if (
           err.name === "NotAuthorizedException" ||
           err.name === "UserNotFoundException"

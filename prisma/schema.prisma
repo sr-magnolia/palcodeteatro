@@ -157,7 +157,7 @@ model User {
   email                String         @unique
   display_name         String
   // Public handle used in /perfil/[username]. Nullable so legacy rows stay valid;
-  // always stored lowercase ([a-z0-9_.-], 3-30 chars) by lib/users.ts.
+  // always stored lowercase ([a-z0-9_-], 3-30 chars) by lib/users.ts.
   username             String?        @unique
   origin_country       String?
   ui_language          UiLanguage     @default(es)
