@@ -60,6 +60,7 @@ export type Review = {
   overall_score: number | null;
   review_text: string | null;
   review_language: Lang;
+  region_tag: Region;
   has_spoiler: boolean;
   created_at: string;
 };
@@ -86,7 +87,7 @@ export type LocalizedText = {
 export function pickText(
   es: string | null | undefined,
   en: string | null | undefined,
-  locale: string,
+  locale: string
 ): LocalizedText {
   const preferred: Lang = locale === "en" ? "en" : "es";
   const other: Lang = preferred === "en" ? "es" : "en";
@@ -137,7 +138,7 @@ export type RunStatus = "upcoming" | "active" | "ended" | "unknown";
 export function runStatus(
   start: string | null,
   end: string | null,
-  now: Date = new Date(),
+  now: Date = new Date()
 ): RunStatus {
   if (!start && !end) return "unknown";
   const s = start ? new Date(start) : null;

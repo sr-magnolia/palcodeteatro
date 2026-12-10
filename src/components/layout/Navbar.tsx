@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { fetchAuthSession, signOut } from "aws-amplify/auth";
+import { Hub } from "aws-amplify/utils";
+import { Link, useRouter } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 // ---------------------------------------------------------------------------
@@ -16,6 +18,7 @@ const NAV_LINKS: NavLink[] = [
   { href: "/catalogo", labelKey: "catalog" },
   { href: "/cartelera", labelKey: "billboard" },
   { href: "/diario", labelKey: "diary" },
+  { href: "/listas", labelKey: "lists" },
   { href: "/feed", labelKey: "feed" },
 ];
 
@@ -118,12 +121,75 @@ function SearchBar() {
 }
 
 // ---------------------------------------------------------------------------
+// Auth state
+// ---------------------------------------------------------------------------
+
+type AuthState =
+  | { kind: "loading" }
+  | { kind: "anonymous" }
+  | { kind: "user"; username: string; displayName: string | null };
+
+function useAuthState(): AuthState {
+  const [state, setState] = useState<AuthState>({ kind: "loading" });
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      try {
+        const session = await fetchAuthSession();
+        const token = session.tokens?.idToken?.toString();
+        if (!token) throw new Error("anonymous");
+        const res = await fetch("/api/users/me", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        const data = (await res.json()) as { username: string; display_name: string | null };
+        if (!cancelled) {
+          setState({ kind: "user", username: data.username, displayName: data.display_name });
+        }
+      } catch {
+        if (!cancelled) setState({ kind: "anonymous" });
+      }
+    }
+
+    void load();
+    const stop = Hub.listen("auth", ({ payload }) => {
+      if (payload.event === "signedIn") void load();
+      if (payload.event === "signedOut") setState({ kind: "anonymous" });
+    });
+    return () => {
+      cancelled = true;
+      stop();
+    };
+  }, []);
+
+  return state;
+}
+
+// ---------------------------------------------------------------------------
 // Navbar
 // ---------------------------------------------------------------------------
 
 export function Navbar() {
   const t = useTranslations("nav");
   const [menuOpen, setMenuOpen] = useState(false);
+  const auth = useAuthState();
+  const router = useRouter();
+
+  async function handleSignOut() {
+    setMenuOpen(false);
+    try {
+      await signOut();
+    } finally {
+      router.push("/");
+      router.refresh();
+    }
+  }
+
+  const profileHref = auth.kind === "user" ? `/perfil/${auth.username}` : "/login";
+  const profileName =
+    auth.kind === "user" ? (auth.displayName ?? auth.username) : t("profile");
 
   return (
     <header className="sticky top-0 z-50 border-b border-palco-border bg-palco-dark/95 backdrop-blur-sm">
@@ -171,25 +237,45 @@ export function Navbar() {
           {/* User / Auth buttons */}
           {/* NOTE: We use static non-auth-aware buttons here.
               A fully authenticated UserMenu will be added in the auth task. */}
-          <div className="hidden items-center gap-2 md:flex">
-            <Link
-              href="/login"
-              className="rounded-md px-3 py-1.5 text-sm text-gray-300 transition-colors hover:bg-palco-surface-2 hover:text-white"
-            >
-              {t("login")}
-            </Link>
-            <Link
-              href="/registro"
-              className="rounded-md bg-palco-gold px-3 py-1.5 text-sm font-semibold text-palco-dark transition-opacity hover:opacity-90"
-            >
-              {t("register")}
-            </Link>
-          </div>
+          {auth.kind === "anonymous" && (
+            <div className="hidden items-center gap-2 md:flex">
+              <Link
+                href="/login"
+                className="rounded-md px-3 py-1.5 text-sm text-gray-300 transition-colors hover:bg-palco-surface-2 hover:text-white"
+              >
+                {t("login")}
+              </Link>
+              <Link
+                href="/registro"
+                className="rounded-md bg-palco-gold px-3 py-1.5 text-sm font-semibold text-palco-dark transition-opacity hover:opacity-90"
+              >
+                {t("register")}
+              </Link>
+            </div>
+          )}
+          {auth.kind === "user" && (
+            <div className="hidden items-center gap-1 md:flex">
+              <Link
+                href={profileHref}
+                className="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm text-gray-200 transition-colors hover:bg-palco-surface-2 hover:text-white"
+              >
+                <UserIcon className="h-5 w-5" />
+                <span className="max-w-[10rem] truncate">{profileName}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => void handleSignOut()}
+                className="rounded-md px-3 py-1.5 text-sm text-gray-400 transition-colors hover:bg-palco-surface-2 hover:text-white"
+              >
+                {t("logout")}
+              </button>
+            </div>
+          )}
 
-          {/* Mobile user icon (non-auth placeholder) */}
+          {/* Mobile user icon */}
           <Link
-            href="/login"
-            aria-label={t("login")}
+            href={profileHref}
+            aria-label={auth.kind === "user" ? t("profile") : t("login")}
             className="rounded-md p-2 text-gray-400 hover:bg-palco-surface-2 hover:text-white md:hidden"
           >
             <UserIcon className="h-5 w-5" />
@@ -239,22 +325,42 @@ export function Navbar() {
             ))}
 
             {/* Auth buttons */}
-            <div className="mt-3 flex gap-2 border-t border-palco-border pt-3">
-              <Link
-                href="/login"
-                onClick={() => setMenuOpen(false)}
-                className="flex-1 rounded-md border border-palco-border py-2 text-center text-sm text-gray-300 hover:bg-palco-surface-2"
-              >
-                {t("login")}
-              </Link>
-              <Link
-                href="/registro"
-                onClick={() => setMenuOpen(false)}
-                className="flex-1 rounded-md bg-palco-gold py-2 text-center text-sm font-semibold text-palco-dark hover:opacity-90"
-              >
-                {t("register")}
-              </Link>
-            </div>
+            {auth.kind === "anonymous" && (
+              <div className="mt-3 flex gap-2 border-t border-palco-border pt-3">
+                <Link
+                  href="/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex-1 rounded-md border border-palco-border py-2 text-center text-sm text-gray-300 hover:bg-palco-surface-2"
+                >
+                  {t("login")}
+                </Link>
+                <Link
+                  href="/registro"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex-1 rounded-md bg-palco-gold py-2 text-center text-sm font-semibold text-palco-dark hover:opacity-90"
+                >
+                  {t("register")}
+                </Link>
+              </div>
+            )}
+            {auth.kind === "user" && (
+              <div className="mt-3 flex gap-2 border-t border-palco-border pt-3">
+                <Link
+                  href={profileHref}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex-1 truncate rounded-md border border-palco-border py-2 text-center text-sm text-gray-200 hover:bg-palco-surface-2"
+                >
+                  {profileName}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => void handleSignOut()}
+                  className="flex-1 rounded-md py-2 text-center text-sm text-gray-400 hover:bg-palco-surface-2"
+                >
+                  {t("logout")}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -21,38 +21,39 @@ enum ApprovalStatus {
 }
 
 model Play {
-  id             Int          @id @default(autoincrement())
+  id             Int      @id @default(autoincrement())
   title_es       String
   title_en       String
-  synopsis_es    String?      @db.Text
-  synopsis_en    String?      @db.Text
+  synopsis_es    String?  @db.Text
+  synopsis_en    String?  @db.Text
   genre          String
   origin_country String
   premiere_year  Int?
-  created_at     DateTime     @default(now())
+  created_at     DateTime @default(now())
 
-  productions    Production[]
+  productions Production[]
 
   @@map("plays")
 }
 
 model Theater {
-  id                   Int          @id @default(autoincrement())
+  id                   Int     @id @default(autoincrement())
   name                 String
   city                 String
   country              String
-  is_alternative_venue Boolean      @default(false)
+  is_alternative_venue Boolean @default(false)
 
-  productions          Production[]
+  productions   Production[]
+  diary_entries DiaryEntry[]
 
   @@map("theaters")
 }
 
 model Company {
-  id          Int          @id @default(autoincrement())
-  name        String
-  country     String
-  verified    Boolean      @default(false)
+  id       Int     @id @default(autoincrement())
+  name     String
+  country  String
+  verified Boolean @default(false)
 
   productions Production[]
 
@@ -60,7 +61,7 @@ model Company {
 }
 
 model Production {
-  id         Int                @id @default(autoincrement())
+  id         Int       @id @default(autoincrement())
   play_id    Int
   company_id Int?
   country    String
@@ -69,24 +70,27 @@ model Production {
   start_date DateTime?
   end_date   DateTime?
   language   String
-  created_at DateTime           @default(now())
+  created_at DateTime  @default(now())
 
   // Producers' submissions/edits stay "pending" until an admin approves them.
   approval_status ApprovalStatus @default(approved)
   created_by_sub  String?
 
-  play       Play               @relation(fields: [play_id], references: [id])
-  company    Company?           @relation(fields: [company_id], references: [id])
-  theater    Theater?           @relation(fields: [theater_id], references: [id])
-  persons    ProductionPerson[]
+  play          Play               @relation(fields: [play_id], references: [id])
+  company       Company?           @relation(fields: [company_id], references: [id])
+  theater       Theater?           @relation(fields: [theater_id], references: [id])
+  persons       ProductionPerson[]
+  diary_entries DiaryEntry[]
+  reviews       Review[]
+  list_items    ListItem[]
 
   @@map("productions")
 }
 
 model Person {
-  id          Int                @id @default(autoincrement())
-  name        String
-  role        PersonRole
+  id   Int        @id @default(autoincrement())
+  name String
+  role PersonRole
 
   productions ProductionPerson[]
 
@@ -99,9 +103,207 @@ model ProductionPerson {
   character_name     String?
   role_in_production String?
 
-  production         Production @relation(fields: [production_id], references: [id])
-  person             Person     @relation(fields: [person_id], references: [id])
+  production Production @relation(fields: [production_id], references: [id])
+  person     Person     @relation(fields: [person_id], references: [id])
 
   @@id([production_id, person_id])
   @@map("production_persons")
+}
+
+enum ReviewLanguage {
+  es
+  en
+}
+
+enum TemplateRole {
+  spectator
+  artist
+  producer
+}
+
+enum RegionTag {
+  mx
+  us
+  intl
+}
+
+enum ReviewCategoryType {
+  text
+  performance
+  direction
+  scenography
+  costume
+  lighting
+  sound
+}
+
+enum UserRoleType {
+  spectator
+  actor
+  producer
+  admin
+}
+
+enum UiLanguage {
+  es
+  en
+}
+
+// Existing tables (diary_entries, reviews, review_likes, productions.created_by_sub)
+// still reference users by Cognito sub; new social tables use User.id.
+model User {
+  id                   Int            @id @default(autoincrement())
+  cognito_sub          String         @unique
+  email                String         @unique
+  display_name         String
+  // Public handle used in /perfil/[username]. Nullable so legacy rows stay valid;
+  // always stored lowercase ([a-z0-9_-], 3-30 chars) by lib/users.ts.
+  username             String?        @unique
+  origin_country       String?
+  ui_language          UiLanguage     @default(es)
+  review_language      ReviewLanguage @default(es)
+  // Opt-in: actors only see audience data of users who enable this.
+  allow_actor_tracking Boolean        @default(false)
+  // Onboarding taste wizard (Requirement 10): favourite genres (Play.genre values),
+  // main region and home city (used to suggest productions nearby).
+  favorite_genres      String[]       @default([])
+  main_region          RegionTag?
+  home_city            String?
+  onboarding_completed_at DateTime?
+  created_at           DateTime       @default(now())
+
+  roles          UserRole[] @relation("UserRoleUser")
+  verified_roles UserRole[] @relation("UserRoleVerifier")
+  following      Follow[]   @relation("Follower")
+  followers      Follow[]   @relation("Followee")
+  lists          List[]
+
+  @@map("users")
+}
+
+model UserRole {
+  user_id     Int
+  role        UserRoleType
+  verified_at DateTime?
+  verified_by Int?
+
+  user     User  @relation("UserRoleUser", fields: [user_id], references: [id], onDelete: Cascade)
+  verifier User? @relation("UserRoleVerifier", fields: [verified_by], references: [id], onDelete: SetNull)
+
+  @@id([user_id, role])
+  @@index([role])
+  @@map("user_roles")
+}
+
+model Follow {
+  follower_id Int
+  followee_id Int
+  created_at  DateTime @default(now())
+
+  follower User @relation("Follower", fields: [follower_id], references: [id], onDelete: Cascade)
+  followee User @relation("Followee", fields: [followee_id], references: [id], onDelete: Cascade)
+
+  @@id([follower_id, followee_id])
+  @@index([followee_id])
+  @@map("follows")
+}
+
+model List {
+  id            Int        @id @default(autoincrement())
+  user_id       Int
+  name          String
+  region_filter RegionTag?
+  is_wishlist   Boolean    @default(false)
+  created_at    DateTime   @default(now())
+
+  user  User       @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  items ListItem[]
+
+  @@index([user_id])
+  @@map("lists")
+}
+
+model ListItem {
+  list_id       Int
+  production_id Int
+  added_at      DateTime @default(now())
+
+  list       List       @relation(fields: [list_id], references: [id], onDelete: Cascade)
+  production Production @relation(fields: [production_id], references: [id])
+
+  @@id([list_id, production_id])
+  @@index([production_id])
+  @@map("list_items")
+}
+
+model DiaryEntry {
+  id            Int      @id @default(autoincrement())
+  user_sub      String
+  production_id Int
+  seen_at       DateTime @db.Date
+  seen_country  String?
+  seen_city     String?
+  theater_id    Int?
+  seat_section  String?
+  seat_row      String?
+  seat_number   String?
+  private_note  String?  @db.Text
+  created_at    DateTime @default(now())
+
+  production Production @relation(fields: [production_id], references: [id])
+  theater    Theater?   @relation(fields: [theater_id], references: [id])
+  reviews    Review[]
+
+  @@index([user_sub, seen_at])
+  @@index([production_id])
+  @@map("diary_entries")
+}
+
+model Review {
+  id              Int            @id @default(autoincrement())
+  user_sub        String
+  production_id   Int
+  diary_entry_id  Int?
+  overall_score   Decimal?       @db.Decimal(2, 1)
+  review_text     String?        @db.Text
+  review_language ReviewLanguage
+  has_spoiler     Boolean        @default(false)
+  template_role   TemplateRole?
+  region_tag      RegionTag
+  created_at      DateTime       @default(now())
+
+  production  Production       @relation(fields: [production_id], references: [id])
+  diary_entry DiaryEntry?      @relation(fields: [diary_entry_id], references: [id])
+  categories  ReviewCategory[]
+  likes       ReviewLike[]
+
+  @@index([production_id, region_tag])
+  @@index([user_sub])
+  @@index([diary_entry_id])
+  @@map("reviews")
+}
+
+model ReviewCategory {
+  id        Int                @id @default(autoincrement())
+  review_id Int
+  category  ReviewCategoryType
+  // NULL = "no opino"
+  score     Int?               @db.SmallInt
+
+  review Review @relation(fields: [review_id], references: [id], onDelete: Cascade)
+
+  @@unique([review_id, category])
+  @@map("review_categories")
+}
+
+model ReviewLike {
+  user_sub   String
+  review_id  Int
+  created_at DateTime @default(now())
+
+  review Review @relation(fields: [review_id], references: [id], onDelete: Cascade)
+
+  @@id([user_sub, review_id])
+  @@index([review_id])
+  @@map("review_likes")
 }
