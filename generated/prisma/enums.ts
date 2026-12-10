@@ -65,3 +65,21 @@ export const ReviewCategoryType = {
 } as const
 
 export type ReviewCategoryType = (typeof ReviewCategoryType)[keyof typeof ReviewCategoryType]
+
+
+export const UserRoleType = {
+  spectator: 'spectator',
+  actor: 'actor',
+  producer: 'producer',
+  admin: 'admin'
+} as const
+
+export type UserRoleType = (typeof UserRoleType)[keyof typeof UserRoleType]
+
+
+export const UiLanguage = {
+  es: 'es',
+  en: 'en'
+} as const
+
+export type UiLanguage = (typeof UiLanguage)[keyof typeof UiLanguage]

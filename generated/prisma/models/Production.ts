@@ -290,6 +290,7 @@ export type ProductionWhereInput = {
   persons?: Prisma.ProductionPersonListRelationFilter
   diary_entries?: Prisma.DiaryEntryListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
+  list_items?: Prisma.ListItemListRelationFilter
 }
 
 export type ProductionOrderByWithRelationInput = {
@@ -311,6 +312,7 @@ export type ProductionOrderByWithRelationInput = {
   persons?: Prisma.ProductionPersonOrderByRelationAggregateInput
   diary_entries?: Prisma.DiaryEntryOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
+  list_items?: Prisma.ListItemOrderByRelationAggregateInput
 }
 
 export type ProductionWhereUniqueInput = Prisma.AtLeast<{
@@ -335,6 +337,7 @@ export type ProductionWhereUniqueInput = Prisma.AtLeast<{
   persons?: Prisma.ProductionPersonListRelationFilter
   diary_entries?: Prisma.DiaryEntryListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
+  list_items?: Prisma.ListItemListRelationFilter
 }, "id">
 
 export type ProductionOrderByWithAggregationInput = {
@@ -390,6 +393,7 @@ export type ProductionCreateInput = {
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateInput = {
@@ -408,6 +412,7 @@ export type ProductionUncheckedCreateInput = {
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUpdateInput = {
@@ -425,6 +430,7 @@ export type ProductionUpdateInput = {
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateInput = {
@@ -443,6 +449,7 @@ export type ProductionUncheckedUpdateInput = {
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateManyInput = {
@@ -708,6 +715,20 @@ export type ProductionUpdateOneRequiredWithoutPersonsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductionUpdateToOneWithWhereWithoutPersonsInput, Prisma.ProductionUpdateWithoutPersonsInput>, Prisma.ProductionUncheckedUpdateWithoutPersonsInput>
 }
 
+export type ProductionCreateNestedOneWithoutList_itemsInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutList_itemsInput, Prisma.ProductionUncheckedCreateWithoutList_itemsInput>
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutList_itemsInput
+  connect?: Prisma.ProductionWhereUniqueInput
+}
+
+export type ProductionUpdateOneRequiredWithoutList_itemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutList_itemsInput, Prisma.ProductionUncheckedCreateWithoutList_itemsInput>
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutList_itemsInput
+  upsert?: Prisma.ProductionUpsertWithoutList_itemsInput
+  connect?: Prisma.ProductionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductionUpdateToOneWithWhereWithoutList_itemsInput, Prisma.ProductionUpdateWithoutList_itemsInput>, Prisma.ProductionUncheckedUpdateWithoutList_itemsInput>
+}
+
 export type ProductionCreateNestedOneWithoutDiary_entriesInput = {
   create?: Prisma.XOR<Prisma.ProductionCreateWithoutDiary_entriesInput, Prisma.ProductionUncheckedCreateWithoutDiary_entriesInput>
   connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutDiary_entriesInput
@@ -750,6 +771,7 @@ export type ProductionCreateWithoutPlayInput = {
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutPlayInput = {
@@ -767,6 +789,7 @@ export type ProductionUncheckedCreateWithoutPlayInput = {
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutPlayInput = {
@@ -827,6 +850,7 @@ export type ProductionCreateWithoutTheaterInput = {
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutTheaterInput = {
@@ -844,6 +868,7 @@ export type ProductionUncheckedCreateWithoutTheaterInput = {
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutTheaterInput = {
@@ -886,6 +911,7 @@ export type ProductionCreateWithoutCompanyInput = {
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutCompanyInput = {
@@ -903,6 +929,7 @@ export type ProductionUncheckedCreateWithoutCompanyInput = {
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutCompanyInput = {
@@ -945,6 +972,7 @@ export type ProductionCreateWithoutPersonsInput = {
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutPersonsInput = {
@@ -962,6 +990,7 @@ export type ProductionUncheckedCreateWithoutPersonsInput = {
   created_by_sub?: string | null
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutPersonsInput = {
@@ -994,6 +1023,7 @@ export type ProductionUpdateWithoutPersonsInput = {
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutPersonsInput = {
@@ -1009,6 +1039,93 @@ export type ProductionUncheckedUpdateWithoutPersonsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
+}
+
+export type ProductionCreateWithoutList_itemsInput = {
+  country: string
+  city: string
+  start_date?: Date | string | null
+  end_date?: Date | string | null
+  language: string
+  created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
+  play: Prisma.PlayCreateNestedOneWithoutProductionsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
+  persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
+  diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
+}
+
+export type ProductionUncheckedCreateWithoutList_itemsInput = {
+  id?: number
+  play_id: number
+  company_id?: number | null
+  country: string
+  city: string
+  theater_id?: number | null
+  start_date?: Date | string | null
+  end_date?: Date | string | null
+  language: string
+  created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
+  persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
+  diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
+}
+
+export type ProductionCreateOrConnectWithoutList_itemsInput = {
+  where: Prisma.ProductionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductionCreateWithoutList_itemsInput, Prisma.ProductionUncheckedCreateWithoutList_itemsInput>
+}
+
+export type ProductionUpsertWithoutList_itemsInput = {
+  update: Prisma.XOR<Prisma.ProductionUpdateWithoutList_itemsInput, Prisma.ProductionUncheckedUpdateWithoutList_itemsInput>
+  create: Prisma.XOR<Prisma.ProductionCreateWithoutList_itemsInput, Prisma.ProductionUncheckedCreateWithoutList_itemsInput>
+  where?: Prisma.ProductionWhereInput
+}
+
+export type ProductionUpdateToOneWithWhereWithoutList_itemsInput = {
+  where?: Prisma.ProductionWhereInput
+  data: Prisma.XOR<Prisma.ProductionUpdateWithoutList_itemsInput, Prisma.ProductionUncheckedUpdateWithoutList_itemsInput>
+}
+
+export type ProductionUpdateWithoutList_itemsInput = {
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
+  persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
+  diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+}
+
+export type ProductionUncheckedUpdateWithoutList_itemsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  play_id?: Prisma.IntFieldUpdateOperationsInput | number
+  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
 }
@@ -1027,6 +1144,7 @@ export type ProductionCreateWithoutDiary_entriesInput = {
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutDiary_entriesInput = {
@@ -1044,6 +1162,7 @@ export type ProductionUncheckedCreateWithoutDiary_entriesInput = {
   created_by_sub?: string | null
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutDiary_entriesInput = {
@@ -1076,6 +1195,7 @@ export type ProductionUpdateWithoutDiary_entriesInput = {
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutDiary_entriesInput = {
@@ -1093,6 +1213,7 @@ export type ProductionUncheckedUpdateWithoutDiary_entriesInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateWithoutReviewsInput = {
@@ -1109,6 +1230,7 @@ export type ProductionCreateWithoutReviewsInput = {
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutReviewsInput = {
@@ -1126,6 +1248,7 @@ export type ProductionUncheckedCreateWithoutReviewsInput = {
   created_by_sub?: string | null
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutReviewsInput = {
@@ -1158,6 +1281,7 @@ export type ProductionUpdateWithoutReviewsInput = {
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutReviewsInput = {
@@ -1175,6 +1299,7 @@ export type ProductionUncheckedUpdateWithoutReviewsInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateManyPlayInput = {
@@ -1205,6 +1330,7 @@ export type ProductionUpdateWithoutPlayInput = {
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutPlayInput = {
@@ -1222,6 +1348,7 @@ export type ProductionUncheckedUpdateWithoutPlayInput = {
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateManyWithoutPlayInput = {
@@ -1266,6 +1393,7 @@ export type ProductionUpdateWithoutTheaterInput = {
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutTheaterInput = {
@@ -1283,6 +1411,7 @@ export type ProductionUncheckedUpdateWithoutTheaterInput = {
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateManyWithoutTheaterInput = {
@@ -1327,6 +1456,7 @@ export type ProductionUpdateWithoutCompanyInput = {
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutCompanyInput = {
@@ -1344,6 +1474,7 @@ export type ProductionUncheckedUpdateWithoutCompanyInput = {
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateManyWithoutCompanyInput = {
@@ -1369,12 +1500,14 @@ export type ProductionCountOutputType = {
   persons: number
   diary_entries: number
   reviews: number
+  list_items: number
 }
 
 export type ProductionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   persons?: boolean | ProductionCountOutputTypeCountPersonsArgs
   diary_entries?: boolean | ProductionCountOutputTypeCountDiary_entriesArgs
   reviews?: boolean | ProductionCountOutputTypeCountReviewsArgs
+  list_items?: boolean | ProductionCountOutputTypeCountList_itemsArgs
 }
 
 /**
@@ -1408,6 +1541,13 @@ export type ProductionCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.ReviewWhereInput
 }
 
+/**
+ * ProductionCountOutputType without action
+ */
+export type ProductionCountOutputTypeCountList_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ListItemWhereInput
+}
+
 
 export type ProductionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1428,6 +1568,7 @@ export type ProductionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   persons?: boolean | Prisma.Production$personsArgs<ExtArgs>
   diary_entries?: boolean | Prisma.Production$diary_entriesArgs<ExtArgs>
   reviews?: boolean | Prisma.Production$reviewsArgs<ExtArgs>
+  list_items?: boolean | Prisma.Production$list_itemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["production"]>
 
@@ -1490,6 +1631,7 @@ export type ProductionInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   persons?: boolean | Prisma.Production$personsArgs<ExtArgs>
   diary_entries?: boolean | Prisma.Production$diary_entriesArgs<ExtArgs>
   reviews?: boolean | Prisma.Production$reviewsArgs<ExtArgs>
+  list_items?: boolean | Prisma.Production$list_itemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1512,6 +1654,7 @@ export type $ProductionPayload<ExtArgs extends runtime.Types.Extensions.Internal
     persons: Prisma.$ProductionPersonPayload<ExtArgs>[]
     diary_entries: Prisma.$DiaryEntryPayload<ExtArgs>[]
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
+    list_items: Prisma.$ListItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1926,6 +2069,7 @@ export interface Prisma__ProductionClient<T, Null = never, ExtArgs extends runti
   persons<T extends Prisma.Production$personsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$personsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionPersonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   diary_entries<T extends Prisma.Production$diary_entriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$diary_entriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiaryEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.Production$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  list_items<T extends Prisma.Production$list_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$list_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ListItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2475,6 +2619,30 @@ export type Production$reviewsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
+}
+
+/**
+ * Production.list_items
+ */
+export type Production$list_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ListItem
+   */
+  select?: Prisma.ListItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ListItem
+   */
+  omit?: Prisma.ListItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ListItemInclude<ExtArgs> | null
+  where?: Prisma.ListItemWhereInput
+  orderBy?: Prisma.ListItemOrderByWithRelationInput | Prisma.ListItemOrderByWithRelationInput[]
+  cursor?: Prisma.ListItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ListItemScalarFieldEnum | Prisma.ListItemScalarFieldEnum[]
 }
 
 /**

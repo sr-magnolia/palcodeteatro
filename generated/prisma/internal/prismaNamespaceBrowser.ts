@@ -57,6 +57,11 @@ export const ModelName = {
   Production: 'Production',
   Person: 'Person',
   ProductionPerson: 'ProductionPerson',
+  User: 'User',
+  UserRole: 'UserRole',
+  Follow: 'Follow',
+  List: 'List',
+  ListItem: 'ListItem',
   DiaryEntry: 'DiaryEntry',
   Review: 'Review',
   ReviewCategory: 'ReviewCategory',
@@ -150,6 +155,62 @@ export const ProductionPersonScalarFieldEnum = {
 } as const
 
 export type ProductionPersonScalarFieldEnum = (typeof ProductionPersonScalarFieldEnum)[keyof typeof ProductionPersonScalarFieldEnum]
+
+
+export const UserScalarFieldEnum = {
+  id: 'id',
+  cognito_sub: 'cognito_sub',
+  email: 'email',
+  display_name: 'display_name',
+  username: 'username',
+  origin_country: 'origin_country',
+  ui_language: 'ui_language',
+  review_language: 'review_language',
+  allow_actor_tracking: 'allow_actor_tracking',
+  created_at: 'created_at'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const UserRoleScalarFieldEnum = {
+  user_id: 'user_id',
+  role: 'role',
+  verified_at: 'verified_at',
+  verified_by: 'verified_by'
+} as const
+
+export type UserRoleScalarFieldEnum = (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum]
+
+
+export const FollowScalarFieldEnum = {
+  follower_id: 'follower_id',
+  followee_id: 'followee_id',
+  created_at: 'created_at'
+} as const
+
+export type FollowScalarFieldEnum = (typeof FollowScalarFieldEnum)[keyof typeof FollowScalarFieldEnum]
+
+
+export const ListScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  name: 'name',
+  region_filter: 'region_filter',
+  is_wishlist: 'is_wishlist',
+  created_at: 'created_at'
+} as const
+
+export type ListScalarFieldEnum = (typeof ListScalarFieldEnum)[keyof typeof ListScalarFieldEnum]
+
+
+export const ListItemScalarFieldEnum = {
+  list_id: 'list_id',
+  production_id: 'production_id',
+  added_at: 'added_at'
+} as const
+
+export type ListItemScalarFieldEnum = (typeof ListItemScalarFieldEnum)[keyof typeof ListItemScalarFieldEnum]
 
 
 export const DiaryEntryScalarFieldEnum = {

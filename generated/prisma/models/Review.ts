@@ -621,10 +621,6 @@ export type NullableDecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type EnumReviewLanguageFieldUpdateOperationsInput = {
-  set?: $Enums.ReviewLanguage
-}
-
 export type NullableEnumTemplateRoleFieldUpdateOperationsInput = {
   set?: $Enums.TemplateRole | null
 }

@@ -7,20 +7,16 @@ import { regionOf } from "@/lib/catalog";
 import { HttpError, definedOnly, int, rejectUnknownKeys, str } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
 
-export const REVIEW_LANGUAGES = ["es", "en"] as const;
-export const TEMPLATE_ROLES = ["spectator", "artist", "producer"] as const;
-export const REVIEW_CATEGORIES = [
-  "text",
-  "performance",
-  "direction",
-  "scenography",
-  "costume",
-  "lighting",
-  "sound",
-] as const;
+import {
+  REVIEW_CATEGORIES,
+  REVIEW_LANGUAGES,
+  TEMPLATE_ROLES,
+  type ReviewCategoryValue,
+  type ReviewLanguageValue,
+} from "@/lib/review-constants";
 
-export type ReviewLanguageValue = (typeof REVIEW_LANGUAGES)[number];
-export type ReviewCategoryValue = (typeof REVIEW_CATEGORIES)[number];
+export { REVIEW_CATEGORIES, REVIEW_LANGUAGES, TEMPLATE_ROLES };
+export type { ReviewCategoryValue, ReviewLanguageValue };
 export type CategoryScore = { category: ReviewCategoryValue; score: number | null };
 
 const CREATE_FIELDS = [

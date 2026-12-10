@@ -14,7 +14,8 @@ import {
   type CastMember,
   type ProductionDetail,
 } from "@/lib/catalog";
-import { formatDate, formatRunDates } from "@/lib/format";
+import { formatRunDates } from "@/lib/format";
+import { ProductionReviews } from "@/components/reviews/ProductionReviews";
 
 const ROLE_ORDER: CastMember["role"][] = ["actor", "director", "playwright", "designer"];
 
@@ -32,7 +33,6 @@ export default async function ProductionPage({
 
   const t = await getTranslations("production");
   const tc = await getTranslations("catalog");
-  const tr = await getTranslations("review");
 
   const title = playTitle(production.play, locale);
   const status = runStatus(production.start_date, production.end_date);
@@ -142,37 +142,7 @@ export default async function ProductionPage({
         )}
       </section>
 
-      {/* Reviews */}
-      <section className="mt-10">
-        <h2 className="mb-4 font-serif text-2xl font-semibold text-white">{t("reviews")}</h2>
-        {production.reviews.length === 0 ? (
-          <p className="text-sm text-gray-400">{t("noReviews")}</p>
-        ) : (
-          <ul className="space-y-4">
-            {production.reviews.map((r) => (
-              <li key={r.id}>
-                <Card>
-                  <div className="flex flex-wrap items-center gap-3">
-                    {r.overall_score !== null && (
-                      <StarRating value={r.overall_score} readOnly starSize={16} />
-                    )}
-                    <Badge variant="outline">{r.review_language.toUpperCase()}</Badge>
-                    {r.has_spoiler && <Badge variant="warning">{tr("spoilerTag")}</Badge>}
-                    <span className="ml-auto text-xs text-gray-500">
-                      {formatDate(r.created_at, locale)}
-                    </span>
-                  </div>
-                  {r.review_text && (
-                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-gray-300">
-                      {r.review_text}
-                    </p>
-                  )}
-                </Card>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <ProductionReviews productionId={production.id} />
     </div>
   );
 }

@@ -72,6 +72,31 @@ export type Person = Prisma.PersonModel
  */
 export type ProductionPerson = Prisma.ProductionPersonModel
 /**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
+ * Model UserRole
+ * 
+ */
+export type UserRole = Prisma.UserRoleModel
+/**
+ * Model Follow
+ * 
+ */
+export type Follow = Prisma.FollowModel
+/**
+ * Model List
+ * 
+ */
+export type List = Prisma.ListModel
+/**
+ * Model ListItem
+ * 
+ */
+export type ListItem = Prisma.ListItemModel
+/**
  * Model DiaryEntry
  * 
  */
