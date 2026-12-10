@@ -17,7 +17,7 @@
   - Añadir seed básico con 5 obras y 2 producciones por obra
   - **Criterio:** `prisma studio` muestra las tablas con datos de seed
 
-- [ ] 3. Configurar Amazon Cognito y autenticación
+- [x] 3. Configurar Amazon Cognito y autenticación
   - Crear el User Pool en AWS Amplify con grupos: `spectator`, `actor`, `producer`, `admin`
   - Instalar `aws-amplify` y configurar `lib/amplify.ts`
   - Implementar las páginas `/login` y `/registro` con el flujo email+contraseña

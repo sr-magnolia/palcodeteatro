@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AmplifyProvider } from "@/components/AmplifyProvider";
 
 export const metadata: Metadata = {
   title: "Palco — Red social para amantes del teatro",
@@ -14,7 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body>
+        <AmplifyProvider>{children}</AmplifyProvider>
+      </body>
     </html>
   );
 }

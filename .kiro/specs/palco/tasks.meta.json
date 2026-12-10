@@ -24,6 +24,18 @@
         "chatSessionId": "sess_17593b99-19fe-4488-bc6a-8833a17e406a",
         "timestamp": 1796866758136
       }
+    ],
+    "3. Configurar Amazon Cognito y autenticación": [
+      {
+        "executionId": "a856c381-2acc-4c78-969b-752ec3872c3e",
+        "chatSessionId": "sess_bc092725-8529-4ab9-8c87-876e1c2db5d0",
+        "timestamp": 1796867016106
+      },
+      {
+        "executionId": "a856c381-2acc-4c78-969b-752ec3872c3e",
+        "chatSessionId": "sess_bc092725-8529-4ab9-8c87-876e1c2db5d0",
+        "timestamp": 1796867274719
+      }
     ]
   }
 }
