@@ -100,15 +100,36 @@ export function playTitle(play: { title_es: string; title_en: string }, locale: 
   return pickText(play.title_es, play.title_en, locale);
 }
 
+export type Region = "mx" | "us" | "intl";
+
+export const REGIONS: readonly Region[] = ["mx", "us", "intl"];
+
+/** Lowercase country spellings that belong to the "mx" and "us" regions. */
+export const REGION_COUNTRIES: Record<Exclude<Region, "intl">, readonly string[]> = {
+  mx: ["mx", "mex", "méxico", "mexico"],
+  us: ["us", "usa", "united states", "estados unidos", "ee. uu.", "ee.uu."],
+};
+
 /** Maps a production/play country to the region tag used by RegionTag. */
-export function regionOf(country: string): "mx" | "us" | "intl" {
+export function regionOf(country: string): Region {
   const c = country.trim().toLowerCase();
-  if (["mx", "mex", "méxico", "mexico"].includes(c)) return "mx";
-  if (["us", "usa", "united states", "estados unidos", "ee. uu.", "ee.uu."].includes(c)) {
-    return "us";
-  }
+  if (REGION_COUNTRIES.mx.includes(c)) return "mx";
+  if (REGION_COUNTRIES.us.includes(c)) return "us";
   return "intl";
 }
+
+/** A production returned by GET /api/productions (list view). */
+export type ProductionListItem = Omit<ProductionSummary, "rating"> & {
+  play: Omit<PlaySummary, "production_count" | "rating">;
+  rating: RatingSummary;
+};
+
+export type ProductionsPage = {
+  data: ProductionListItem[];
+  page: number;
+  pageSize: number;
+  total: number;
+};
 
 export type RunStatus = "upcoming" | "active" | "ended" | "unknown";
 

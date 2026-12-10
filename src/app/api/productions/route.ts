@@ -1,4 +1,13 @@
 /**
+ * GET /api/productions
+ *
+ * Public list of approved productions (play, company and theater included).
+ * Query params (all optional):
+ *   region    mx | us | intl   (intl = every country that is neither mx nor us)
+ *   status    active           (run in progress today; dated productions only)
+ *   page, pageSize (max 50)
+ * Ordered by start date, then id.
+ *
  * POST /api/productions
  *
  * Admin: creates an approved production.
@@ -6,11 +15,85 @@
  * Any other caller gets 403 (401 if unauthenticated).
  */
 
+import type { NextRequest } from "next/server";
 import { authErrorResponse } from "@/lib/auth";
 import { HttpError, errorResponse, readJsonObject } from "@/lib/api";
 import { requireProductionWriter, assertReferencesExist } from "@/lib/production-access";
 import { validateProduction } from "@/lib/catalog-validation";
+import { REGION_COUNTRIES, REGIONS, type Region } from "@/lib/catalog";
 import { prisma } from "@/lib/prisma";
+import { getProductionRating } from "@/lib/ratings";
+import type { Prisma } from "../../../../generated/prisma/client";
+
+function intParam(sp: URLSearchParams, key: string, def: number, min: number, max: number) {
+  const raw = sp.get(key);
+  if (raw === null) return def;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < min || n > max) {
+    throw new HttpError(400, `"${key}" must be an integer between ${min} and ${max}.`);
+  }
+  return n;
+}
+
+function countryIs(region: "mx" | "us"): Prisma.ProductionWhereInput[] {
+  return REGION_COUNTRIES[region].map((c) => ({ country: { equals: c, mode: "insensitive" } }));
+}
+
+function regionWhere(region: Region): Prisma.ProductionWhereInput {
+  if (region === "intl") return { NOT: [...countryIs("mx"), ...countryIs("us")] };
+  return { OR: countryIs(region) };
+}
+
+export async function GET(request: NextRequest) {
+  try {
+    const sp = request.nextUrl.searchParams;
+
+    const regionRaw = sp.get("region");
+    if (regionRaw !== null && !REGIONS.includes(regionRaw as Region)) {
+      throw new HttpError(400, `"region" must be one of: ${REGIONS.join(", ")}.`);
+    }
+    const statusRaw = sp.get("status");
+    if (statusRaw !== null && statusRaw !== "active") {
+      throw new HttpError(400, `"status" must be "active".`);
+    }
+    const page = intParam(sp, "page", 1, 1, 100000);
+    const pageSize = intParam(sp, "pageSize", 20, 1, 50);
+
+    const and: Prisma.ProductionWhereInput[] = [{ approval_status: "approved" }];
+    if (regionRaw) and.push(regionWhere(regionRaw as Region));
+    if (statusRaw === "active") {
+      const now = new Date();
+      and.push(
+        { OR: [{ start_date: { not: null } }, { end_date: { not: null } }] },
+        { OR: [{ start_date: null }, { start_date: { lte: now } }] },
+        { OR: [{ end_date: null }, { end_date: { gte: now } }] },
+      );
+    }
+    const where: Prisma.ProductionWhereInput = { AND: and };
+
+    const [total, productions] = await Promise.all([
+      prisma.production.count({ where }),
+      prisma.production.findMany({
+        where,
+        orderBy: [{ start_date: "asc" }, { id: "asc" }],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+        include: { play: true, company: true, theater: true },
+      }),
+    ]);
+
+    const data = await Promise.all(
+      productions.map(async ({ created_by_sub: _internal, ...production }) => ({
+        ...production,
+        rating: await getProductionRating(production.id),
+      })),
+    );
+
+    return Response.json({ data, page, pageSize, total });
+  } catch (err) {
+    return errorResponse(err);
+  }
+}
 
 export async function POST(request: Request) {
   try {

@@ -176,6 +176,20 @@
     "spoiler": "Contiene spoilers",
     "viewPlay": "Ver ficha de la obra"
   },
+  "billboard": {
+    "title": "En cartelera",
+    "subtitle": "Obras en escena ahora mismo, por región.",
+    "tabsLabel": "Regiones",
+    "tabMx": "México",
+    "tabBroadway": "Broadway",
+    "tabWorld": "Resto del mundo",
+    "loading": "Cargando…",
+    "empty": "No hay obras en cartelera en esta región.",
+    "loadError": "No se pudo cargar la cartelera.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pageOf": "Página {page} de {pages}"
+  },
   "regions": {
     "mx": "México",
     "us": "EE. UU.",

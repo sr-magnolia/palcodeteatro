@@ -176,6 +176,20 @@
     "spoiler": "Contains spoilers",
     "viewPlay": "View play page"
   },
+  "billboard": {
+    "title": "Now Playing",
+    "subtitle": "Shows on stage right now, by region.",
+    "tabsLabel": "Regions",
+    "tabMx": "Mexico",
+    "tabBroadway": "Broadway",
+    "tabWorld": "Rest of the world",
+    "loading": "Loading…",
+    "empty": "Nothing is playing in this region right now.",
+    "loadError": "The billboard could not be loaded.",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}"
+  },
   "regions": {
     "mx": "Mexico",
     "us": "U.S.",
