@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PersonRole {
+  actor
+  director
+  playwright
+  designer
+}
+
+model Play {
+  id             Int          @id @default(autoincrement())
+  title_es       String
+  title_en       String
+  synopsis_es    String?      @db.Text
+  synopsis_en    String?      @db.Text
+  genre          String
+  origin_country String
+  premiere_year  Int?
+  created_at     DateTime     @default(now())
+
+  productions    Production[]
+
+  @@map("plays")
+}
+
+model Theater {
+  id                   Int          @id @default(autoincrement())
+  name                 String
+  city                 String
+  country              String
+  is_alternative_venue Boolean      @default(false)
+
+  productions          Production[]
+
+  @@map("theaters")
+}
+
+model Company {
+  id          Int          @id @default(autoincrement())
+  name        String
+  country     String
+  verified    Boolean      @default(false)
+
+  productions Production[]
+
+  @@map("companies")
+}
+
+model Production {
+  id         Int                @id @default(autoincrement())
+  play_id    Int
+  company_id Int?
+  country    String
+  city       String
+  theater_id Int?
+  start_date DateTime?
+  end_date   DateTime?
+  language   String
+  created_at DateTime           @default(now())
+
+  play       Play               @relation(fields: [play_id], references: [id])
+  company    Company?           @relation(fields: [company_id], references: [id])
+  theater    Theater?           @relation(fields: [theater_id], references: [id])
+  persons    ProductionPerson[]
+
+  @@map("productions")
+}
+
+model Person {
+  id          Int                @id @default(autoincrement())
+  name        String
+  role        PersonRole
+
+  productions ProductionPerson[]
+
+  @@map("persons")
+}
+
+model ProductionPerson {
+  production_id      Int
+  person_id          Int
+  character_name     String?
+  role_in_production String?
+
+  production         Production @relation(fields: [production_id], references: [id])
+  person             Person     @relation(fields: [person_id], references: [id])
+
+  @@id([production_id, person_id])
+  @@map("production_persons")
+}
