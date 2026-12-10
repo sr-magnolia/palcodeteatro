@@ -14,6 +14,12 @@ enum PersonRole {
   designer
 }
 
+enum ApprovalStatus {
+  pending
+  approved
+  rejected
+}
+
 model Play {
   id             Int          @id @default(autoincrement())
   title_es       String
@@ -64,6 +70,10 @@ model Production {
   end_date   DateTime?
   language   String
   created_at DateTime           @default(now())
+
+  // Producers' submissions/edits stay "pending" until an admin approves them.
+  approval_status ApprovalStatus @default(approved)
+  created_by_sub  String?
 
   play       Play               @relation(fields: [play_id], references: [id])
   company    Company?           @relation(fields: [company_id], references: [id])

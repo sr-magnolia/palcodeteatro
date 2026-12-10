@@ -1,0 +1,148 @@
+/**
+ * Shared types and helpers for the catalog pages (plays and productions).
+ * Types mirror the JSON returned by /api/plays and /api/productions.
+ */
+
+export type Lang = "es" | "en";
+
+export type RatingSummary = { average: number | null; count: number };
+
+export type PlaySummary = {
+  id: number;
+  title_es: string;
+  title_en: string;
+  synopsis_es: string | null;
+  synopsis_en: string | null;
+  genre: string;
+  origin_country: string;
+  premiere_year: number | null;
+  production_count: number;
+  rating: RatingSummary;
+};
+
+export type PlaysPage = {
+  data: PlaySummary[];
+  page: number;
+  pageSize: number;
+  total: number;
+};
+
+export type Theater = { id: number; name: string; city: string; country: string };
+export type Company = { id: number; name: string; country: string; verified: boolean };
+
+export type ProductionSummary = {
+  id: number;
+  play_id: number;
+  country: string;
+  city: string;
+  start_date: string | null;
+  end_date: string | null;
+  language: string;
+  company: Company | null;
+  theater: Theater | null;
+  rating: RatingSummary;
+};
+
+export type PlayDetail = Omit<PlaySummary, "production_count"> & {
+  productions: ProductionSummary[];
+};
+
+export type CastMember = {
+  person_id: number;
+  name: string;
+  role: "actor" | "director" | "playwright" | "designer";
+  character_name: string | null;
+  role_in_production: string | null;
+};
+
+export type Review = {
+  id: number;
+  overall_score: number | null;
+  review_text: string | null;
+  review_language: Lang;
+  has_spoiler: boolean;
+  created_at: string;
+};
+
+export type ProductionDetail = Omit<ProductionSummary, "rating"> & {
+  play: Omit<PlaySummary, "production_count" | "rating">;
+  cast: CastMember[];
+  rating: RatingSummary;
+  reviews: Review[];
+};
+
+export type LocalizedText = {
+  text: string | null;
+  /** Language the text is actually written in. */
+  lang: Lang;
+  /** True when the preferred language was empty and the other one was used. */
+  isFallback: boolean;
+};
+
+/**
+ * Picks the text for the active locale, falling back to the other language
+ * when the preferred one is empty.
+ */
+export function pickText(
+  es: string | null | undefined,
+  en: string | null | undefined,
+  locale: string,
+): LocalizedText {
+  const preferred: Lang = locale === "en" ? "en" : "es";
+  const other: Lang = preferred === "en" ? "es" : "en";
+  const values = { es: es?.trim() || null, en: en?.trim() || null };
+  if (values[preferred]) return { text: values[preferred], lang: preferred, isFallback: false };
+  if (values[other]) return { text: values[other], lang: other, isFallback: true };
+  return { text: null, lang: preferred, isFallback: false };
+}
+
+export function playTitle(play: { title_es: string; title_en: string }, locale: string) {
+  return pickText(play.title_es, play.title_en, locale);
+}
+
+export type Region = "mx" | "us" | "intl";
+
+export const REGIONS: readonly Region[] = ["mx", "us", "intl"];
+
+/** Lowercase country spellings that belong to the "mx" and "us" regions. */
+export const REGION_COUNTRIES: Record<Exclude<Region, "intl">, readonly string[]> = {
+  mx: ["mx", "mex", "méxico", "mexico"],
+  us: ["us", "usa", "united states", "estados unidos", "ee. uu.", "ee.uu."],
+};
+
+/** Maps a production/play country to the region tag used by RegionTag. */
+export function regionOf(country: string): Region {
+  const c = country.trim().toLowerCase();
+  if (REGION_COUNTRIES.mx.includes(c)) return "mx";
+  if (REGION_COUNTRIES.us.includes(c)) return "us";
+  return "intl";
+}
+
+/** A production returned by GET /api/productions (list view). */
+export type ProductionListItem = Omit<ProductionSummary, "rating"> & {
+  play: Omit<PlaySummary, "production_count" | "rating">;
+  rating: RatingSummary;
+};
+
+export type ProductionsPage = {
+  data: ProductionListItem[];
+  page: number;
+  pageSize: number;
+  total: number;
+};
+
+export type RunStatus = "upcoming" | "active" | "ended" | "unknown";
+
+/** Whether a production run is in the future, ongoing, finished or undated. */
+export function runStatus(
+  start: string | null,
+  end: string | null,
+  now: Date = new Date(),
+): RunStatus {
+  if (!start && !end) return "unknown";
+  const s = start ? new Date(start) : null;
+  const e = end ? new Date(end) : null;
+  if (e && e < now) return "ended";
+  if (s && s > now) return "upcoming";
+  return "active";
+}
