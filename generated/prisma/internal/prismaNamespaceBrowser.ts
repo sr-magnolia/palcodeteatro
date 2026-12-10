@@ -59,7 +59,8 @@ export const ModelName = {
   ProductionPerson: 'ProductionPerson',
   DiaryEntry: 'DiaryEntry',
   Review: 'Review',
-  ReviewCategory: 'ReviewCategory'
+  ReviewCategory: 'ReviewCategory',
+  ReviewLike: 'ReviewLike'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -194,6 +195,15 @@ export const ReviewCategoryScalarFieldEnum = {
 } as const
 
 export type ReviewCategoryScalarFieldEnum = (typeof ReviewCategoryScalarFieldEnum)[keyof typeof ReviewCategoryScalarFieldEnum]
+
+
+export const ReviewLikeScalarFieldEnum = {
+  user_sub: 'user_sub',
+  review_id: 'review_id',
+  created_at: 'created_at'
+} as const
+
+export type ReviewLikeScalarFieldEnum = (typeof ReviewLikeScalarFieldEnum)[keyof typeof ReviewLikeScalarFieldEnum]
 
 
 export const SortOrder = {

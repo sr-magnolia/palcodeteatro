@@ -62,3 +62,8 @@ export type Review = Prisma.ReviewModel
  * 
  */
 export type ReviewCategory = Prisma.ReviewCategoryModel
+/**
+ * Model ReviewLike
+ * 
+ */
+export type ReviewLike = Prisma.ReviewLikeModel

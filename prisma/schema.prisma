@@ -177,6 +177,7 @@ model Review {
   production  Production       @relation(fields: [production_id], references: [id])
   diary_entry DiaryEntry?      @relation(fields: [diary_entry_id], references: [id])
   categories  ReviewCategory[]
+  likes       ReviewLike[]
 
   @@index([production_id, region_tag])
   @@index([user_sub])
@@ -195,4 +196,16 @@ model ReviewCategory {
 
   @@unique([review_id, category])
   @@map("review_categories")
+}
+
+model ReviewLike {
+  user_sub   String
+  review_id  Int
+  created_at DateTime @default(now())
+
+  review Review @relation(fields: [review_id], references: [id], onDelete: Cascade)
+
+  @@id([user_sub, review_id])
+  @@index([review_id])
+  @@map("review_likes")
 }
