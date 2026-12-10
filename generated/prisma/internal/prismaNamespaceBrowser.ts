@@ -56,7 +56,10 @@ export const ModelName = {
   Company: 'Company',
   Production: 'Production',
   Person: 'Person',
-  ProductionPerson: 'ProductionPerson'
+  ProductionPerson: 'ProductionPerson',
+  DiaryEntry: 'DiaryEntry',
+  Review: 'Review',
+  ReviewCategory: 'ReviewCategory'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -146,6 +149,51 @@ export const ProductionPersonScalarFieldEnum = {
 } as const
 
 export type ProductionPersonScalarFieldEnum = (typeof ProductionPersonScalarFieldEnum)[keyof typeof ProductionPersonScalarFieldEnum]
+
+
+export const DiaryEntryScalarFieldEnum = {
+  id: 'id',
+  user_sub: 'user_sub',
+  production_id: 'production_id',
+  seen_at: 'seen_at',
+  seen_country: 'seen_country',
+  seen_city: 'seen_city',
+  theater_id: 'theater_id',
+  seat_section: 'seat_section',
+  seat_row: 'seat_row',
+  seat_number: 'seat_number',
+  private_note: 'private_note',
+  created_at: 'created_at'
+} as const
+
+export type DiaryEntryScalarFieldEnum = (typeof DiaryEntryScalarFieldEnum)[keyof typeof DiaryEntryScalarFieldEnum]
+
+
+export const ReviewScalarFieldEnum = {
+  id: 'id',
+  user_sub: 'user_sub',
+  production_id: 'production_id',
+  diary_entry_id: 'diary_entry_id',
+  overall_score: 'overall_score',
+  review_text: 'review_text',
+  review_language: 'review_language',
+  has_spoiler: 'has_spoiler',
+  template_role: 'template_role',
+  region_tag: 'region_tag',
+  created_at: 'created_at'
+} as const
+
+export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const ReviewCategoryScalarFieldEnum = {
+  id: 'id',
+  review_id: 'review_id',
+  category: 'category',
+  score: 'score'
+} as const
+
+export type ReviewCategoryScalarFieldEnum = (typeof ReviewCategoryScalarFieldEnum)[keyof typeof ReviewCategoryScalarFieldEnum]
 
 
 export const SortOrder = {

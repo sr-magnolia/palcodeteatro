@@ -26,3 +26,42 @@ export const ApprovalStatus = {
 } as const
 
 export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus]
+
+
+export const ReviewLanguage = {
+  es: 'es',
+  en: 'en'
+} as const
+
+export type ReviewLanguage = (typeof ReviewLanguage)[keyof typeof ReviewLanguage]
+
+
+export const TemplateRole = {
+  spectator: 'spectator',
+  artist: 'artist',
+  producer: 'producer'
+} as const
+
+export type TemplateRole = (typeof TemplateRole)[keyof typeof TemplateRole]
+
+
+export const RegionTag = {
+  mx: 'mx',
+  us: 'us',
+  intl: 'intl'
+} as const
+
+export type RegionTag = (typeof RegionTag)[keyof typeof RegionTag]
+
+
+export const ReviewCategoryType = {
+  text: 'text',
+  performance: 'performance',
+  direction: 'direction',
+  scenography: 'scenography',
+  costume: 'costume',
+  lighting: 'lighting',
+  sound: 'sound'
+} as const
+
+export type ReviewCategoryType = (typeof ReviewCategoryType)[keyof typeof ReviewCategoryType]

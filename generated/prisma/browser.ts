@@ -47,3 +47,18 @@ export type Person = Prisma.PersonModel
  * 
  */
 export type ProductionPerson = Prisma.ProductionPersonModel
+/**
+ * Model DiaryEntry
+ * 
+ */
+export type DiaryEntry = Prisma.DiaryEntryModel
+/**
+ * Model Review
+ * 
+ */
+export type Review = Prisma.ReviewModel
+/**
+ * Model ReviewCategory
+ * 
+ */
+export type ReviewCategory = Prisma.ReviewCategoryModel

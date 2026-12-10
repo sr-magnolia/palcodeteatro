@@ -217,6 +217,7 @@ export type TheaterWhereInput = {
   country?: Prisma.StringFilter<"Theater"> | string
   is_alternative_venue?: Prisma.BoolFilter<"Theater"> | boolean
   productions?: Prisma.ProductionListRelationFilter
+  diary_entries?: Prisma.DiaryEntryListRelationFilter
 }
 
 export type TheaterOrderByWithRelationInput = {
@@ -226,6 +227,7 @@ export type TheaterOrderByWithRelationInput = {
   country?: Prisma.SortOrder
   is_alternative_venue?: Prisma.SortOrder
   productions?: Prisma.ProductionOrderByRelationAggregateInput
+  diary_entries?: Prisma.DiaryEntryOrderByRelationAggregateInput
 }
 
 export type TheaterWhereUniqueInput = Prisma.AtLeast<{
@@ -238,6 +240,7 @@ export type TheaterWhereUniqueInput = Prisma.AtLeast<{
   country?: Prisma.StringFilter<"Theater"> | string
   is_alternative_venue?: Prisma.BoolFilter<"Theater"> | boolean
   productions?: Prisma.ProductionListRelationFilter
+  diary_entries?: Prisma.DiaryEntryListRelationFilter
 }, "id">
 
 export type TheaterOrderByWithAggregationInput = {
@@ -270,6 +273,7 @@ export type TheaterCreateInput = {
   country: string
   is_alternative_venue?: boolean
   productions?: Prisma.ProductionCreateNestedManyWithoutTheaterInput
+  diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutTheaterInput
 }
 
 export type TheaterUncheckedCreateInput = {
@@ -279,6 +283,7 @@ export type TheaterUncheckedCreateInput = {
   country: string
   is_alternative_venue?: boolean
   productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutTheaterInput
+  diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutTheaterInput
 }
 
 export type TheaterUpdateInput = {
@@ -287,6 +292,7 @@ export type TheaterUpdateInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
   productions?: Prisma.ProductionUpdateManyWithoutTheaterNestedInput
+  diary_entries?: Prisma.DiaryEntryUpdateManyWithoutTheaterNestedInput
 }
 
 export type TheaterUncheckedUpdateInput = {
@@ -296,6 +302,7 @@ export type TheaterUncheckedUpdateInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
   productions?: Prisma.ProductionUncheckedUpdateManyWithoutTheaterNestedInput
+  diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutTheaterNestedInput
 }
 
 export type TheaterCreateManyInput = {
@@ -378,11 +385,28 @@ export type TheaterUpdateOneWithoutProductionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TheaterUpdateToOneWithWhereWithoutProductionsInput, Prisma.TheaterUpdateWithoutProductionsInput>, Prisma.TheaterUncheckedUpdateWithoutProductionsInput>
 }
 
+export type TheaterCreateNestedOneWithoutDiary_entriesInput = {
+  create?: Prisma.XOR<Prisma.TheaterCreateWithoutDiary_entriesInput, Prisma.TheaterUncheckedCreateWithoutDiary_entriesInput>
+  connectOrCreate?: Prisma.TheaterCreateOrConnectWithoutDiary_entriesInput
+  connect?: Prisma.TheaterWhereUniqueInput
+}
+
+export type TheaterUpdateOneWithoutDiary_entriesNestedInput = {
+  create?: Prisma.XOR<Prisma.TheaterCreateWithoutDiary_entriesInput, Prisma.TheaterUncheckedCreateWithoutDiary_entriesInput>
+  connectOrCreate?: Prisma.TheaterCreateOrConnectWithoutDiary_entriesInput
+  upsert?: Prisma.TheaterUpsertWithoutDiary_entriesInput
+  disconnect?: Prisma.TheaterWhereInput | boolean
+  delete?: Prisma.TheaterWhereInput | boolean
+  connect?: Prisma.TheaterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TheaterUpdateToOneWithWhereWithoutDiary_entriesInput, Prisma.TheaterUpdateWithoutDiary_entriesInput>, Prisma.TheaterUncheckedUpdateWithoutDiary_entriesInput>
+}
+
 export type TheaterCreateWithoutProductionsInput = {
   name: string
   city: string
   country: string
   is_alternative_venue?: boolean
+  diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutTheaterInput
 }
 
 export type TheaterUncheckedCreateWithoutProductionsInput = {
@@ -391,6 +415,7 @@ export type TheaterUncheckedCreateWithoutProductionsInput = {
   city: string
   country: string
   is_alternative_venue?: boolean
+  diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutTheaterInput
 }
 
 export type TheaterCreateOrConnectWithoutProductionsInput = {
@@ -414,6 +439,7 @@ export type TheaterUpdateWithoutProductionsInput = {
   city?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diary_entries?: Prisma.DiaryEntryUpdateManyWithoutTheaterNestedInput
 }
 
 export type TheaterUncheckedUpdateWithoutProductionsInput = {
@@ -422,6 +448,57 @@ export type TheaterUncheckedUpdateWithoutProductionsInput = {
   city?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutTheaterNestedInput
+}
+
+export type TheaterCreateWithoutDiary_entriesInput = {
+  name: string
+  city: string
+  country: string
+  is_alternative_venue?: boolean
+  productions?: Prisma.ProductionCreateNestedManyWithoutTheaterInput
+}
+
+export type TheaterUncheckedCreateWithoutDiary_entriesInput = {
+  id?: number
+  name: string
+  city: string
+  country: string
+  is_alternative_venue?: boolean
+  productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutTheaterInput
+}
+
+export type TheaterCreateOrConnectWithoutDiary_entriesInput = {
+  where: Prisma.TheaterWhereUniqueInput
+  create: Prisma.XOR<Prisma.TheaterCreateWithoutDiary_entriesInput, Prisma.TheaterUncheckedCreateWithoutDiary_entriesInput>
+}
+
+export type TheaterUpsertWithoutDiary_entriesInput = {
+  update: Prisma.XOR<Prisma.TheaterUpdateWithoutDiary_entriesInput, Prisma.TheaterUncheckedUpdateWithoutDiary_entriesInput>
+  create: Prisma.XOR<Prisma.TheaterCreateWithoutDiary_entriesInput, Prisma.TheaterUncheckedCreateWithoutDiary_entriesInput>
+  where?: Prisma.TheaterWhereInput
+}
+
+export type TheaterUpdateToOneWithWhereWithoutDiary_entriesInput = {
+  where?: Prisma.TheaterWhereInput
+  data: Prisma.XOR<Prisma.TheaterUpdateWithoutDiary_entriesInput, Prisma.TheaterUncheckedUpdateWithoutDiary_entriesInput>
+}
+
+export type TheaterUpdateWithoutDiary_entriesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  productions?: Prisma.ProductionUpdateManyWithoutTheaterNestedInput
+}
+
+export type TheaterUncheckedUpdateWithoutDiary_entriesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  productions?: Prisma.ProductionUncheckedUpdateManyWithoutTheaterNestedInput
 }
 
 
@@ -431,10 +508,12 @@ export type TheaterUncheckedUpdateWithoutProductionsInput = {
 
 export type TheaterCountOutputType = {
   productions: number
+  diary_entries: number
 }
 
 export type TheaterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productions?: boolean | TheaterCountOutputTypeCountProductionsArgs
+  diary_entries?: boolean | TheaterCountOutputTypeCountDiary_entriesArgs
 }
 
 /**
@@ -454,6 +533,13 @@ export type TheaterCountOutputTypeCountProductionsArgs<ExtArgs extends runtime.T
   where?: Prisma.ProductionWhereInput
 }
 
+/**
+ * TheaterCountOutputType without action
+ */
+export type TheaterCountOutputTypeCountDiary_entriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DiaryEntryWhereInput
+}
+
 
 export type TheaterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -462,6 +548,7 @@ export type TheaterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   country?: boolean
   is_alternative_venue?: boolean
   productions?: boolean | Prisma.Theater$productionsArgs<ExtArgs>
+  diary_entries?: boolean | Prisma.Theater$diary_entriesArgs<ExtArgs>
   _count?: boolean | Prisma.TheaterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["theater"]>
 
@@ -492,6 +579,7 @@ export type TheaterSelectScalar = {
 export type TheaterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "city" | "country" | "is_alternative_venue", ExtArgs["result"]["theater"]>
 export type TheaterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productions?: boolean | Prisma.Theater$productionsArgs<ExtArgs>
+  diary_entries?: boolean | Prisma.Theater$diary_entriesArgs<ExtArgs>
   _count?: boolean | Prisma.TheaterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TheaterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -501,6 +589,7 @@ export type $TheaterPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Theater"
   objects: {
     productions: Prisma.$ProductionPayload<ExtArgs>[]
+    diary_entries: Prisma.$DiaryEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -903,6 +992,7 @@ readonly fields: TheaterFieldRefs;
 export interface Prisma__TheaterClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   productions<T extends Prisma.Theater$productionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Theater$productionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  diary_entries<T extends Prisma.Theater$diary_entriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Theater$diary_entriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiaryEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1351,6 +1441,30 @@ export type Theater$productionsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ProductionScalarFieldEnum | Prisma.ProductionScalarFieldEnum[]
+}
+
+/**
+ * Theater.diary_entries
+ */
+export type Theater$diary_entriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DiaryEntry
+   */
+  select?: Prisma.DiaryEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DiaryEntry
+   */
+  omit?: Prisma.DiaryEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DiaryEntryInclude<ExtArgs> | null
+  where?: Prisma.DiaryEntryWhereInput
+  orderBy?: Prisma.DiaryEntryOrderByWithRelationInput | Prisma.DiaryEntryOrderByWithRelationInput[]
+  cursor?: Prisma.DiaryEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DiaryEntryScalarFieldEnum | Prisma.DiaryEntryScalarFieldEnum[]
 }
 
 /**
