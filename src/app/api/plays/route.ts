@@ -3,7 +3,7 @@
  * POST /api/plays   Create a play (admin only).
  *
  * GET query params (all optional):
- *   genre, country (production country), city, company (id or name),
+ *   q (title search, es/en), genre, country (production country), city, company (id or name),
  *   language (production language), minRating (0.5-5), page, pageSize (max 50).
  * Only approved productions are considered for the production filters.
  */
@@ -36,6 +36,7 @@ function intParam(sp: URLSearchParams, key: string, def: number, min: number, ma
 export async function GET(request: NextRequest) {
   try {
     const sp = request.nextUrl.searchParams;
+    const q = param(sp, "q");
     const genre = param(sp, "genre");
     const country = param(sp, "country");
     const city = param(sp, "city");
@@ -64,6 +65,12 @@ export async function GET(request: NextRequest) {
     }
 
     const where: Prisma.PlayWhereInput = {};
+    if (q) {
+      where.OR = [
+        { title_es: { contains: q, mode: "insensitive" } },
+        { title_en: { contains: q, mode: "insensitive" } },
+      ];
+    }
     if (genre) where.genre = { equals: genre, mode: "insensitive" };
     if (country || city || company || language) {
       where.productions = { some: productionWhere };
