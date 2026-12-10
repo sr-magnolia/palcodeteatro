@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "home": "Home",
+    "catalog": "Catalogue",
+    "billboard": "Now Playing",
+    "diary": "My Diary",
+    "profile": "Profile",
+    "login": "Log in",
+    "register": "Sign up"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "An error occurred",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit"
+  }
+}

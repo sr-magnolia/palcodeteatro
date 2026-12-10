@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "catalog": "Catálogo",
+    "billboard": "En cartelera",
+    "diary": "Mi diario",
+    "profile": "Perfil",
+    "login": "Iniciar sesión",
+    "register": "Registrarse"
+  },
+  "common": {
+    "loading": "Cargando…",
+    "error": "Ha ocurrido un error",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar"
+  }
+}
