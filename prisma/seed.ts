@@ -1,0 +1,433 @@
+import 'dotenv/config'
+import { PrismaPg } from '@prisma/adapter-pg'
+import { PrismaClient, PersonRole } from '../generated/prisma/client'
+
+const connectionString = process.env.DATABASE_URL as string
+const adapter = new PrismaPg({ connectionString })
+const prisma = new PrismaClient({ adapter })
+
+async function main() {
+  console.log('🌱 Seeding database...')
+
+  // ── Theaters ─────────────────────────────────────────────────────────────
+  const palacioBA = await prisma.theater.upsert({
+    where: { id: 1 },
+    update: {},
+    create: {
+      name: 'Palacio de Bellas Artes',
+      city: 'Ciudad de México',
+      country: 'MX',
+      is_alternative_venue: false,
+    },
+  })
+
+  const teatroHidalgo = await prisma.theater.upsert({
+    where: { id: 2 },
+    update: {},
+    create: {
+      name: 'Teatro Hidalgo',
+      city: 'Ciudad de México',
+      country: 'MX',
+      is_alternative_venue: false,
+    },
+  })
+
+  const shubert = await prisma.theater.upsert({
+    where: { id: 3 },
+    update: {},
+    create: {
+      name: 'Shubert Theatre',
+      city: 'New York',
+      country: 'US',
+      is_alternative_venue: false,
+    },
+  })
+
+  const hammersmith = await prisma.theater.upsert({
+    where: { id: 4 },
+    update: {},
+    create: {
+      name: 'Hammersmith Apollo',
+      city: 'London',
+      country: 'GB',
+      is_alternative_venue: false,
+    },
+  })
+
+  const donmar = await prisma.theater.upsert({
+    where: { id: 5 },
+    update: {},
+    create: {
+      name: 'Donmar Warehouse',
+      city: 'London',
+      country: 'GB',
+      is_alternative_venue: true,
+    },
+  })
+
+  // ── Companies ─────────────────────────────────────────────────────────────
+  const ocesa = await prisma.company.upsert({
+    where: { id: 1 },
+    update: {},
+    create: { name: 'OCESA Teatro', country: 'MX', verified: true },
+  })
+
+  const theatricallyMx = await prisma.company.upsert({
+    where: { id: 2 },
+    update: {},
+    create: { name: 'Theatrically México', country: 'MX', verified: true },
+  })
+
+  const broadwayProd = await prisma.company.upsert({
+    where: { id: 3 },
+    update: {},
+    create: { name: 'Broadway Productions LLC', country: 'US', verified: true },
+  })
+
+  const westEndGroup = await prisma.company.upsert({
+    where: { id: 4 },
+    update: {},
+    create: { name: 'West End Group', country: 'GB', verified: true },
+  })
+
+  // ── Plays (5 obras) ───────────────────────────────────────────────────────
+  const hamiltonPlay = await prisma.play.upsert({
+    where: { id: 1 },
+    update: {},
+    create: {
+      title_es: 'Hamilton',
+      title_en: 'Hamilton',
+      synopsis_es:
+        'El ascenso de Alexander Hamilton narrado a través de música hip-hop, R&B y showtunes.',
+      synopsis_en:
+        'The rise of Alexander Hamilton told through hip-hop, R&B, and showtunes.',
+      genre: 'Musical',
+      origin_country: 'US',
+      premiere_year: 2015,
+    },
+  })
+
+  const hamletPlay = await prisma.play.upsert({
+    where: { id: 2 },
+    update: {},
+    create: {
+      title_es: 'Hamlet',
+      title_en: 'Hamlet',
+      synopsis_es:
+        'El príncipe Hamlet busca vengar la muerte de su padre en una espiral de traición y locura.',
+      synopsis_en:
+        "Prince Hamlet seeks to avenge his father's murder in a spiral of betrayal and madness.",
+      genre: 'Drama',
+      origin_country: 'GB',
+      premiere_year: 1603,
+    },
+  })
+
+  const bodasPlay = await prisma.play.upsert({
+    where: { id: 3 },
+    update: {},
+    create: {
+      title_es: 'Las bodas de Fígaro',
+      title_en: 'The Marriage of Figaro',
+      synopsis_es:
+        'Una comedia de enredos sobre el ingenioso sirviente Fígaro que supera las intrigas de su señor.',
+      synopsis_en:
+        "A comedy of errors about the ingenious servant Figaro outwitting his master's schemes.",
+      genre: 'Comedia',
+      origin_country: 'FR',
+      premiere_year: 1784,
+    },
+  })
+
+  const esperandoPlay = await prisma.play.upsert({
+    where: { id: 4 },
+    update: {},
+    create: {
+      title_es: 'Esperando a Godot',
+      title_en: 'Waiting for Godot',
+      synopsis_es:
+        'Vladimiro y Estragón aguardan indefinidamente a alguien llamado Godot que nunca llega.',
+      synopsis_en: 'Vladimir and Estragon wait endlessly for someone named Godot who never arrives.',
+      genre: 'Drama Absurdo',
+      origin_country: 'IE',
+      premiere_year: 1953,
+    },
+  })
+
+  const chicagoPlay = await prisma.play.upsert({
+    where: { id: 5 },
+    update: {},
+    create: {
+      title_es: 'Chicago',
+      title_en: 'Chicago',
+      synopsis_es:
+        'Una sátira del sistema judicial americano ambientada en el Chicago de los años 20, llena de jazz y vaudeville.',
+      synopsis_en:
+        'A satirical look at the American justice system set in 1920s Chicago, full of jazz and vaudeville.',
+      genre: 'Musical',
+      origin_country: 'US',
+      premiere_year: 1975,
+    },
+  })
+
+  // ── Persons ───────────────────────────────────────────────────────────────
+  const linManuel = await prisma.person.upsert({
+    where: { id: 1 },
+    update: {},
+    create: { name: 'Lin-Manuel Miranda', role: PersonRole.playwright },
+  })
+
+  const davidDiggs = await prisma.person.upsert({
+    where: { id: 2 },
+    update: {},
+    create: { name: 'Daveed Diggs', role: PersonRole.actor },
+  })
+
+  const branagh = await prisma.person.upsert({
+    where: { id: 3 },
+    update: {},
+    create: { name: 'Kenneth Branagh', role: PersonRole.director },
+  })
+
+  const beckett = await prisma.person.upsert({
+    where: { id: 4 },
+    update: {},
+    create: { name: 'Samuel Beckett', role: PersonRole.playwright },
+  })
+
+  const fosse = await prisma.person.upsert({
+    where: { id: 5 },
+    update: {},
+    create: { name: 'Bob Fosse', role: PersonRole.director },
+  })
+
+  // ── Productions (2 per play = 10 total) ───────────────────────────────────
+
+  // Hamilton: México + Broadway
+  const hamiltonMx = await prisma.production.upsert({
+    where: { id: 1 },
+    update: {},
+    create: {
+      play_id: hamiltonPlay.id,
+      company_id: ocesa.id,
+      country: 'MX',
+      city: 'Ciudad de México',
+      theater_id: teatroHidalgo.id,
+      start_date: new Date('2024-03-01'),
+      end_date: new Date('2024-06-30'),
+      language: 'es',
+    },
+  })
+
+  const hamiltonBway = await prisma.production.upsert({
+    where: { id: 2 },
+    update: {},
+    create: {
+      play_id: hamiltonPlay.id,
+      company_id: broadwayProd.id,
+      country: 'US',
+      city: 'New York',
+      theater_id: shubert.id,
+      start_date: new Date('2015-08-06'),
+      end_date: null,
+      language: 'en',
+    },
+  })
+
+  // Hamlet: México + West End
+  const hamletMx = await prisma.production.upsert({
+    where: { id: 3 },
+    update: {},
+    create: {
+      play_id: hamletPlay.id,
+      company_id: theatricallyMx.id,
+      country: 'MX',
+      city: 'Ciudad de México',
+      theater_id: palacioBA.id,
+      start_date: new Date('2024-09-15'),
+      end_date: new Date('2024-11-15'),
+      language: 'es',
+    },
+  })
+
+  const hamletWE = await prisma.production.upsert({
+    where: { id: 4 },
+    update: {},
+    create: {
+      play_id: hamletPlay.id,
+      company_id: westEndGroup.id,
+      country: 'GB',
+      city: 'London',
+      theater_id: donmar.id,
+      start_date: new Date('2024-01-10'),
+      end_date: new Date('2024-04-20'),
+      language: 'en',
+    },
+  })
+
+  // Las bodas de Fígaro: México + West End
+  const bodasMx = await prisma.production.upsert({
+    where: { id: 5 },
+    update: {},
+    create: {
+      play_id: bodasPlay.id,
+      company_id: ocesa.id,
+      country: 'MX',
+      city: 'Ciudad de México',
+      theater_id: palacioBA.id,
+      start_date: new Date('2023-11-01'),
+      end_date: new Date('2024-01-15'),
+      language: 'es',
+    },
+  })
+
+  const bodasWE = await prisma.production.upsert({
+    where: { id: 6 },
+    update: {},
+    create: {
+      play_id: bodasPlay.id,
+      company_id: westEndGroup.id,
+      country: 'GB',
+      city: 'London',
+      theater_id: hammersmith.id,
+      start_date: new Date('2024-05-01'),
+      end_date: new Date('2024-07-31'),
+      language: 'en',
+    },
+  })
+
+  // Esperando a Godot: Broadway + West End
+  const godotBway = await prisma.production.upsert({
+    where: { id: 7 },
+    update: {},
+    create: {
+      play_id: esperandoPlay.id,
+      company_id: broadwayProd.id,
+      country: 'US',
+      city: 'New York',
+      theater_id: shubert.id,
+      start_date: new Date('2024-02-14'),
+      end_date: new Date('2024-05-05'),
+      language: 'en',
+    },
+  })
+
+  const godotWE = await prisma.production.upsert({
+    where: { id: 8 },
+    update: {},
+    create: {
+      play_id: esperandoPlay.id,
+      company_id: westEndGroup.id,
+      country: 'GB',
+      city: 'London',
+      theater_id: donmar.id,
+      start_date: new Date('2023-09-01'),
+      end_date: new Date('2023-12-01'),
+      language: 'en',
+    },
+  })
+
+  // Chicago: México + Broadway
+  const chicagoMx = await prisma.production.upsert({
+    where: { id: 9 },
+    update: {},
+    create: {
+      play_id: chicagoPlay.id,
+      company_id: theatricallyMx.id,
+      country: 'MX',
+      city: 'Ciudad de México',
+      theater_id: teatroHidalgo.id,
+      start_date: new Date('2025-01-15'),
+      end_date: new Date('2025-04-30'),
+      language: 'es',
+    },
+  })
+
+  const chicagoBway = await prisma.production.upsert({
+    where: { id: 10 },
+    update: {},
+    create: {
+      play_id: chicagoPlay.id,
+      company_id: broadwayProd.id,
+      country: 'US',
+      city: 'New York',
+      theater_id: shubert.id,
+      start_date: new Date('1996-11-14'),
+      end_date: null,
+      language: 'en',
+    },
+  })
+
+  // ── ProductionPersons ─────────────────────────────────────────────────────
+  await prisma.productionPerson.upsert({
+    where: { production_id_person_id: { production_id: hamiltonBway.id, person_id: linManuel.id } },
+    update: {},
+    create: {
+      production_id: hamiltonBway.id,
+      person_id: linManuel.id,
+      character_name: 'Alexander Hamilton',
+      role_in_production: 'playwright & original lead',
+    },
+  })
+
+  await prisma.productionPerson.upsert({
+    where: { production_id_person_id: { production_id: hamiltonBway.id, person_id: davidDiggs.id } },
+    update: {},
+    create: {
+      production_id: hamiltonBway.id,
+      person_id: davidDiggs.id,
+      character_name: 'Marquis de Lafayette / Thomas Jefferson',
+      role_in_production: 'original cast',
+    },
+  })
+
+  await prisma.productionPerson.upsert({
+    where: { production_id_person_id: { production_id: hamletWE.id, person_id: branagh.id } },
+    update: {},
+    create: {
+      production_id: hamletWE.id,
+      person_id: branagh.id,
+      character_name: null,
+      role_in_production: 'director',
+    },
+  })
+
+  await prisma.productionPerson.upsert({
+    where: { production_id_person_id: { production_id: godotBway.id, person_id: beckett.id } },
+    update: {},
+    create: {
+      production_id: godotBway.id,
+      person_id: beckett.id,
+      character_name: null,
+      role_in_production: 'playwright',
+    },
+  })
+
+  await prisma.productionPerson.upsert({
+    where: { production_id_person_id: { production_id: chicagoBway.id, person_id: fosse.id } },
+    update: {},
+    create: {
+      production_id: chicagoBway.id,
+      person_id: fosse.id,
+      character_name: null,
+      role_in_production: 'original director & choreographer',
+    },
+  })
+
+  console.log('✅ Seed complete.')
+  console.log(`   Plays:             ${await prisma.play.count()}`)
+  console.log(`   Productions:       ${await prisma.production.count()}`)
+  console.log(`   Theaters:          ${await prisma.theater.count()}`)
+  console.log(`   Companies:         ${await prisma.company.count()}`)
+  console.log(`   Persons:           ${await prisma.person.count()}`)
+  console.log(`   ProductionPersons: ${await prisma.productionPerson.count()}`)
+}
+
+main()
+  .catch((e) => {
+    console.error(e)
+    process.exit(1)
+  })
+  .finally(async () => {
+    await prisma.$disconnect()
+  })

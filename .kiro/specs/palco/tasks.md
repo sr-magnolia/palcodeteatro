@@ -9,7 +9,7 @@
   - Crear la estructura de directorios `app/`, `components/`, `lib/`, `prisma/`, `messages/`
   - **Criterio:** `npm run dev` arranca sin errores; lint pasa limpio
 
-- [ ] 2. Configurar Prisma y el esquema inicial de la base de datos
+- [x] 2. Configurar Prisma y el esquema inicial de la base de datos
   - Instalar `prisma` y `@prisma/client`
   - Crear `prisma/schema.prisma` con los modelos: `Play`, `Production`, `Theater`, `Company`, `Person`, `ProductionPerson`
   - Configurar la conexión a PostgreSQL local para desarrollo (`.env` con `DATABASE_URL`)
