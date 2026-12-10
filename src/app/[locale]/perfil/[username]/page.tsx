@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
 import { StarRating } from "@/components/ui/StarRating";
 import { FollowButton } from "@/components/profile/FollowButton";
+import { Passport } from "@/components/passport/Passport";
 import { RetentionSection } from "@/components/profile/RetentionSection";
 import { fetchApi } from "@/lib/api-server";
 import { pickText } from "@/lib/catalog";
@@ -69,6 +70,10 @@ export default async function ProfilePage({
       </header>
 
       <RetentionSection username={profile.user.username} />
+
+      <section className="mt-10">
+        <Passport userId={profile.user.id} />
+      </section>
 
       {(tastes.genres.length > 0 || tastes.region || tastes.city) && (
         <section className="mt-6" aria-label={t("tastesTitle")}>

@@ -424,7 +424,28 @@
     "rankingPlays": "Obras más elegidas",
     "rankingEmpty": "Aún no hay elecciones esta semana.",
     "rankingCount": "{count, plural, one {# voto} other {# votos}}",
-    "killSpareLink": "Elimina una, salva tres"
+    "killSpareLink": "Elimina una, salva tres",
+    "passportLink": "Pasaporte teatral"
+  },
+  "passport": {
+    "title": "Pasaporte teatral",
+    "subtitle": "Tus insignias y el mapa de las ciudades donde has visto teatro.",
+    "badges": "Insignias",
+    "noBadges": "Aún no hay insignias. Registra funciones para desbloquearlas.",
+    "map": "Mapa del pasaporte",
+    "mapLocked": "El mapa se activa al registrar funciones en más de un país o ciudad.",
+    "mapLabel": "Mapa de ciudades visitadas",
+    "mapHint": "Pasa el cursor o toca un punto para ver los detalles.",
+    "stopLabel": "{city}, {country}: {count, plural, one {# función} other {# funciones}}",
+    "signIn": "Inicia sesión para ver tu pasaporte.",
+    "loadError": "No se pudo cargar el pasaporte.",
+    "desc": {
+      "broadway-debut": "Primera función en Nueva York",
+      "foro-alternativo": "Una función en un foro alternativo",
+      "espectador-global": "Funciones en 3 países",
+      "productor-viajero": "La misma obra en 2 países",
+      "palco-veterano": "50 funciones registradas"
+    }
   },
   "killSpare": {
     "title": "Elimina una, salva tres",

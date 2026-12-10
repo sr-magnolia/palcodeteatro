@@ -21,7 +21,7 @@ export type ProfileProduction = {
 };
 
 export type Profile = {
-  user: { username: string; display_name: string; created_at: string };
+  user: { id: number; username: string; display_name: string; created_at: string };
   /** Taste preferences captured during onboarding (public). */
   tastes: { genres: string[]; region: "mx" | "us" | "intl" | null; city: string | null };
   followers: number;
@@ -159,6 +159,7 @@ export async function getProfile(user: {
 
   return {
     user: {
+      id: user.id,
       username: user.username,
       display_name: user.display_name,
       created_at: user.created_at.toISOString(),

@@ -424,7 +424,28 @@
     "rankingPlays": "Most chosen plays",
     "rankingEmpty": "No choices this week yet.",
     "rankingCount": "{count, plural, one {# vote} other {# votes}}",
-    "killSpareLink": "Kill one, spare three"
+    "killSpareLink": "Kill one, spare three",
+    "passportLink": "Theatre passport"
+  },
+  "passport": {
+    "title": "Theatre passport",
+    "subtitle": "Your badges and a map of the cities where you have seen theatre.",
+    "badges": "Badges",
+    "noBadges": "No badges yet. Log performances to unlock them.",
+    "map": "Passport map",
+    "mapLocked": "The map unlocks once you log performances in more than one country or city.",
+    "mapLabel": "Map of visited cities",
+    "mapHint": "Hover or tap a point to see details.",
+    "stopLabel": "{city}, {country}: {count, plural, one {# performance} other {# performances}}",
+    "signIn": "Sign in to see your passport.",
+    "loadError": "Could not load the passport.",
+    "desc": {
+      "broadway-debut": "First performance in New York",
+      "foro-alternativo": "A performance at an alternative venue",
+      "espectador-global": "Performances in 3 countries",
+      "productor-viajero": "The same play in 2 countries",
+      "palco-veterano": "50 performances logged"
+    }
   },
   "killSpare": {
     "title": "Kill one, spare three",

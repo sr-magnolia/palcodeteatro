@@ -17,6 +17,9 @@ export default async function IdentityPage({ params }: { params: Promise<{ local
       >
         {t("killSpareLink")} →
       </Link>
+      <Link href="/identidad/pasaporte" className="mb-8 ml-6 inline-block text-palco-gold hover:underline">
+        {t("passportLink")} →
+      </Link>
       <IdentityGames />
     </div>
   );

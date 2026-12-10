@@ -19,6 +19,7 @@ import {
   toPublicEntry,
   validateDiaryEntry,
 } from "@/lib/diary-validation";
+import { awardBadges } from "@/lib/badges";
 import { prisma } from "@/lib/prisma";
 import { recordActivity } from "@/lib/streak";
 
@@ -80,7 +81,10 @@ export async function POST(request: Request) {
       },
     });
     await recordActivity(user);
-    return Response.json(toPublicEntry(entry), { status: 201 });
+    const newBadges = await awardBadges(user);
+    const body: Record<string, unknown> = toPublicEntry(entry);
+    body.new_badges = newBadges;
+    return Response.json(body, { status: 201 });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);
