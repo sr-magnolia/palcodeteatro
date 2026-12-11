@@ -39,6 +39,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# amplify gen 2
+amplify_outputs.json
+.amplify/
+
 # kiro
 .kiro/
 node_modules

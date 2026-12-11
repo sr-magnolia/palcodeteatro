@@ -1,6 +1,68 @@
 # Cognito User Pool — Setup Guide
 
-This guide explains how to create the Amazon Cognito User Pool that Palco uses for authentication. The pool cannot be provisioned programmatically without AWS credentials, so it must be created once manually (via the AWS Console or Amplify CLI) and then referenced in environment variables.
+> **Source of truth: the Amplify Gen 2 backend under `amplify/`.**
+> Authentication is now defined in code (`amplify/backend.ts`, `amplify/auth/resource.ts`, `amplify/auth/post-confirmation/`) and deployed per branch with `npx ampx pipeline-deploy` (CI) or `npx ampx sandbox` (local). The manual console steps in the **Legacy procedure** part of this guide describe how the existing pool was created. Follow them only to rebuild the pool by hand or to roll back. For the cutover and rollback steps, see `docs/migration-runbook.md`.
+
+---
+
+## Current setup (Amplify Gen 2)
+
+### How the backend uses the pool
+
+The backend uses `referenceAuth` to reference the existing Legacy_User_Pool. It does not create a new pool, so every user keeps the same `sub`, password and group membership. Amplify cannot modify a referenced pool. Anything `referenceAuth` does not manage (groups, the app client settings, the password policy) is still edited on the pool itself.
+
+`amplify/auth/resource.ts` reads these values from environment variables (set in the Amplify console, never committed):
+
+| Variable | Meaning |
+|---|---|
+| `LEGACY_USER_POOL_ID` | User pool ID of the existing pool |
+| `LEGACY_USER_POOL_CLIENT_ID` | App client ID (public client, no secret) |
+| `LEGACY_IDENTITY_POOL_ID` | Identity pool ID (see prerequisite below) |
+| `LEGACY_AUTH_ROLE_ARN` / `LEGACY_UNAUTH_ROLE_ARN` | IAM roles of the identity pool |
+| `LEGACY_SPECTATOR_GROUP_ROLE_ARN`, `LEGACY_ACTOR_GROUP_ROLE_ARN`, `LEGACY_PRODUCER_GROUP_ROLE_ARN`, `LEGACY_ADMIN_GROUP_ROLE_ARN` | IAM role of each group |
+
+`amplify/backend.ts` also needs `COGNITO_REGION` and `AWS_ACCOUNT_ID` to build the user pool ARN. The deploy fails with an error naming any variable that is missing.
+
+The values are the same for every branch, because all branches reference the same pool. Each branch gets its own identity pool and its own bucket (see `docs/s3-setup.md`).
+
+### Prerequisite: identity pool
+
+`referenceAuth` requires an identity pool with an authenticated and an unauthenticated IAM role. Palco had none, because it only uses the user pool. Create it once per branch and once per developer sandbox with:
+
+```bash
+bash scripts/migration/bootstrap-identity-pool.sh --help   # arguments and --dry-run
+```
+
+The script prints the `LEGACY_*` values to copy into the Amplify console. Run it first with `--dry-run` and review the commands.
+
+### Post Confirmation trigger (auto-assign `spectator`)
+
+The Lambda is now `amplify/auth/post-confirmation/handler.ts`, deployed by `defineFunction`. It replaces the manually created Lambda from the legacy procedure (section 3). On failure it logs `userName` and the error message and still returns the event, so the user's confirmation is not blocked.
+
+Because `referenceAuth` has no `triggers` option, `amplify/backend.ts` attaches the trigger to the referenced pool with two CDK resources:
+
+- An `AwsCustomResource` that calls Cognito `UpdateUserPool` with `LambdaConfig.PostConfirmation` set to the function ARN. Its IAM policy allows only `cognito-idp:UpdateUserPool` on the pool ARN.
+- A `AWS::Lambda::Permission` that lets `cognito-idp.amazonaws.com` invoke the function, scoped to the pool ARN.
+
+Do not attach a second trigger by hand. If the pool already has a manual Post Confirmation Lambda, the deploy replaces it. `UpdateUserPool` also resets any pool setting you leave out of the call, so if a deploy changes pool behavior, review the pool settings in the console afterwards.
+
+### Server-side permissions
+
+The Compute_Role (the IAM role attached to the Hosting SSR compute) needs `cognito-idp:AdminAddUserToGroup` on the pool ARN for role approvals. Amplify Gen 2 does not grant it automatically. Use the template in `docs/iam/compute-role-policy.json` and the steps in `docs/deploy-amplify.md`.
+
+### Environment variables
+
+`NEXT_PUBLIC_COGNITO_USER_POOL_ID`, `NEXT_PUBLIC_COGNITO_CLIENT_ID`, `COGNITO_REGION` and `COGNITO_USER_POOL_ID` keep the same names. In CI they are written to `.env.production` by `scripts/write-env-from-outputs.mjs`. In a sandbox, run `npx ampx sandbox`, then `node scripts/write-env-from-outputs.mjs .env.local`. The application does not read `amplify_outputs.json` at request time.
+
+### Verify
+
+Use section 5 of the legacy procedure below (sign-up, group assignment, `/api/auth/me`). The full post-cutover checklist is in `docs/migration-runbook.md`.
+
+---
+
+# Legacy procedure (manual console steps)
+
+Sections 1 to 6 below are the original manual procedure. They are kept to document how the existing pool and the previous Lambda trigger were created, and for rollback. Do not repeat them for new environments.
 
 ---
 
@@ -181,9 +243,11 @@ Expected response:
 
 ---
 
-## 6. Amplify CLI alternative (optional)
+## 6. Amplify CLI alternative (obsolete)
 
-If you prefer to provision the User Pool via CLI:
+> Superseded by the Amplify Gen 2 backend (see "Current setup" at the top). The commands below are for the Gen 1 CLI and should not be used for this project.
+
+Gen 1 procedure, kept for reference:
 
 ```bash
 npm install -g @aws-amplify/cli

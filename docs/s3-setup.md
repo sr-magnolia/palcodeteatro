@@ -1,6 +1,58 @@
 # Configuración de S3 (fotos de producción y tarjetas)
 
-Pasos manuales; el repositorio no crea recursos en AWS. Reemplaza `<REGION>`, `<ACCOUNT_ID>` y los nombres de bucket.
+> **Fuente de verdad: el backend de Amplify Gen 2 en `amplify/`.**
+> El bucket y sus reglas de acceso se definen en `amplify/storage/resource.ts` y `amplify/backend.ts`, y se despliegan por rama con `npx ampx pipeline-deploy` (CI) o `npx ampx sandbox` (local). Los pasos manuales de la sección **Procedimiento legado** describen cómo se crearon los buckets existentes (Legacy_Buckets). Úsalos solo para reconstruirlos a mano o para un rollback. Para el cutover y el rollback, consulta `docs/migration-runbook.md`.
+
+## Configuración actual (Amplify Gen 2)
+
+### Qué crea el backend
+
+- Un solo bucket por rama (`defineStorage`, nombre `palco-storage`) para fotos y tarjetas. Cada rama y cada sandbox tienen su propio bucket; producción (`main`) está separada del resto.
+- `productions/*`: sin reglas de acceso. Amplify niega todo por defecto, así que ningún invitado ni usuario autenticado del navegador puede leer, listar ni escribir. Las subidas, borrados y URLs pre-firmadas pasan por las rutas de API de admin con el Compute_Role.
+- `cards/*`: lectura de invitado (`allow.guest.to(['read'])`). Sin escritura, listado ni borrado para invitados en ningún prefijo.
+- Con un solo bucket, `S3_MEDIA_BUCKET` y `S3_CARDS_BUCKET` apuntan al mismo nombre.
+
+### Override de CDK: lectura pública de `cards/*`
+
+`defineStorage` concede el acceso de invitado mediante los roles del Identity Pool, y eso solo funciona con peticiones firmadas con SigV4. Un `<img src>` o un `fetch()` del navegador no lleva credenciales, así que la lectura anónima por HTTP GET necesita una política de bucket. `amplify/backend.ts` la añade (equivale a la política de la sección 3 del procedimiento legado):
+
+- Política de bucket: `s3:GetObject` anónimo solo sobre `<bucket>/cards/*`. Sin `s3:ListBucket` ni otros prefijos, así que `productions/*` sigue privado.
+- Cifrado SSE-S3, *Object Ownership* = *Bucket owner enforced*, y bloqueo de ACL públicas. `BlockPublicPolicy` y `RestrictPublicBuckets` quedan desactivados para que la política de `cards/*` surta efecto.
+- CORS: `GET` y `HEAD` desde `PRODUCTION_ORIGIN` y `http://localhost:3000`.
+- Política de eliminación `RETAIN` en el bucket y en su política, para que borrar la rama no borre los archivos.
+
+`PRODUCTION_ORIGIN` (por ejemplo `https://<TU_DOMINIO>`) debe estar definida en la consola de Amplify; el despliegue falla si falta.
+
+### Permisos del servidor (Compute_Role)
+
+Amplify Gen 2 no concede automáticamente acceso del backend al SSR de Hosting. Adjunta manualmente un rol con los permisos de `docs/iam/compute-role-policy.json` (los mismos de la sección 4 del procedimiento legado, apuntando al bucket de la rama). Los pasos están en `docs/deploy-amplify.md`.
+
+### Variables de entorno
+
+`S3_MEDIA_BUCKET`, `S3_MEDIA_REGION`, `S3_CARDS_BUCKET`, `S3_CARDS_REGION` y, opcionalmente, `S3_CARDS_PUBLIC_URL` mantienen sus nombres. En CI se escriben en `.env.production` con `scripts/write-env-from-outputs.mjs`. En un sandbox: `npx ampx sandbox` y luego `node scripts/write-env-from-outputs.mjs .env.local`. No se guardan claves de acceso.
+
+### Copia de objetos existentes
+
+Los buckets nuevos empiezan vacíos. Copia los objetos de los Legacy_Buckets con las mismas claves (así `productions.photo_key` sigue siendo válido) y verifica el resultado:
+
+```bash
+bash scripts/migration/copy-s3-objects.sh --help
+bash scripts/migration/verify-s3-copy.sh --help
+```
+
+Mientras la copia no termine, la app sigue usando los Legacy_Buckets. No borres los Legacy_Buckets hasta pasados 14 días del cutover.
+
+### Verificación
+
+Usa la sección 7 del procedimiento legado (subida con token de admin, 401/403/400, lectura firmada y lectura anónima de una tarjeta). La lista completa está en `docs/migration-runbook.md`.
+
+---
+
+# Procedimiento legado (pasos manuales en consola)
+
+Las secciones 1 a 7 y los límites de la API describen el procedimiento manual original, vigente para los Legacy_Buckets. No lo repitas para entornos nuevos.
+
+Pasos manuales; el repositorio no crea recursos en AWS con este procedimiento. Reemplaza `<REGION>`, `<ACCOUNT_ID>` y los nombres de bucket.
 
 ## Buckets
 

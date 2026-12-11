@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "MediaProductionsObjects",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::<MEDIA_BUCKET_NAME>/productions/*"
+    },
+    {
+      "Sid": "CardsPutObject",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject"],
+      "Resource": "arn:aws:s3:::<CARDS_BUCKET_NAME>/cards/*"
+    },
+    {
+      "Sid": "CognitoAddUserToGroup",
+      "Effect": "Allow",
+      "Action": ["cognito-idp:AdminAddUserToGroup"],
+      "Resource": "arn:aws:cognito-idp:<REGION>:<ACCOUNT_ID>:userpool/<USER_POOL_ID>"
+    }
+  ]
+}
