@@ -14,6 +14,8 @@ import { defineStorage } from '@aws-amplify/backend';
 export const storage = defineStorage({
   name: 'palco-storage',
   isDefault: true,
+  // Keep the bucket and its objects when a branch is deleted (Requirement 11.8).
+  keepOnDelete: true,
   access: (allow) => ({
     'productions/*': [],
     'cards/*': [allow.guest.to(['read'])],
