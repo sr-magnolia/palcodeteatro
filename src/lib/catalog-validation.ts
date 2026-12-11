@@ -98,3 +98,63 @@ export function validateProduction(body: Record<string, unknown>, partial: boole
   }
   return { data, approval_status };
 }
+
+// ---------------------------------------------------------------------------
+// Theater / Company / Person (admin catalog)
+// ---------------------------------------------------------------------------
+
+function bool(body: Record<string, unknown>, key: string): boolean | undefined {
+  const v = body[key];
+  if (v === undefined) return undefined;
+  if (typeof v !== "boolean") throw new HttpError(400, `"${key}" must be a boolean.`);
+  return v;
+}
+
+function requireSomething(data: Record<string, unknown>, partial: boolean) {
+  if (partial && Object.keys(data).length === 0) {
+    throw new HttpError(400, "No updatable fields provided.");
+  }
+}
+
+export function validateTheater(body: Record<string, unknown>, partial: boolean) {
+  rejectUnknownKeys(body, ["name", "city", "country", "is_alternative_venue"]);
+  const req = !partial;
+  const data = definedOnly({
+    name: str(body, "name", { required: req, max: 200 }) as string | undefined,
+    city: str(body, "city", { required: req, max: 120 }) as string | undefined,
+    country: str(body, "country", { required: req, max: 80 }) as string | undefined,
+    is_alternative_venue: bool(body, "is_alternative_venue"),
+  });
+  requireSomething(data, partial);
+  return data;
+}
+
+export function validateCompany(body: Record<string, unknown>, partial: boolean) {
+  rejectUnknownKeys(body, ["name", "country", "verified"]);
+  const req = !partial;
+  const data = definedOnly({
+    name: str(body, "name", { required: req, max: 200 }) as string | undefined,
+    country: str(body, "country", { required: req, max: 80 }) as string | undefined,
+    verified: bool(body, "verified"),
+  });
+  requireSomething(data, partial);
+  return data;
+}
+
+export const PERSON_ROLES = ["actor", "director", "playwright", "designer"] as const;
+export type PersonRoleValue = (typeof PERSON_ROLES)[number];
+
+export function validatePerson(body: Record<string, unknown>, partial: boolean) {
+  rejectUnknownKeys(body, ["name", "role"]);
+  const req = !partial;
+  const role = body.role;
+  if (role === undefined ? req : !PERSON_ROLES.includes(role as PersonRoleValue)) {
+    throw new HttpError(400, `"role" must be one of: ${PERSON_ROLES.join(", ")}.`);
+  }
+  const data = definedOnly({
+    name: str(body, "name", { required: req, max: 200 }) as string | undefined,
+    role: role as PersonRoleValue | undefined,
+  });
+  requireSomething(data, partial);
+  return data;
+}

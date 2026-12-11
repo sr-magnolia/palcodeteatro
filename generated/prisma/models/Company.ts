@@ -209,6 +209,7 @@ export type CompanyWhereInput = {
   country?: Prisma.StringFilter<"Company"> | string
   verified?: Prisma.BoolFilter<"Company"> | boolean
   productions?: Prisma.ProductionListRelationFilter
+  dynamics?: Prisma.EngagementDynamicListRelationFilter
 }
 
 export type CompanyOrderByWithRelationInput = {
@@ -217,6 +218,7 @@ export type CompanyOrderByWithRelationInput = {
   country?: Prisma.SortOrder
   verified?: Prisma.SortOrder
   productions?: Prisma.ProductionOrderByRelationAggregateInput
+  dynamics?: Prisma.EngagementDynamicOrderByRelationAggregateInput
 }
 
 export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -228,6 +230,7 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   country?: Prisma.StringFilter<"Company"> | string
   verified?: Prisma.BoolFilter<"Company"> | boolean
   productions?: Prisma.ProductionListRelationFilter
+  dynamics?: Prisma.EngagementDynamicListRelationFilter
 }, "id">
 
 export type CompanyOrderByWithAggregationInput = {
@@ -257,6 +260,7 @@ export type CompanyCreateInput = {
   country: string
   verified?: boolean
   productions?: Prisma.ProductionCreateNestedManyWithoutCompanyInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateInput = {
@@ -265,6 +269,7 @@ export type CompanyUncheckedCreateInput = {
   country: string
   verified?: boolean
   productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCompanyInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUpdateInput = {
@@ -272,6 +277,7 @@ export type CompanyUpdateInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   productions?: Prisma.ProductionUpdateManyWithoutCompanyNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateInput = {
@@ -280,6 +286,7 @@ export type CompanyUncheckedUpdateInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   productions?: Prisma.ProductionUncheckedUpdateManyWithoutCompanyNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateManyInput = {
@@ -352,10 +359,27 @@ export type CompanyUpdateOneWithoutProductionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutProductionsInput, Prisma.CompanyUpdateWithoutProductionsInput>, Prisma.CompanyUncheckedUpdateWithoutProductionsInput>
 }
 
+export type CompanyCreateNestedOneWithoutDynamicsInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutDynamicsInput, Prisma.CompanyUncheckedCreateWithoutDynamicsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutDynamicsInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneWithoutDynamicsNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutDynamicsInput, Prisma.CompanyUncheckedCreateWithoutDynamicsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutDynamicsInput
+  upsert?: Prisma.CompanyUpsertWithoutDynamicsInput
+  disconnect?: Prisma.CompanyWhereInput | boolean
+  delete?: Prisma.CompanyWhereInput | boolean
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutDynamicsInput, Prisma.CompanyUpdateWithoutDynamicsInput>, Prisma.CompanyUncheckedUpdateWithoutDynamicsInput>
+}
+
 export type CompanyCreateWithoutProductionsInput = {
   name: string
   country: string
   verified?: boolean
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutProductionsInput = {
@@ -363,6 +387,7 @@ export type CompanyUncheckedCreateWithoutProductionsInput = {
   name: string
   country: string
   verified?: boolean
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutProductionsInput = {
@@ -385,6 +410,7 @@ export type CompanyUpdateWithoutProductionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutProductionsInput = {
@@ -392,6 +418,53 @@ export type CompanyUncheckedUpdateWithoutProductionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateWithoutDynamicsInput = {
+  name: string
+  country: string
+  verified?: boolean
+  productions?: Prisma.ProductionCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutDynamicsInput = {
+  id?: number
+  name: string
+  country: string
+  verified?: boolean
+  productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutDynamicsInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutDynamicsInput, Prisma.CompanyUncheckedCreateWithoutDynamicsInput>
+}
+
+export type CompanyUpsertWithoutDynamicsInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutDynamicsInput, Prisma.CompanyUncheckedUpdateWithoutDynamicsInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutDynamicsInput, Prisma.CompanyUncheckedCreateWithoutDynamicsInput>
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutDynamicsInput = {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutDynamicsInput, Prisma.CompanyUncheckedUpdateWithoutDynamicsInput>
+}
+
+export type CompanyUpdateWithoutDynamicsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  productions?: Prisma.ProductionUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutDynamicsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  productions?: Prisma.ProductionUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 
@@ -401,10 +474,12 @@ export type CompanyUncheckedUpdateWithoutProductionsInput = {
 
 export type CompanyCountOutputType = {
   productions: number
+  dynamics: number
 }
 
 export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productions?: boolean | CompanyCountOutputTypeCountProductionsArgs
+  dynamics?: boolean | CompanyCountOutputTypeCountDynamicsArgs
 }
 
 /**
@@ -424,6 +499,13 @@ export type CompanyCountOutputTypeCountProductionsArgs<ExtArgs extends runtime.T
   where?: Prisma.ProductionWhereInput
 }
 
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountDynamicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EngagementDynamicWhereInput
+}
+
 
 export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -431,6 +513,7 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   country?: boolean
   verified?: boolean
   productions?: boolean | Prisma.Company$productionsArgs<ExtArgs>
+  dynamics?: boolean | Prisma.Company$dynamicsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["company"]>
 
@@ -458,6 +541,7 @@ export type CompanySelectScalar = {
 export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "country" | "verified", ExtArgs["result"]["company"]>
 export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productions?: boolean | Prisma.Company$productionsArgs<ExtArgs>
+  dynamics?: boolean | Prisma.Company$dynamicsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -467,6 +551,7 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Company"
   objects: {
     productions: Prisma.$ProductionPayload<ExtArgs>[]
+    dynamics: Prisma.$EngagementDynamicPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -868,6 +953,7 @@ readonly fields: CompanyFieldRefs;
 export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   productions<T extends Prisma.Company$productionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$productionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dynamics<T extends Prisma.Company$dynamicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$dynamicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EngagementDynamicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1315,6 +1401,30 @@ export type Company$productionsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ProductionScalarFieldEnum | Prisma.ProductionScalarFieldEnum[]
+}
+
+/**
+ * Company.dynamics
+ */
+export type Company$dynamicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EngagementDynamic
+   */
+  select?: Prisma.EngagementDynamicSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EngagementDynamic
+   */
+  omit?: Prisma.EngagementDynamicOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EngagementDynamicInclude<ExtArgs> | null
+  where?: Prisma.EngagementDynamicWhereInput
+  orderBy?: Prisma.EngagementDynamicOrderByWithRelationInput | Prisma.EngagementDynamicOrderByWithRelationInput[]
+  cursor?: Prisma.EngagementDynamicWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EngagementDynamicScalarFieldEnum | Prisma.EngagementDynamicScalarFieldEnum[]
 }
 
 /**

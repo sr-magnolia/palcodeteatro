@@ -76,7 +76,9 @@ export const ModelName = {
   KillSpareVote: 'KillSpareVote',
   Badge: 'Badge',
   UserBadge: 'UserBadge',
-  ArtistRecognition: 'ArtistRecognition'
+  ArtistRecognition: 'ArtistRecognition',
+  EngagementDynamic: 'EngagementDynamic',
+  DynamicCompletion: 'DynamicCompletion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -401,6 +403,33 @@ export const ArtistRecognitionScalarFieldEnum = {
 } as const
 
 export type ArtistRecognitionScalarFieldEnum = (typeof ArtistRecognitionScalarFieldEnum)[keyof typeof ArtistRecognitionScalarFieldEnum]
+
+
+export const EngagementDynamicScalarFieldEnum = {
+  id: 'id',
+  company_id: 'company_id',
+  production_id: 'production_id',
+  type: 'type',
+  title: 'title',
+  description: 'description',
+  conditions: 'conditions',
+  starts_at: 'starts_at',
+  ends_at: 'ends_at',
+  approved_by: 'approved_by',
+  status: 'status',
+  created_at: 'created_at'
+} as const
+
+export type EngagementDynamicScalarFieldEnum = (typeof EngagementDynamicScalarFieldEnum)[keyof typeof EngagementDynamicScalarFieldEnum]
+
+
+export const DynamicCompletionScalarFieldEnum = {
+  user_id: 'user_id',
+  dynamic_id: 'dynamic_id',
+  completed_at: 'completed_at'
+} as const
+
+export type DynamicCompletionScalarFieldEnum = (typeof DynamicCompletionScalarFieldEnum)[keyof typeof DynamicCompletionScalarFieldEnum]
 
 
 export const SortOrder = {

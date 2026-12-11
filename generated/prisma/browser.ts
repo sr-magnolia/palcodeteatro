@@ -147,3 +147,13 @@ export type UserBadge = Prisma.UserBadgeModel
  * 
  */
 export type ArtistRecognition = Prisma.ArtistRecognitionModel
+/**
+ * Model EngagementDynamic
+ * 
+ */
+export type EngagementDynamic = Prisma.EngagementDynamicModel
+/**
+ * Model DynamicCompletion
+ * 
+ */
+export type DynamicCompletion = Prisma.DynamicCompletionModel

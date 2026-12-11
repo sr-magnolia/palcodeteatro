@@ -56,6 +56,7 @@ model Company {
   verified Boolean @default(false)
 
   productions Production[]
+  dynamics    EngagementDynamic[]
 
   @@map("companies")
 }
@@ -76,29 +77,30 @@ model Production {
   approval_status ApprovalStatus @default(approved)
   created_by_sub  String?
 
-  play          Play               @relation(fields: [play_id], references: [id])
-  company       Company?           @relation(fields: [company_id], references: [id])
-  theater       Theater?           @relation(fields: [theater_id], references: [id])
-  persons       ProductionPerson[]
-  diary_entries DiaryEntry[]
-  reviews       Review[]
-  list_items    ListItem[]
-  dream_role_games       IdentityGame[] @relation("DreamRole")
-  thousand_times_games   IdentityGame[] @relation("ThousandTimes")
-  would_live_in_games    IdentityGame[] @relation("WouldLiveIn")
+  play                   Play                   @relation(fields: [play_id], references: [id])
+  company                Company?               @relation(fields: [company_id], references: [id])
+  theater                Theater?               @relation(fields: [theater_id], references: [id])
+  persons                ProductionPerson[]
+  diary_entries          DiaryEntry[]
+  reviews                Review[]
+  list_items             ListItem[]
+  dream_role_games       IdentityGame[]         @relation("DreamRole")
+  thousand_times_games   IdentityGame[]         @relation("ThousandTimes")
+  would_live_in_games    IdentityGame[]         @relation("WouldLiveIn")
   thousand_times_history ThousandTimesHistory[]
   kill_spare_votes       KillSpareVote[]
+  dynamics               EngagementDynamic[]
 
   @@map("productions")
 }
 
 model Person {
-  id   Int        @id @default(autoincrement())
-  name String
-  role PersonRole
+  id      Int        @id @default(autoincrement())
+  name    String
+  role    PersonRole
   // Links a verified actor account to the credited person (actor audience panel).
-  user_id Int?  @unique
-  user    User? @relation(fields: [user_id], references: [id], onDelete: SetNull)
+  user_id Int?       @unique
+  user    User?      @relation(fields: [user_id], references: [id], onDelete: SetNull)
 
   productions ProductionPerson[]
 
@@ -160,42 +162,44 @@ enum UiLanguage {
 // Existing tables (diary_entries, reviews, review_likes, productions.created_by_sub)
 // still reference users by Cognito sub; new social tables use User.id.
 model User {
-  id                   Int            @id @default(autoincrement())
-  cognito_sub          String         @unique
-  email                String         @unique
-  display_name         String
+  id                      Int            @id @default(autoincrement())
+  cognito_sub             String         @unique
+  email                   String         @unique
+  display_name            String
   // Public handle used in /perfil/[username]. Nullable so legacy rows stay valid;
   // always stored lowercase ([a-z0-9_-], 3-30 chars) by lib/users.ts.
-  username             String?        @unique
-  origin_country       String?
-  ui_language          UiLanguage     @default(es)
-  review_language      ReviewLanguage @default(es)
+  username                String?        @unique
+  origin_country          String?
+  ui_language             UiLanguage     @default(es)
+  review_language         ReviewLanguage @default(es)
   // Opt-in: actors only see audience data of users who enable this.
-  allow_actor_tracking Boolean        @default(false)
+  allow_actor_tracking    Boolean        @default(false)
   // Onboarding taste wizard (Requirement 10): favourite genres (Play.genre values),
   // main region and home city (used to suggest productions nearby).
-  favorite_genres      String[]       @default([])
-  main_region          RegionTag?
-  home_city            String?
+  favorite_genres         String[]       @default([])
+  main_region             RegionTag?
+  home_city               String?
   onboarding_completed_at DateTime?
-  created_at           DateTime       @default(now())
+  created_at              DateTime       @default(now())
 
-  roles          UserRole[] @relation("UserRoleUser")
-  verified_roles UserRole[] @relation("UserRoleVerifier")
-  following      Follow[]   @relation("Follower")
-  followers      Follow[]   @relation("Followee")
-  lists          List[]
-  daily_answers  DailyAnswer[]
-  streak         Streak?
-  identity_game  IdentityGame?
+  roles                  UserRole[]             @relation("UserRoleUser")
+  verified_roles         UserRole[]             @relation("UserRoleVerifier")
+  following              Follow[]               @relation("Follower")
+  followers              Follow[]               @relation("Followee")
+  lists                  List[]
+  daily_answers          DailyAnswer[]
+  streak                 Streak?
+  identity_game          IdentityGame?
   thousand_times_history ThousandTimesHistory[]
-  kill_spare_rounds KillSpareRound[]
-  badges         UserBadge[]
+  kill_spare_rounds      KillSpareRound[]
+  badges                 UserBadge[]
   person                 Person?
-  recognitions_sent      ArtistRecognition[] @relation("RecognitionActor")
-  recognitions_received  ArtistRecognition[] @relation("RecognitionFan")
-  role_requests          RoleRequest[] @relation("RoleRequestUser")
-  reviewed_role_requests RoleRequest[] @relation("RoleRequestReviewer")
+  recognitions_sent      ArtistRecognition[]    @relation("RecognitionActor")
+  recognitions_received  ArtistRecognition[]    @relation("RecognitionFan")
+  role_requests          RoleRequest[]          @relation("RoleRequestUser")
+  reviewed_role_requests RoleRequest[]          @relation("RoleRequestReviewer")
+  approved_dynamics      EngagementDynamic[]    @relation("DynamicApprover")
+  dynamic_completions    DynamicCompletion[]
 
   @@map("users")
 }
@@ -218,12 +222,12 @@ model UserRole {
 // an admin approves or rejects it. Only `role` values actor | producer are accepted
 // by the API. At most one pending request per (user, role) is enforced in code.
 model RoleRequest {
-  id          Int               @id @default(autoincrement())
+  id          Int            @id @default(autoincrement())
   user_id     Int
   role        UserRoleType
-  message     String?           @db.Text
-  status      ApprovalStatus    @default(pending)
-  created_at  DateTime          @default(now())
+  message     String?        @db.Text
+  status      ApprovalStatus @default(pending)
+  created_at  DateTime       @default(now())
   reviewed_at DateTime?
   reviewed_by Int?
 
@@ -402,10 +406,10 @@ model IdentityGame {
   would_live_protagonist       Boolean?
   updated_at                   DateTime  @updatedAt
 
-  user                User        @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  dream_role          Production? @relation("DreamRole", fields: [dream_role_production_id], references: [id], onDelete: SetNull)
-  thousand_times      Production? @relation("ThousandTimes", fields: [thousand_times_production_id], references: [id], onDelete: SetNull)
-  would_live_in       Production? @relation("WouldLiveIn", fields: [would_live_in_production_id], references: [id], onDelete: SetNull)
+  user           User        @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  dream_role     Production? @relation("DreamRole", fields: [dream_role_production_id], references: [id], onDelete: SetNull)
+  thousand_times Production? @relation("ThousandTimes", fields: [thousand_times_production_id], references: [id], onDelete: SetNull)
+  would_live_in  Production? @relation("WouldLiveIn", fields: [would_live_in_production_id], references: [id], onDelete: SetNull)
 
   @@index([dream_role_production_id])
   @@index([thousand_times_production_id])
@@ -433,11 +437,11 @@ enum KillSpareVoteType {
 }
 
 model KillSpareRound {
-  id        Int      @id @default(autoincrement())
-  user_id   Int
-  played_at DateTime @default(now())
+  id             Int      @id @default(autoincrement())
+  user_id        Int
+  played_at      DateTime @default(now())
   // The 4 productions offered in this round (fixed when the round is generated).
-  production_ids Int[] @default([])
+  production_ids Int[]    @default([])
 
   user  User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
   votes KillSpareVote[]
@@ -483,6 +487,7 @@ model UserBadge {
   @@index([badge_id])
   @@map("user_badges")
 }
+
 enum RecognitionType {
   public_thanks
   badge
@@ -504,4 +509,57 @@ model ArtistRecognition {
   @@index([actor_user_id, sent_at])
   @@index([fan_user_id])
   @@map("artist_recognitions")
+}
+
+enum DynamicType {
+  comeback_challenge
+  group_checkin
+  premiere_critic
+  season_marathon
+}
+
+enum DynamicStatus {
+  pending
+  active
+  paused
+  ended
+}
+
+// Requirement 9.3: attendance dynamics created by a producer for a production.
+// They start as "pending" until an admin approves them (approved_by is the admin's User.id).
+// conditions: { target: number (completions needed), required_visits?: number }.
+model EngagementDynamic {
+  id            Int           @id @default(autoincrement())
+  company_id    Int?
+  production_id Int
+  type          DynamicType
+  title         String
+  description   String?       @db.Text
+  conditions    Json
+  starts_at     DateTime
+  ends_at       DateTime
+  approved_by   Int?
+  status        DynamicStatus @default(pending)
+  created_at    DateTime      @default(now())
+
+  company     Company?            @relation(fields: [company_id], references: [id], onDelete: SetNull)
+  production  Production          @relation(fields: [production_id], references: [id], onDelete: Cascade)
+  approver    User?               @relation("DynamicApprover", fields: [approved_by], references: [id], onDelete: SetNull)
+  completions DynamicCompletion[]
+
+  @@index([production_id, status])
+  @@map("engagement_dynamics")
+}
+
+model DynamicCompletion {
+  user_id      Int
+  dynamic_id   Int
+  completed_at DateTime @default(now())
+
+  user    User              @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  dynamic EngagementDynamic @relation(fields: [dynamic_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, dynamic_id])
+  @@index([dynamic_id])
+  @@map("dynamic_completions")
 }

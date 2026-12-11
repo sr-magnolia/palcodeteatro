@@ -300,6 +300,8 @@ export type UserWhereInput = {
   recognitions_received?: Prisma.ArtistRecognitionListRelationFilter
   role_requests?: Prisma.RoleRequestListRelationFilter
   reviewed_role_requests?: Prisma.RoleRequestListRelationFilter
+  approved_dynamics?: Prisma.EngagementDynamicListRelationFilter
+  dynamic_completions?: Prisma.DynamicCompletionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -333,6 +335,8 @@ export type UserOrderByWithRelationInput = {
   recognitions_received?: Prisma.ArtistRecognitionOrderByRelationAggregateInput
   role_requests?: Prisma.RoleRequestOrderByRelationAggregateInput
   reviewed_role_requests?: Prisma.RoleRequestOrderByRelationAggregateInput
+  approved_dynamics?: Prisma.EngagementDynamicOrderByRelationAggregateInput
+  dynamic_completions?: Prisma.DynamicCompletionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -369,6 +373,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   recognitions_received?: Prisma.ArtistRecognitionListRelationFilter
   role_requests?: Prisma.RoleRequestListRelationFilter
   reviewed_role_requests?: Prisma.RoleRequestListRelationFilter
+  approved_dynamics?: Prisma.EngagementDynamicListRelationFilter
+  dynamic_completions?: Prisma.DynamicCompletionListRelationFilter
 }, "id" | "cognito_sub" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -443,6 +449,8 @@ export type UserCreateInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -476,6 +484,8 @@ export type UserUncheckedCreateInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -508,6 +518,8 @@ export type UserUpdateInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -541,6 +553,8 @@ export type UserUncheckedUpdateInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -919,6 +933,36 @@ export type UserUpdateOneRequiredWithoutRecognitions_receivedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecognitions_receivedInput, Prisma.UserUpdateWithoutRecognitions_receivedInput>, Prisma.UserUncheckedUpdateWithoutRecognitions_receivedInput>
 }
 
+export type UserCreateNestedOneWithoutApproved_dynamicsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApproved_dynamicsInput, Prisma.UserUncheckedCreateWithoutApproved_dynamicsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApproved_dynamicsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutApproved_dynamicsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApproved_dynamicsInput, Prisma.UserUncheckedCreateWithoutApproved_dynamicsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApproved_dynamicsInput
+  upsert?: Prisma.UserUpsertWithoutApproved_dynamicsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApproved_dynamicsInput, Prisma.UserUpdateWithoutApproved_dynamicsInput>, Prisma.UserUncheckedUpdateWithoutApproved_dynamicsInput>
+}
+
+export type UserCreateNestedOneWithoutDynamic_completionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDynamic_completionsInput, Prisma.UserUncheckedCreateWithoutDynamic_completionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDynamic_completionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDynamic_completionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDynamic_completionsInput, Prisma.UserUncheckedCreateWithoutDynamic_completionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDynamic_completionsInput
+  upsert?: Prisma.UserUpsertWithoutDynamic_completionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDynamic_completionsInput, Prisma.UserUpdateWithoutDynamic_completionsInput>, Prisma.UserUncheckedUpdateWithoutDynamic_completionsInput>
+}
+
 export type UserCreateWithoutPersonInput = {
   cognito_sub: string
   email: string
@@ -948,6 +992,8 @@ export type UserCreateWithoutPersonInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPersonInput = {
@@ -980,6 +1026,8 @@ export type UserUncheckedCreateWithoutPersonInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPersonInput = {
@@ -1027,6 +1075,8 @@ export type UserUpdateWithoutPersonInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPersonInput = {
@@ -1059,6 +1109,8 @@ export type UserUncheckedUpdateWithoutPersonInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRolesInput = {
@@ -1090,6 +1142,8 @@ export type UserCreateWithoutRolesInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -1122,6 +1176,8 @@ export type UserUncheckedCreateWithoutRolesInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -1158,6 +1214,8 @@ export type UserCreateWithoutVerified_rolesInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVerified_rolesInput = {
@@ -1190,6 +1248,8 @@ export type UserUncheckedCreateWithoutVerified_rolesInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVerified_rolesInput = {
@@ -1237,6 +1297,8 @@ export type UserUpdateWithoutRolesInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -1269,6 +1331,8 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutVerified_rolesInput = {
@@ -1311,6 +1375,8 @@ export type UserUpdateWithoutVerified_rolesInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerified_rolesInput = {
@@ -1343,6 +1409,8 @@ export type UserUncheckedUpdateWithoutVerified_rolesInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRole_requestsInput = {
@@ -1374,6 +1442,8 @@ export type UserCreateWithoutRole_requestsInput = {
   recognitions_sent?: Prisma.ArtistRecognitionCreateNestedManyWithoutActorInput
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRole_requestsInput = {
@@ -1406,6 +1476,8 @@ export type UserUncheckedCreateWithoutRole_requestsInput = {
   recognitions_sent?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutActorInput
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRole_requestsInput = {
@@ -1442,6 +1514,8 @@ export type UserCreateWithoutReviewed_role_requestsInput = {
   recognitions_sent?: Prisma.ArtistRecognitionCreateNestedManyWithoutActorInput
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewed_role_requestsInput = {
@@ -1474,6 +1548,8 @@ export type UserUncheckedCreateWithoutReviewed_role_requestsInput = {
   recognitions_sent?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutActorInput
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewed_role_requestsInput = {
@@ -1521,6 +1597,8 @@ export type UserUpdateWithoutRole_requestsInput = {
   recognitions_sent?: Prisma.ArtistRecognitionUpdateManyWithoutActorNestedInput
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRole_requestsInput = {
@@ -1553,6 +1631,8 @@ export type UserUncheckedUpdateWithoutRole_requestsInput = {
   recognitions_sent?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutActorNestedInput
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReviewed_role_requestsInput = {
@@ -1595,6 +1675,8 @@ export type UserUpdateWithoutReviewed_role_requestsInput = {
   recognitions_sent?: Prisma.ArtistRecognitionUpdateManyWithoutActorNestedInput
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewed_role_requestsInput = {
@@ -1627,6 +1709,8 @@ export type UserUncheckedUpdateWithoutReviewed_role_requestsInput = {
   recognitions_sent?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutActorNestedInput
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFollowingInput = {
@@ -1658,6 +1742,8 @@ export type UserCreateWithoutFollowingInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFollowingInput = {
@@ -1690,6 +1776,8 @@ export type UserUncheckedCreateWithoutFollowingInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFollowingInput = {
@@ -1726,6 +1814,8 @@ export type UserCreateWithoutFollowersInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFollowersInput = {
@@ -1758,6 +1848,8 @@ export type UserUncheckedCreateWithoutFollowersInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFollowersInput = {
@@ -1805,6 +1897,8 @@ export type UserUpdateWithoutFollowingInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFollowingInput = {
@@ -1837,6 +1931,8 @@ export type UserUncheckedUpdateWithoutFollowingInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutFollowersInput = {
@@ -1879,6 +1975,8 @@ export type UserUpdateWithoutFollowersInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFollowersInput = {
@@ -1911,6 +2009,8 @@ export type UserUncheckedUpdateWithoutFollowersInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutListsInput = {
@@ -1942,6 +2042,8 @@ export type UserCreateWithoutListsInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutListsInput = {
@@ -1974,6 +2076,8 @@ export type UserUncheckedCreateWithoutListsInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutListsInput = {
@@ -2021,6 +2125,8 @@ export type UserUpdateWithoutListsInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutListsInput = {
@@ -2053,6 +2159,8 @@ export type UserUncheckedUpdateWithoutListsInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutDaily_answersInput = {
@@ -2084,6 +2192,8 @@ export type UserCreateWithoutDaily_answersInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDaily_answersInput = {
@@ -2116,6 +2226,8 @@ export type UserUncheckedCreateWithoutDaily_answersInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDaily_answersInput = {
@@ -2163,6 +2275,8 @@ export type UserUpdateWithoutDaily_answersInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDaily_answersInput = {
@@ -2195,6 +2309,8 @@ export type UserUncheckedUpdateWithoutDaily_answersInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutStreakInput = {
@@ -2226,6 +2342,8 @@ export type UserCreateWithoutStreakInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutStreakInput = {
@@ -2258,6 +2376,8 @@ export type UserUncheckedCreateWithoutStreakInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutStreakInput = {
@@ -2305,6 +2425,8 @@ export type UserUpdateWithoutStreakInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStreakInput = {
@@ -2337,6 +2459,8 @@ export type UserUncheckedUpdateWithoutStreakInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutIdentity_gameInput = {
@@ -2368,6 +2492,8 @@ export type UserCreateWithoutIdentity_gameInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutIdentity_gameInput = {
@@ -2400,6 +2526,8 @@ export type UserUncheckedCreateWithoutIdentity_gameInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutIdentity_gameInput = {
@@ -2447,6 +2575,8 @@ export type UserUpdateWithoutIdentity_gameInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIdentity_gameInput = {
@@ -2479,6 +2609,8 @@ export type UserUncheckedUpdateWithoutIdentity_gameInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutThousand_times_historyInput = {
@@ -2510,6 +2642,8 @@ export type UserCreateWithoutThousand_times_historyInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutThousand_times_historyInput = {
@@ -2542,6 +2676,8 @@ export type UserUncheckedCreateWithoutThousand_times_historyInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutThousand_times_historyInput = {
@@ -2589,6 +2725,8 @@ export type UserUpdateWithoutThousand_times_historyInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutThousand_times_historyInput = {
@@ -2621,6 +2759,8 @@ export type UserUncheckedUpdateWithoutThousand_times_historyInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutKill_spare_roundsInput = {
@@ -2652,6 +2792,8 @@ export type UserCreateWithoutKill_spare_roundsInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutKill_spare_roundsInput = {
@@ -2684,6 +2826,8 @@ export type UserUncheckedCreateWithoutKill_spare_roundsInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutKill_spare_roundsInput = {
@@ -2731,6 +2875,8 @@ export type UserUpdateWithoutKill_spare_roundsInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutKill_spare_roundsInput = {
@@ -2763,6 +2909,8 @@ export type UserUncheckedUpdateWithoutKill_spare_roundsInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBadgesInput = {
@@ -2794,6 +2942,8 @@ export type UserCreateWithoutBadgesInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBadgesInput = {
@@ -2826,6 +2976,8 @@ export type UserUncheckedCreateWithoutBadgesInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBadgesInput = {
@@ -2873,6 +3025,8 @@ export type UserUpdateWithoutBadgesInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBadgesInput = {
@@ -2905,6 +3059,8 @@ export type UserUncheckedUpdateWithoutBadgesInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRecognitions_sentInput = {
@@ -2936,6 +3092,8 @@ export type UserCreateWithoutRecognitions_sentInput = {
   recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRecognitions_sentInput = {
@@ -2968,6 +3126,8 @@ export type UserUncheckedCreateWithoutRecognitions_sentInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRecognitions_sentInput = {
@@ -3004,6 +3164,8 @@ export type UserCreateWithoutRecognitions_receivedInput = {
   recognitions_sent?: Prisma.ArtistRecognitionCreateNestedManyWithoutActorInput
   role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRecognitions_receivedInput = {
@@ -3036,6 +3198,8 @@ export type UserUncheckedCreateWithoutRecognitions_receivedInput = {
   recognitions_sent?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutActorInput
   role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRecognitions_receivedInput = {
@@ -3083,6 +3247,8 @@ export type UserUpdateWithoutRecognitions_sentInput = {
   recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecognitions_sentInput = {
@@ -3115,6 +3281,8 @@ export type UserUncheckedUpdateWithoutRecognitions_sentInput = {
   recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutRecognitions_receivedInput = {
@@ -3157,6 +3325,8 @@ export type UserUpdateWithoutRecognitions_receivedInput = {
   recognitions_sent?: Prisma.ArtistRecognitionUpdateManyWithoutActorNestedInput
   role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecognitions_receivedInput = {
@@ -3189,6 +3359,308 @@ export type UserUncheckedUpdateWithoutRecognitions_receivedInput = {
   recognitions_sent?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutActorNestedInput
   role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutApproved_dynamicsInput = {
+  cognito_sub: string
+  email: string
+  display_name: string
+  username?: string | null
+  origin_country?: string | null
+  ui_language?: $Enums.UiLanguage
+  review_language?: $Enums.ReviewLanguage
+  allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
+  created_at?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
+  following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  lists?: Prisma.ListCreateNestedManyWithoutUserInput
+  daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
+  streak?: Prisma.StreakCreateNestedOneWithoutUserInput
+  identity_game?: Prisma.IdentityGameCreateNestedOneWithoutUserInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutUserInput
+  kill_spare_rounds?: Prisma.KillSpareRoundCreateNestedManyWithoutUserInput
+  badges?: Prisma.UserBadgeCreateNestedManyWithoutUserInput
+  person?: Prisma.PersonCreateNestedOneWithoutUserInput
+  recognitions_sent?: Prisma.ArtistRecognitionCreateNestedManyWithoutActorInput
+  recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
+  role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
+  reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutApproved_dynamicsInput = {
+  id?: number
+  cognito_sub: string
+  email: string
+  display_name: string
+  username?: string | null
+  origin_country?: string | null
+  ui_language?: $Enums.UiLanguage
+  review_language?: $Enums.ReviewLanguage
+  allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
+  created_at?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
+  following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
+  daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
+  streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
+  identity_game?: Prisma.IdentityGameUncheckedCreateNestedOneWithoutUserInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutUserInput
+  kill_spare_rounds?: Prisma.KillSpareRoundUncheckedCreateNestedManyWithoutUserInput
+  badges?: Prisma.UserBadgeUncheckedCreateNestedManyWithoutUserInput
+  person?: Prisma.PersonUncheckedCreateNestedOneWithoutUserInput
+  recognitions_sent?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutActorInput
+  recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
+  role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutApproved_dynamicsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApproved_dynamicsInput, Prisma.UserUncheckedCreateWithoutApproved_dynamicsInput>
+}
+
+export type UserUpsertWithoutApproved_dynamicsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApproved_dynamicsInput, Prisma.UserUncheckedUpdateWithoutApproved_dynamicsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApproved_dynamicsInput, Prisma.UserUncheckedCreateWithoutApproved_dynamicsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApproved_dynamicsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApproved_dynamicsInput, Prisma.UserUncheckedUpdateWithoutApproved_dynamicsInput>
+}
+
+export type UserUpdateWithoutApproved_dynamicsInput = {
+  cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
+  review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
+  allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
+  following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  lists?: Prisma.ListUpdateManyWithoutUserNestedInput
+  daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
+  streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
+  identity_game?: Prisma.IdentityGameUpdateOneWithoutUserNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutUserNestedInput
+  kill_spare_rounds?: Prisma.KillSpareRoundUpdateManyWithoutUserNestedInput
+  badges?: Prisma.UserBadgeUpdateManyWithoutUserNestedInput
+  person?: Prisma.PersonUpdateOneWithoutUserNestedInput
+  recognitions_sent?: Prisma.ArtistRecognitionUpdateManyWithoutActorNestedInput
+  recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
+  role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
+  reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApproved_dynamicsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
+  review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
+  allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
+  following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
+  daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
+  streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
+  identity_game?: Prisma.IdentityGameUncheckedUpdateOneWithoutUserNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutUserNestedInput
+  kill_spare_rounds?: Prisma.KillSpareRoundUncheckedUpdateManyWithoutUserNestedInput
+  badges?: Prisma.UserBadgeUncheckedUpdateManyWithoutUserNestedInput
+  person?: Prisma.PersonUncheckedUpdateOneWithoutUserNestedInput
+  recognitions_sent?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutActorNestedInput
+  recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
+  role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutDynamic_completionsInput = {
+  cognito_sub: string
+  email: string
+  display_name: string
+  username?: string | null
+  origin_country?: string | null
+  ui_language?: $Enums.UiLanguage
+  review_language?: $Enums.ReviewLanguage
+  allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
+  created_at?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
+  following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  lists?: Prisma.ListCreateNestedManyWithoutUserInput
+  daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
+  streak?: Prisma.StreakCreateNestedOneWithoutUserInput
+  identity_game?: Prisma.IdentityGameCreateNestedOneWithoutUserInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutUserInput
+  kill_spare_rounds?: Prisma.KillSpareRoundCreateNestedManyWithoutUserInput
+  badges?: Prisma.UserBadgeCreateNestedManyWithoutUserInput
+  person?: Prisma.PersonCreateNestedOneWithoutUserInput
+  recognitions_sent?: Prisma.ArtistRecognitionCreateNestedManyWithoutActorInput
+  recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
+  role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
+  reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutDynamic_completionsInput = {
+  id?: number
+  cognito_sub: string
+  email: string
+  display_name: string
+  username?: string | null
+  origin_country?: string | null
+  ui_language?: $Enums.UiLanguage
+  review_language?: $Enums.ReviewLanguage
+  allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
+  created_at?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
+  following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
+  daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
+  streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
+  identity_game?: Prisma.IdentityGameUncheckedCreateNestedOneWithoutUserInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutUserInput
+  kill_spare_rounds?: Prisma.KillSpareRoundUncheckedCreateNestedManyWithoutUserInput
+  badges?: Prisma.UserBadgeUncheckedCreateNestedManyWithoutUserInput
+  person?: Prisma.PersonUncheckedCreateNestedOneWithoutUserInput
+  recognitions_sent?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutActorInput
+  recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
+  role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutDynamic_completionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDynamic_completionsInput, Prisma.UserUncheckedCreateWithoutDynamic_completionsInput>
+}
+
+export type UserUpsertWithoutDynamic_completionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDynamic_completionsInput, Prisma.UserUncheckedUpdateWithoutDynamic_completionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDynamic_completionsInput, Prisma.UserUncheckedCreateWithoutDynamic_completionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDynamic_completionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDynamic_completionsInput, Prisma.UserUncheckedUpdateWithoutDynamic_completionsInput>
+}
+
+export type UserUpdateWithoutDynamic_completionsInput = {
+  cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
+  review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
+  allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
+  following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  lists?: Prisma.ListUpdateManyWithoutUserNestedInput
+  daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
+  streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
+  identity_game?: Prisma.IdentityGameUpdateOneWithoutUserNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutUserNestedInput
+  kill_spare_rounds?: Prisma.KillSpareRoundUpdateManyWithoutUserNestedInput
+  badges?: Prisma.UserBadgeUpdateManyWithoutUserNestedInput
+  person?: Prisma.PersonUpdateOneWithoutUserNestedInput
+  recognitions_sent?: Prisma.ArtistRecognitionUpdateManyWithoutActorNestedInput
+  recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
+  role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
+  reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDynamic_completionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
+  review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
+  allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
+  following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
+  daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
+  streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
+  identity_game?: Prisma.IdentityGameUncheckedUpdateOneWithoutUserNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutUserNestedInput
+  kill_spare_rounds?: Prisma.KillSpareRoundUncheckedUpdateManyWithoutUserNestedInput
+  badges?: Prisma.UserBadgeUncheckedUpdateManyWithoutUserNestedInput
+  person?: Prisma.PersonUncheckedUpdateOneWithoutUserNestedInput
+  recognitions_sent?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutActorNestedInput
+  recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
+  role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 
@@ -3210,6 +3682,8 @@ export type UserCountOutputType = {
   recognitions_received: number
   role_requests: number
   reviewed_role_requests: number
+  approved_dynamics: number
+  dynamic_completions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3226,6 +3700,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   recognitions_received?: boolean | UserCountOutputTypeCountRecognitions_receivedArgs
   role_requests?: boolean | UserCountOutputTypeCountRole_requestsArgs
   reviewed_role_requests?: boolean | UserCountOutputTypeCountReviewed_role_requestsArgs
+  approved_dynamics?: boolean | UserCountOutputTypeCountApproved_dynamicsArgs
+  dynamic_completions?: boolean | UserCountOutputTypeCountDynamic_completionsArgs
 }
 
 /**
@@ -3329,6 +3805,20 @@ export type UserCountOutputTypeCountReviewed_role_requestsArgs<ExtArgs extends r
   where?: Prisma.RoleRequestWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApproved_dynamicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EngagementDynamicWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDynamic_completionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DynamicCompletionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3361,6 +3851,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   recognitions_received?: boolean | Prisma.User$recognitions_receivedArgs<ExtArgs>
   role_requests?: boolean | Prisma.User$role_requestsArgs<ExtArgs>
   reviewed_role_requests?: boolean | Prisma.User$reviewed_role_requestsArgs<ExtArgs>
+  approved_dynamics?: boolean | Prisma.User$approved_dynamicsArgs<ExtArgs>
+  dynamic_completions?: boolean | Prisma.User$dynamic_completionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3433,6 +3925,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   recognitions_received?: boolean | Prisma.User$recognitions_receivedArgs<ExtArgs>
   role_requests?: boolean | Prisma.User$role_requestsArgs<ExtArgs>
   reviewed_role_requests?: boolean | Prisma.User$reviewed_role_requestsArgs<ExtArgs>
+  approved_dynamics?: boolean | Prisma.User$approved_dynamicsArgs<ExtArgs>
+  dynamic_completions?: boolean | Prisma.User$dynamic_completionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3457,6 +3951,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     recognitions_received: Prisma.$ArtistRecognitionPayload<ExtArgs>[]
     role_requests: Prisma.$RoleRequestPayload<ExtArgs>[]
     reviewed_role_requests: Prisma.$RoleRequestPayload<ExtArgs>[]
+    approved_dynamics: Prisma.$EngagementDynamicPayload<ExtArgs>[]
+    dynamic_completions: Prisma.$DynamicCompletionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -3883,6 +4379,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   recognitions_received<T extends Prisma.User$recognitions_receivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recognitions_receivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArtistRecognitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   role_requests<T extends Prisma.User$role_requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$role_requestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoleRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewed_role_requests<T extends Prisma.User$reviewed_role_requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewed_role_requestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoleRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approved_dynamics<T extends Prisma.User$approved_dynamicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approved_dynamicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EngagementDynamicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dynamic_completions<T extends Prisma.User$dynamic_completionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dynamic_completionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DynamicCompletionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4685,6 +5183,54 @@ export type User$reviewed_role_requestsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.RoleRequestScalarFieldEnum | Prisma.RoleRequestScalarFieldEnum[]
+}
+
+/**
+ * User.approved_dynamics
+ */
+export type User$approved_dynamicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EngagementDynamic
+   */
+  select?: Prisma.EngagementDynamicSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EngagementDynamic
+   */
+  omit?: Prisma.EngagementDynamicOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EngagementDynamicInclude<ExtArgs> | null
+  where?: Prisma.EngagementDynamicWhereInput
+  orderBy?: Prisma.EngagementDynamicOrderByWithRelationInput | Prisma.EngagementDynamicOrderByWithRelationInput[]
+  cursor?: Prisma.EngagementDynamicWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EngagementDynamicScalarFieldEnum | Prisma.EngagementDynamicScalarFieldEnum[]
+}
+
+/**
+ * User.dynamic_completions
+ */
+export type User$dynamic_completionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DynamicCompletion
+   */
+  select?: Prisma.DynamicCompletionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DynamicCompletion
+   */
+  omit?: Prisma.DynamicCompletionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DynamicCompletionInclude<ExtArgs> | null
+  where?: Prisma.DynamicCompletionWhereInput
+  orderBy?: Prisma.DynamicCompletionOrderByWithRelationInput | Prisma.DynamicCompletionOrderByWithRelationInput[]
+  cursor?: Prisma.DynamicCompletionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DynamicCompletionScalarFieldEnum | Prisma.DynamicCompletionScalarFieldEnum[]
 }
 
 /**

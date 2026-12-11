@@ -296,6 +296,7 @@ export type ProductionWhereInput = {
   would_live_in_games?: Prisma.IdentityGameListRelationFilter
   thousand_times_history?: Prisma.ThousandTimesHistoryListRelationFilter
   kill_spare_votes?: Prisma.KillSpareVoteListRelationFilter
+  dynamics?: Prisma.EngagementDynamicListRelationFilter
 }
 
 export type ProductionOrderByWithRelationInput = {
@@ -323,6 +324,7 @@ export type ProductionOrderByWithRelationInput = {
   would_live_in_games?: Prisma.IdentityGameOrderByRelationAggregateInput
   thousand_times_history?: Prisma.ThousandTimesHistoryOrderByRelationAggregateInput
   kill_spare_votes?: Prisma.KillSpareVoteOrderByRelationAggregateInput
+  dynamics?: Prisma.EngagementDynamicOrderByRelationAggregateInput
 }
 
 export type ProductionWhereUniqueInput = Prisma.AtLeast<{
@@ -353,6 +355,7 @@ export type ProductionWhereUniqueInput = Prisma.AtLeast<{
   would_live_in_games?: Prisma.IdentityGameListRelationFilter
   thousand_times_history?: Prisma.ThousandTimesHistoryListRelationFilter
   kill_spare_votes?: Prisma.KillSpareVoteListRelationFilter
+  dynamics?: Prisma.EngagementDynamicListRelationFilter
 }, "id">
 
 export type ProductionOrderByWithAggregationInput = {
@@ -414,6 +417,7 @@ export type ProductionCreateInput = {
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateInput = {
@@ -438,6 +442,7 @@ export type ProductionUncheckedCreateInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUpdateInput = {
@@ -461,6 +466,7 @@ export type ProductionUpdateInput = {
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateInput = {
@@ -485,6 +491,7 @@ export type ProductionUncheckedUpdateInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateManyInput = {
@@ -873,6 +880,20 @@ export type ProductionUpdateOneRequiredWithoutKill_spare_votesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductionUpdateToOneWithWhereWithoutKill_spare_votesInput, Prisma.ProductionUpdateWithoutKill_spare_votesInput>, Prisma.ProductionUncheckedUpdateWithoutKill_spare_votesInput>
 }
 
+export type ProductionCreateNestedOneWithoutDynamicsInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutDynamicsInput, Prisma.ProductionUncheckedCreateWithoutDynamicsInput>
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutDynamicsInput
+  connect?: Prisma.ProductionWhereUniqueInput
+}
+
+export type ProductionUpdateOneRequiredWithoutDynamicsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutDynamicsInput, Prisma.ProductionUncheckedCreateWithoutDynamicsInput>
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutDynamicsInput
+  upsert?: Prisma.ProductionUpsertWithoutDynamicsInput
+  connect?: Prisma.ProductionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductionUpdateToOneWithWhereWithoutDynamicsInput, Prisma.ProductionUpdateWithoutDynamicsInput>, Prisma.ProductionUncheckedUpdateWithoutDynamicsInput>
+}
+
 export type ProductionCreateWithoutPlayInput = {
   country: string
   city: string
@@ -893,6 +914,7 @@ export type ProductionCreateWithoutPlayInput = {
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutPlayInput = {
@@ -916,6 +938,7 @@ export type ProductionUncheckedCreateWithoutPlayInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutPlayInput = {
@@ -982,6 +1005,7 @@ export type ProductionCreateWithoutTheaterInput = {
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutTheaterInput = {
@@ -1005,6 +1029,7 @@ export type ProductionUncheckedCreateWithoutTheaterInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutTheaterInput = {
@@ -1053,6 +1078,7 @@ export type ProductionCreateWithoutCompanyInput = {
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutCompanyInput = {
@@ -1076,6 +1102,7 @@ export type ProductionUncheckedCreateWithoutCompanyInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutCompanyInput = {
@@ -1124,6 +1151,7 @@ export type ProductionCreateWithoutPersonsInput = {
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutPersonsInput = {
@@ -1147,6 +1175,7 @@ export type ProductionUncheckedCreateWithoutPersonsInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutPersonsInput = {
@@ -1185,6 +1214,7 @@ export type ProductionUpdateWithoutPersonsInput = {
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutPersonsInput = {
@@ -1208,6 +1238,7 @@ export type ProductionUncheckedUpdateWithoutPersonsInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateWithoutList_itemsInput = {
@@ -1230,6 +1261,7 @@ export type ProductionCreateWithoutList_itemsInput = {
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutList_itemsInput = {
@@ -1253,6 +1285,7 @@ export type ProductionUncheckedCreateWithoutList_itemsInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutList_itemsInput = {
@@ -1291,6 +1324,7 @@ export type ProductionUpdateWithoutList_itemsInput = {
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutList_itemsInput = {
@@ -1314,6 +1348,7 @@ export type ProductionUncheckedUpdateWithoutList_itemsInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateWithoutDiary_entriesInput = {
@@ -1336,6 +1371,7 @@ export type ProductionCreateWithoutDiary_entriesInput = {
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutDiary_entriesInput = {
@@ -1359,6 +1395,7 @@ export type ProductionUncheckedCreateWithoutDiary_entriesInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutDiary_entriesInput = {
@@ -1397,6 +1434,7 @@ export type ProductionUpdateWithoutDiary_entriesInput = {
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutDiary_entriesInput = {
@@ -1420,6 +1458,7 @@ export type ProductionUncheckedUpdateWithoutDiary_entriesInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateWithoutReviewsInput = {
@@ -1442,6 +1481,7 @@ export type ProductionCreateWithoutReviewsInput = {
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutReviewsInput = {
@@ -1465,6 +1505,7 @@ export type ProductionUncheckedCreateWithoutReviewsInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutReviewsInput = {
@@ -1503,6 +1544,7 @@ export type ProductionUpdateWithoutReviewsInput = {
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutReviewsInput = {
@@ -1526,6 +1568,7 @@ export type ProductionUncheckedUpdateWithoutReviewsInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateWithoutDream_role_gamesInput = {
@@ -1548,6 +1591,7 @@ export type ProductionCreateWithoutDream_role_gamesInput = {
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutDream_role_gamesInput = {
@@ -1571,6 +1615,7 @@ export type ProductionUncheckedCreateWithoutDream_role_gamesInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutDream_role_gamesInput = {
@@ -1598,6 +1643,7 @@ export type ProductionCreateWithoutThousand_times_gamesInput = {
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutThousand_times_gamesInput = {
@@ -1621,6 +1667,7 @@ export type ProductionUncheckedCreateWithoutThousand_times_gamesInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutThousand_times_gamesInput = {
@@ -1648,6 +1695,7 @@ export type ProductionCreateWithoutWould_live_in_gamesInput = {
   thousand_times_games?: Prisma.IdentityGameCreateNestedManyWithoutThousand_timesInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutWould_live_in_gamesInput = {
@@ -1671,6 +1719,7 @@ export type ProductionUncheckedCreateWithoutWould_live_in_gamesInput = {
   thousand_times_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutThousand_timesInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutWould_live_in_gamesInput = {
@@ -1709,6 +1758,7 @@ export type ProductionUpdateWithoutDream_role_gamesInput = {
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutDream_role_gamesInput = {
@@ -1732,6 +1782,7 @@ export type ProductionUncheckedUpdateWithoutDream_role_gamesInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUpsertWithoutThousand_times_gamesInput = {
@@ -1765,6 +1816,7 @@ export type ProductionUpdateWithoutThousand_times_gamesInput = {
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutThousand_times_gamesInput = {
@@ -1788,6 +1840,7 @@ export type ProductionUncheckedUpdateWithoutThousand_times_gamesInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUpsertWithoutWould_live_in_gamesInput = {
@@ -1821,6 +1874,7 @@ export type ProductionUpdateWithoutWould_live_in_gamesInput = {
   thousand_times_games?: Prisma.IdentityGameUpdateManyWithoutThousand_timesNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutWould_live_in_gamesInput = {
@@ -1844,6 +1898,7 @@ export type ProductionUncheckedUpdateWithoutWould_live_in_gamesInput = {
   thousand_times_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutThousand_timesNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateWithoutThousand_times_historyInput = {
@@ -1866,6 +1921,7 @@ export type ProductionCreateWithoutThousand_times_historyInput = {
   thousand_times_games?: Prisma.IdentityGameCreateNestedManyWithoutThousand_timesInput
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutThousand_times_historyInput = {
@@ -1889,6 +1945,7 @@ export type ProductionUncheckedCreateWithoutThousand_times_historyInput = {
   thousand_times_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutThousand_timesInput
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutThousand_times_historyInput = {
@@ -1927,6 +1984,7 @@ export type ProductionUpdateWithoutThousand_times_historyInput = {
   thousand_times_games?: Prisma.IdentityGameUpdateManyWithoutThousand_timesNestedInput
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutThousand_times_historyInput = {
@@ -1950,6 +2008,7 @@ export type ProductionUncheckedUpdateWithoutThousand_times_historyInput = {
   thousand_times_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutThousand_timesNestedInput
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateWithoutKill_spare_votesInput = {
@@ -1972,6 +2031,7 @@ export type ProductionCreateWithoutKill_spare_votesInput = {
   thousand_times_games?: Prisma.IdentityGameCreateNestedManyWithoutThousand_timesInput
   would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionUncheckedCreateWithoutKill_spare_votesInput = {
@@ -1995,6 +2055,7 @@ export type ProductionUncheckedCreateWithoutKill_spare_votesInput = {
   thousand_times_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutThousand_timesInput
   would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
 export type ProductionCreateOrConnectWithoutKill_spare_votesInput = {
@@ -2033,6 +2094,7 @@ export type ProductionUpdateWithoutKill_spare_votesInput = {
   thousand_times_games?: Prisma.IdentityGameUpdateManyWithoutThousand_timesNestedInput
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutKill_spare_votesInput = {
@@ -2056,6 +2118,117 @@ export type ProductionUncheckedUpdateWithoutKill_spare_votesInput = {
   thousand_times_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutThousand_timesNestedInput
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
+}
+
+export type ProductionCreateWithoutDynamicsInput = {
+  country: string
+  city: string
+  start_date?: Date | string | null
+  end_date?: Date | string | null
+  language: string
+  created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
+  play: Prisma.PlayCreateNestedOneWithoutProductionsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
+  persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
+  diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemCreateNestedManyWithoutProductionInput
+  dream_role_games?: Prisma.IdentityGameCreateNestedManyWithoutDream_roleInput
+  thousand_times_games?: Prisma.IdentityGameCreateNestedManyWithoutThousand_timesInput
+  would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
+  kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+}
+
+export type ProductionUncheckedCreateWithoutDynamicsInput = {
+  id?: number
+  play_id: number
+  company_id?: number | null
+  country: string
+  city: string
+  theater_id?: number | null
+  start_date?: Date | string | null
+  end_date?: Date | string | null
+  language: string
+  created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
+  persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
+  diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
+  dream_role_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutDream_roleInput
+  thousand_times_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutThousand_timesInput
+  would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
+  kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+}
+
+export type ProductionCreateOrConnectWithoutDynamicsInput = {
+  where: Prisma.ProductionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductionCreateWithoutDynamicsInput, Prisma.ProductionUncheckedCreateWithoutDynamicsInput>
+}
+
+export type ProductionUpsertWithoutDynamicsInput = {
+  update: Prisma.XOR<Prisma.ProductionUpdateWithoutDynamicsInput, Prisma.ProductionUncheckedUpdateWithoutDynamicsInput>
+  create: Prisma.XOR<Prisma.ProductionCreateWithoutDynamicsInput, Prisma.ProductionUncheckedCreateWithoutDynamicsInput>
+  where?: Prisma.ProductionWhereInput
+}
+
+export type ProductionUpdateToOneWithWhereWithoutDynamicsInput = {
+  where?: Prisma.ProductionWhereInput
+  data: Prisma.XOR<Prisma.ProductionUpdateWithoutDynamicsInput, Prisma.ProductionUncheckedUpdateWithoutDynamicsInput>
+}
+
+export type ProductionUpdateWithoutDynamicsInput = {
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
+  persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
+  diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
+  dream_role_games?: Prisma.IdentityGameUpdateManyWithoutDream_roleNestedInput
+  thousand_times_games?: Prisma.IdentityGameUpdateManyWithoutThousand_timesNestedInput
+  would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
+  kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+}
+
+export type ProductionUncheckedUpdateWithoutDynamicsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  play_id?: Prisma.IntFieldUpdateOperationsInput | number
+  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
+  diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
+  dream_role_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutDream_roleNestedInput
+  thousand_times_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutThousand_timesNestedInput
+  would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
+  kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateManyPlayInput = {
@@ -2092,6 +2265,7 @@ export type ProductionUpdateWithoutPlayInput = {
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutPlayInput = {
@@ -2115,6 +2289,7 @@ export type ProductionUncheckedUpdateWithoutPlayInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateManyWithoutPlayInput = {
@@ -2165,6 +2340,7 @@ export type ProductionUpdateWithoutTheaterInput = {
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutTheaterInput = {
@@ -2188,6 +2364,7 @@ export type ProductionUncheckedUpdateWithoutTheaterInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateManyWithoutTheaterInput = {
@@ -2238,6 +2415,7 @@ export type ProductionUpdateWithoutCompanyInput = {
   would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateWithoutCompanyInput = {
@@ -2261,6 +2439,7 @@ export type ProductionUncheckedUpdateWithoutCompanyInput = {
   would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
   thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
   kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionUncheckedUpdateManyWithoutCompanyInput = {
@@ -2292,6 +2471,7 @@ export type ProductionCountOutputType = {
   would_live_in_games: number
   thousand_times_history: number
   kill_spare_votes: number
+  dynamics: number
 }
 
 export type ProductionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2304,6 +2484,7 @@ export type ProductionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   would_live_in_games?: boolean | ProductionCountOutputTypeCountWould_live_in_gamesArgs
   thousand_times_history?: boolean | ProductionCountOutputTypeCountThousand_times_historyArgs
   kill_spare_votes?: boolean | ProductionCountOutputTypeCountKill_spare_votesArgs
+  dynamics?: boolean | ProductionCountOutputTypeCountDynamicsArgs
 }
 
 /**
@@ -2379,6 +2560,13 @@ export type ProductionCountOutputTypeCountKill_spare_votesArgs<ExtArgs extends r
   where?: Prisma.KillSpareVoteWhereInput
 }
 
+/**
+ * ProductionCountOutputType without action
+ */
+export type ProductionCountOutputTypeCountDynamicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EngagementDynamicWhereInput
+}
+
 
 export type ProductionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2405,6 +2593,7 @@ export type ProductionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   would_live_in_games?: boolean | Prisma.Production$would_live_in_gamesArgs<ExtArgs>
   thousand_times_history?: boolean | Prisma.Production$thousand_times_historyArgs<ExtArgs>
   kill_spare_votes?: boolean | Prisma.Production$kill_spare_votesArgs<ExtArgs>
+  dynamics?: boolean | Prisma.Production$dynamicsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["production"]>
 
@@ -2473,6 +2662,7 @@ export type ProductionInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   would_live_in_games?: boolean | Prisma.Production$would_live_in_gamesArgs<ExtArgs>
   thousand_times_history?: boolean | Prisma.Production$thousand_times_historyArgs<ExtArgs>
   kill_spare_votes?: boolean | Prisma.Production$kill_spare_votesArgs<ExtArgs>
+  dynamics?: boolean | Prisma.Production$dynamicsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2501,6 +2691,7 @@ export type $ProductionPayload<ExtArgs extends runtime.Types.Extensions.Internal
     would_live_in_games: Prisma.$IdentityGamePayload<ExtArgs>[]
     thousand_times_history: Prisma.$ThousandTimesHistoryPayload<ExtArgs>[]
     kill_spare_votes: Prisma.$KillSpareVotePayload<ExtArgs>[]
+    dynamics: Prisma.$EngagementDynamicPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2921,6 +3112,7 @@ export interface Prisma__ProductionClient<T, Null = never, ExtArgs extends runti
   would_live_in_games<T extends Prisma.Production$would_live_in_gamesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$would_live_in_gamesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdentityGamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   thousand_times_history<T extends Prisma.Production$thousand_times_historyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$thousand_times_historyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ThousandTimesHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   kill_spare_votes<T extends Prisma.Production$kill_spare_votesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$kill_spare_votesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KillSpareVotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dynamics<T extends Prisma.Production$dynamicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$dynamicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EngagementDynamicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3614,6 +3806,30 @@ export type Production$kill_spare_votesArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.KillSpareVoteScalarFieldEnum | Prisma.KillSpareVoteScalarFieldEnum[]
+}
+
+/**
+ * Production.dynamics
+ */
+export type Production$dynamicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EngagementDynamic
+   */
+  select?: Prisma.EngagementDynamicSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EngagementDynamic
+   */
+  omit?: Prisma.EngagementDynamicOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EngagementDynamicInclude<ExtArgs> | null
+  where?: Prisma.EngagementDynamicWhereInput
+  orderBy?: Prisma.EngagementDynamicOrderByWithRelationInput | Prisma.EngagementDynamicOrderByWithRelationInput[]
+  cursor?: Prisma.EngagementDynamicWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EngagementDynamicScalarFieldEnum | Prisma.EngagementDynamicScalarFieldEnum[]
 }
 
 /**

@@ -422,7 +422,9 @@ export const ModelName = {
   KillSpareVote: 'KillSpareVote',
   Badge: 'Badge',
   UserBadge: 'UserBadge',
-  ArtistRecognition: 'ArtistRecognition'
+  ArtistRecognition: 'ArtistRecognition',
+  EngagementDynamic: 'EngagementDynamic',
+  DynamicCompletion: 'DynamicCompletion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -438,7 +440,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition"
+    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition" | "engagementDynamic" | "dynamicCompletion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2366,6 +2368,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    EngagementDynamic: {
+      payload: Prisma.$EngagementDynamicPayload<ExtArgs>
+      fields: Prisma.EngagementDynamicFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EngagementDynamicFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EngagementDynamicFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload>
+        }
+        findFirst: {
+          args: Prisma.EngagementDynamicFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EngagementDynamicFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload>
+        }
+        findMany: {
+          args: Prisma.EngagementDynamicFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload>[]
+        }
+        create: {
+          args: Prisma.EngagementDynamicCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload>
+        }
+        createMany: {
+          args: Prisma.EngagementDynamicCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EngagementDynamicCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload>[]
+        }
+        delete: {
+          args: Prisma.EngagementDynamicDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload>
+        }
+        update: {
+          args: Prisma.EngagementDynamicUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload>
+        }
+        deleteMany: {
+          args: Prisma.EngagementDynamicDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EngagementDynamicUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EngagementDynamicUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload>[]
+        }
+        upsert: {
+          args: Prisma.EngagementDynamicUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EngagementDynamicPayload>
+        }
+        aggregate: {
+          args: Prisma.EngagementDynamicAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEngagementDynamic>
+        }
+        groupBy: {
+          args: Prisma.EngagementDynamicGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EngagementDynamicGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EngagementDynamicCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EngagementDynamicCountAggregateOutputType> | number
+        }
+      }
+    }
+    DynamicCompletion: {
+      payload: Prisma.$DynamicCompletionPayload<ExtArgs>
+      fields: Prisma.DynamicCompletionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DynamicCompletionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DynamicCompletionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload>
+        }
+        findFirst: {
+          args: Prisma.DynamicCompletionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DynamicCompletionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload>
+        }
+        findMany: {
+          args: Prisma.DynamicCompletionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload>[]
+        }
+        create: {
+          args: Prisma.DynamicCompletionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload>
+        }
+        createMany: {
+          args: Prisma.DynamicCompletionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DynamicCompletionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload>[]
+        }
+        delete: {
+          args: Prisma.DynamicCompletionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload>
+        }
+        update: {
+          args: Prisma.DynamicCompletionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload>
+        }
+        deleteMany: {
+          args: Prisma.DynamicCompletionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DynamicCompletionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DynamicCompletionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload>[]
+        }
+        upsert: {
+          args: Prisma.DynamicCompletionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DynamicCompletionPayload>
+        }
+        aggregate: {
+          args: Prisma.DynamicCompletionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDynamicCompletion>
+        }
+        groupBy: {
+          args: Prisma.DynamicCompletionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DynamicCompletionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DynamicCompletionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DynamicCompletionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2713,6 +2863,33 @@ export const ArtistRecognitionScalarFieldEnum = {
 export type ArtistRecognitionScalarFieldEnum = (typeof ArtistRecognitionScalarFieldEnum)[keyof typeof ArtistRecognitionScalarFieldEnum]
 
 
+export const EngagementDynamicScalarFieldEnum = {
+  id: 'id',
+  company_id: 'company_id',
+  production_id: 'production_id',
+  type: 'type',
+  title: 'title',
+  description: 'description',
+  conditions: 'conditions',
+  starts_at: 'starts_at',
+  ends_at: 'ends_at',
+  approved_by: 'approved_by',
+  status: 'status',
+  created_at: 'created_at'
+} as const
+
+export type EngagementDynamicScalarFieldEnum = (typeof EngagementDynamicScalarFieldEnum)[keyof typeof EngagementDynamicScalarFieldEnum]
+
+
+export const DynamicCompletionScalarFieldEnum = {
+  user_id: 'user_id',
+  dynamic_id: 'dynamic_id',
+  completed_at: 'completed_at'
+} as const
+
+export type DynamicCompletionScalarFieldEnum = (typeof DynamicCompletionScalarFieldEnum)[keyof typeof DynamicCompletionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2977,6 +3154,34 @@ export type ListEnumRecognitionTypeFieldRefInput<$PrismaModel> = FieldRefInputTy
 
 
 /**
+ * Reference to a field of type 'DynamicType'
+ */
+export type EnumDynamicTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DynamicType'>
+    
+
+
+/**
+ * Reference to a field of type 'DynamicType[]'
+ */
+export type ListEnumDynamicTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DynamicType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DynamicStatus'
+ */
+export type EnumDynamicStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DynamicStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'DynamicStatus[]'
+ */
+export type ListEnumDynamicStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DynamicStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -3166,6 +3371,8 @@ export type GlobalOmitConfig = {
   badge?: Prisma.BadgeOmit
   userBadge?: Prisma.UserBadgeOmit
   artistRecognition?: Prisma.ArtistRecognitionOmit
+  engagementDynamic?: Prisma.EngagementDynamicOmit
+  dynamicCompletion?: Prisma.DynamicCompletionOmit
 }
 
 /* Types for Logging */
