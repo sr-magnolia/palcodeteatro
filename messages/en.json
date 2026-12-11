@@ -475,6 +475,16 @@
     "affinityEmpty": "No users share your identity-game choices yet.",
     "commonChoices": "{count, plural, one {# choice in common} other {# choices in common}}"
   },
+  "season": {
+    "title": "Your companies' seasons",
+    "progress": "You've seen {seen} of {total} plays in {company}'s season",
+    "remaining": "{count, plural, =0 {Season complete!} one {# play to go} other {# plays to go}}",
+    "empty": "Follow a company to see your progress through its season.",
+    "loadError": "Could not load season progress.",
+    "follow": "Follow company",
+    "unfollow": "Unfollow company",
+    "followError": "Could not update the company follow."
+  },
   "retention": {
     "onThisDayTitle": "On This Day",
     "onThisDayEmpty": "You have no performances logged on this date in previous years yet.",

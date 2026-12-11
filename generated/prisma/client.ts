@@ -186,3 +186,8 @@ export type EngagementDynamic = Prisma.EngagementDynamicModel
  * 
  */
 export type DynamicCompletion = Prisma.DynamicCompletionModel
+/**
+ * Model CompanyFollow
+ * A user following a theater company (Requirement 6.4: active-season count).
+ */
+export type CompanyFollow = Prisma.CompanyFollowModel

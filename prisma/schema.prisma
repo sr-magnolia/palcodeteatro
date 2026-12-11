@@ -57,7 +57,7 @@ model Company {
 
   productions Production[]
   dynamics    EngagementDynamic[]
-
+    followers   CompanyFollow[]
   @@map("companies")
 }
 
@@ -186,6 +186,7 @@ model User {
   verified_roles         UserRole[]             @relation("UserRoleVerifier")
   following              Follow[]               @relation("Follower")
   followers              Follow[]               @relation("Followee")
+  followed_companies     CompanyFollow[]
   lists                  List[]
   daily_answers          DailyAnswer[]
   streak                 Streak?
@@ -581,4 +582,18 @@ model DynamicCompletion {
   @@id([user_id, dynamic_id])
   @@index([dynamic_id])
   @@map("dynamic_completions")
+}
+
+/// A user following a theater company (Requirement 6.4: active-season count).
+model CompanyFollow {
+  user_id    Int
+  company_id Int
+  created_at DateTime @default(now())
+
+  user    User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [company_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, company_id])
+  @@index([company_id])
+  @@map("company_follows")
 }

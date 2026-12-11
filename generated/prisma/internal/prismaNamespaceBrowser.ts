@@ -79,7 +79,8 @@ export const ModelName = {
   UserBadge: 'UserBadge',
   ArtistRecognition: 'ArtistRecognition',
   EngagementDynamic: 'EngagementDynamic',
-  DynamicCompletion: 'DynamicCompletion'
+  DynamicCompletion: 'DynamicCompletion',
+  CompanyFollow: 'CompanyFollow'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -444,6 +445,15 @@ export const DynamicCompletionScalarFieldEnum = {
 } as const
 
 export type DynamicCompletionScalarFieldEnum = (typeof DynamicCompletionScalarFieldEnum)[keyof typeof DynamicCompletionScalarFieldEnum]
+
+
+export const CompanyFollowScalarFieldEnum = {
+  user_id: 'user_id',
+  company_id: 'company_id',
+  created_at: 'created_at'
+} as const
+
+export type CompanyFollowScalarFieldEnum = (typeof CompanyFollowScalarFieldEnum)[keyof typeof CompanyFollowScalarFieldEnum]
 
 
 export const SortOrder = {

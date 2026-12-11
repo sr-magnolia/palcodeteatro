@@ -16,6 +16,7 @@ import {
 } from "@/lib/catalog";
 import { formatRunDates } from "@/lib/format";
 import { AddToListButton } from "@/components/lists/AddToListButton";
+import { FollowCompanyButton } from "@/components/profile/FollowCompanyButton";
 import { ProductionReviews } from "@/components/reviews/ProductionReviews";
 
 const ROLE_ORDER: CastMember["role"][] = ["actor", "director", "playwright", "designer"];
@@ -83,8 +84,9 @@ export default async function ProductionPage({
               : tc("unrated")}
           </span>
         </div>
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap items-start gap-3">
           <AddToListButton productionId={production.id} />
+          {production.company && <FollowCompanyButton companyId={production.company.id} />}
         </div>
       </header>
 

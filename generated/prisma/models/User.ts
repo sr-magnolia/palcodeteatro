@@ -288,6 +288,7 @@ export type UserWhereInput = {
   verified_roles?: Prisma.UserRoleListRelationFilter
   following?: Prisma.FollowListRelationFilter
   followers?: Prisma.FollowListRelationFilter
+  followed_companies?: Prisma.CompanyFollowListRelationFilter
   lists?: Prisma.ListListRelationFilter
   daily_answers?: Prisma.DailyAnswerListRelationFilter
   streak?: Prisma.XOR<Prisma.StreakNullableScalarRelationFilter, Prisma.StreakWhereInput> | null
@@ -323,6 +324,7 @@ export type UserOrderByWithRelationInput = {
   verified_roles?: Prisma.UserRoleOrderByRelationAggregateInput
   following?: Prisma.FollowOrderByRelationAggregateInput
   followers?: Prisma.FollowOrderByRelationAggregateInput
+  followed_companies?: Prisma.CompanyFollowOrderByRelationAggregateInput
   lists?: Prisma.ListOrderByRelationAggregateInput
   daily_answers?: Prisma.DailyAnswerOrderByRelationAggregateInput
   streak?: Prisma.StreakOrderByWithRelationInput
@@ -361,6 +363,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   verified_roles?: Prisma.UserRoleListRelationFilter
   following?: Prisma.FollowListRelationFilter
   followers?: Prisma.FollowListRelationFilter
+  followed_companies?: Prisma.CompanyFollowListRelationFilter
   lists?: Prisma.ListListRelationFilter
   daily_answers?: Prisma.DailyAnswerListRelationFilter
   streak?: Prisma.XOR<Prisma.StreakNullableScalarRelationFilter, Prisma.StreakWhereInput> | null
@@ -437,6 +440,7 @@ export type UserCreateInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -472,6 +476,7 @@ export type UserUncheckedCreateInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -506,6 +511,7 @@ export type UserUpdateInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -541,6 +547,7 @@ export type UserUncheckedUpdateInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -963,6 +970,20 @@ export type UserUpdateOneRequiredWithoutDynamic_completionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDynamic_completionsInput, Prisma.UserUpdateWithoutDynamic_completionsInput>, Prisma.UserUncheckedUpdateWithoutDynamic_completionsInput>
 }
 
+export type UserCreateNestedOneWithoutFollowed_companiesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFollowed_companiesInput, Prisma.UserUncheckedCreateWithoutFollowed_companiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFollowed_companiesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFollowed_companiesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFollowed_companiesInput, Prisma.UserUncheckedCreateWithoutFollowed_companiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFollowed_companiesInput
+  upsert?: Prisma.UserUpsertWithoutFollowed_companiesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFollowed_companiesInput, Prisma.UserUpdateWithoutFollowed_companiesInput>, Prisma.UserUncheckedUpdateWithoutFollowed_companiesInput>
+}
+
 export type UserCreateWithoutPersonInput = {
   cognito_sub: string
   email: string
@@ -981,6 +1002,7 @@ export type UserCreateWithoutPersonInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -1015,6 +1037,7 @@ export type UserUncheckedCreateWithoutPersonInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -1064,6 +1087,7 @@ export type UserUpdateWithoutPersonInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -1098,6 +1122,7 @@ export type UserUncheckedUpdateWithoutPersonInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -1130,6 +1155,7 @@ export type UserCreateWithoutRolesInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -1164,6 +1190,7 @@ export type UserUncheckedCreateWithoutRolesInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -1202,6 +1229,7 @@ export type UserCreateWithoutVerified_rolesInput = {
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -1236,6 +1264,7 @@ export type UserUncheckedCreateWithoutVerified_rolesInput = {
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -1285,6 +1314,7 @@ export type UserUpdateWithoutRolesInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -1319,6 +1349,7 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -1363,6 +1394,7 @@ export type UserUpdateWithoutVerified_rolesInput = {
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -1397,6 +1429,7 @@ export type UserUncheckedUpdateWithoutVerified_rolesInput = {
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -1431,6 +1464,7 @@ export type UserCreateWithoutRole_requestsInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -1465,6 +1499,7 @@ export type UserUncheckedCreateWithoutRole_requestsInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -1503,6 +1538,7 @@ export type UserCreateWithoutReviewed_role_requestsInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -1537,6 +1573,7 @@ export type UserUncheckedCreateWithoutReviewed_role_requestsInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -1586,6 +1623,7 @@ export type UserUpdateWithoutRole_requestsInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -1620,6 +1658,7 @@ export type UserUncheckedUpdateWithoutRole_requestsInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -1664,6 +1703,7 @@ export type UserUpdateWithoutReviewed_role_requestsInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -1698,6 +1738,7 @@ export type UserUncheckedUpdateWithoutReviewed_role_requestsInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -1730,6 +1771,7 @@ export type UserCreateWithoutFollowingInput = {
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -1764,6 +1806,7 @@ export type UserUncheckedCreateWithoutFollowingInput = {
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -1802,6 +1845,7 @@ export type UserCreateWithoutFollowersInput = {
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -1836,6 +1880,7 @@ export type UserUncheckedCreateWithoutFollowersInput = {
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -1885,6 +1930,7 @@ export type UserUpdateWithoutFollowingInput = {
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -1919,6 +1965,7 @@ export type UserUncheckedUpdateWithoutFollowingInput = {
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -1963,6 +2010,7 @@ export type UserUpdateWithoutFollowersInput = {
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -1997,6 +2045,7 @@ export type UserUncheckedUpdateWithoutFollowersInput = {
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -2031,6 +2080,7 @@ export type UserCreateWithoutListsInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
   identity_game?: Prisma.IdentityGameCreateNestedOneWithoutUserInput
@@ -2065,6 +2115,7 @@ export type UserUncheckedCreateWithoutListsInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
   identity_game?: Prisma.IdentityGameUncheckedCreateNestedOneWithoutUserInput
@@ -2114,6 +2165,7 @@ export type UserUpdateWithoutListsInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
   identity_game?: Prisma.IdentityGameUpdateOneWithoutUserNestedInput
@@ -2148,6 +2200,7 @@ export type UserUncheckedUpdateWithoutListsInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
   identity_game?: Prisma.IdentityGameUncheckedUpdateOneWithoutUserNestedInput
@@ -2181,6 +2234,7 @@ export type UserCreateWithoutDaily_answersInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
   identity_game?: Prisma.IdentityGameCreateNestedOneWithoutUserInput
@@ -2215,6 +2269,7 @@ export type UserUncheckedCreateWithoutDaily_answersInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
   identity_game?: Prisma.IdentityGameUncheckedCreateNestedOneWithoutUserInput
@@ -2264,6 +2319,7 @@ export type UserUpdateWithoutDaily_answersInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
   identity_game?: Prisma.IdentityGameUpdateOneWithoutUserNestedInput
@@ -2298,6 +2354,7 @@ export type UserUncheckedUpdateWithoutDaily_answersInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
   identity_game?: Prisma.IdentityGameUncheckedUpdateOneWithoutUserNestedInput
@@ -2331,6 +2388,7 @@ export type UserCreateWithoutStreakInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   identity_game?: Prisma.IdentityGameCreateNestedOneWithoutUserInput
@@ -2365,6 +2423,7 @@ export type UserUncheckedCreateWithoutStreakInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   identity_game?: Prisma.IdentityGameUncheckedCreateNestedOneWithoutUserInput
@@ -2414,6 +2473,7 @@ export type UserUpdateWithoutStreakInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   identity_game?: Prisma.IdentityGameUpdateOneWithoutUserNestedInput
@@ -2448,6 +2508,7 @@ export type UserUncheckedUpdateWithoutStreakInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   identity_game?: Prisma.IdentityGameUncheckedUpdateOneWithoutUserNestedInput
@@ -2481,6 +2542,7 @@ export type UserCreateWithoutIdentity_gameInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -2515,6 +2577,7 @@ export type UserUncheckedCreateWithoutIdentity_gameInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -2564,6 +2627,7 @@ export type UserUpdateWithoutIdentity_gameInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -2598,6 +2662,7 @@ export type UserUncheckedUpdateWithoutIdentity_gameInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -2631,6 +2696,7 @@ export type UserCreateWithoutThousand_times_historyInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -2665,6 +2731,7 @@ export type UserUncheckedCreateWithoutThousand_times_historyInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -2714,6 +2781,7 @@ export type UserUpdateWithoutThousand_times_historyInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -2748,6 +2816,7 @@ export type UserUncheckedUpdateWithoutThousand_times_historyInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -2781,6 +2850,7 @@ export type UserCreateWithoutKill_spare_roundsInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -2815,6 +2885,7 @@ export type UserUncheckedCreateWithoutKill_spare_roundsInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -2864,6 +2935,7 @@ export type UserUpdateWithoutKill_spare_roundsInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -2898,6 +2970,7 @@ export type UserUncheckedUpdateWithoutKill_spare_roundsInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -2931,6 +3004,7 @@ export type UserCreateWithoutBadgesInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -2965,6 +3039,7 @@ export type UserUncheckedCreateWithoutBadgesInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -3014,6 +3089,7 @@ export type UserUpdateWithoutBadgesInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -3048,6 +3124,7 @@ export type UserUncheckedUpdateWithoutBadgesInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -3081,6 +3158,7 @@ export type UserCreateWithoutRecognitions_sentInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -3115,6 +3193,7 @@ export type UserUncheckedCreateWithoutRecognitions_sentInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -3153,6 +3232,7 @@ export type UserCreateWithoutRecognitions_receivedInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -3187,6 +3267,7 @@ export type UserUncheckedCreateWithoutRecognitions_receivedInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -3236,6 +3317,7 @@ export type UserUpdateWithoutRecognitions_sentInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -3270,6 +3352,7 @@ export type UserUncheckedUpdateWithoutRecognitions_sentInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -3314,6 +3397,7 @@ export type UserUpdateWithoutRecognitions_receivedInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -3348,6 +3432,7 @@ export type UserUncheckedUpdateWithoutRecognitions_receivedInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -3381,6 +3466,7 @@ export type UserCreateWithoutApproved_dynamicsInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -3415,6 +3501,7 @@ export type UserUncheckedCreateWithoutApproved_dynamicsInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -3464,6 +3551,7 @@ export type UserUpdateWithoutApproved_dynamicsInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -3498,6 +3586,7 @@ export type UserUncheckedUpdateWithoutApproved_dynamicsInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -3531,6 +3620,7 @@ export type UserCreateWithoutDynamic_completionsInput = {
   verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowCreateNestedManyWithoutUserInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakCreateNestedOneWithoutUserInput
@@ -3565,6 +3655,7 @@ export type UserUncheckedCreateWithoutDynamic_completionsInput = {
   verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
   following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
   followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  followed_companies?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutUserInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
   streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
@@ -3614,6 +3705,7 @@ export type UserUpdateWithoutDynamic_completionsInput = {
   verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
@@ -3648,6 +3740,7 @@ export type UserUncheckedUpdateWithoutDynamic_completionsInput = {
   verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
   following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
   followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  followed_companies?: Prisma.CompanyFollowUncheckedUpdateManyWithoutUserNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
   streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
@@ -3663,6 +3756,160 @@ export type UserUncheckedUpdateWithoutDynamic_completionsInput = {
   approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
 }
 
+export type UserCreateWithoutFollowed_companiesInput = {
+  cognito_sub: string
+  email: string
+  display_name: string
+  username?: string | null
+  origin_country?: string | null
+  ui_language?: $Enums.UiLanguage
+  review_language?: $Enums.ReviewLanguage
+  allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
+  created_at?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  verified_roles?: Prisma.UserRoleCreateNestedManyWithoutVerifierInput
+  following?: Prisma.FollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.FollowCreateNestedManyWithoutFolloweeInput
+  lists?: Prisma.ListCreateNestedManyWithoutUserInput
+  daily_answers?: Prisma.DailyAnswerCreateNestedManyWithoutUserInput
+  streak?: Prisma.StreakCreateNestedOneWithoutUserInput
+  identity_game?: Prisma.IdentityGameCreateNestedOneWithoutUserInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutUserInput
+  kill_spare_rounds?: Prisma.KillSpareRoundCreateNestedManyWithoutUserInput
+  badges?: Prisma.UserBadgeCreateNestedManyWithoutUserInput
+  person?: Prisma.PersonCreateNestedOneWithoutUserInput
+  recognitions_sent?: Prisma.ArtistRecognitionCreateNestedManyWithoutActorInput
+  recognitions_received?: Prisma.ArtistRecognitionCreateNestedManyWithoutFanInput
+  role_requests?: Prisma.RoleRequestCreateNestedManyWithoutUserInput
+  reviewed_role_requests?: Prisma.RoleRequestCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutFollowed_companiesInput = {
+  id?: number
+  cognito_sub: string
+  email: string
+  display_name: string
+  username?: string | null
+  origin_country?: string | null
+  ui_language?: $Enums.UiLanguage
+  review_language?: $Enums.ReviewLanguage
+  allow_actor_tracking?: boolean
+  favorite_genres?: Prisma.UserCreatefavorite_genresInput | string[]
+  main_region?: $Enums.RegionTag | null
+  home_city?: string | null
+  onboarding_completed_at?: Date | string | null
+  created_at?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  verified_roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutVerifierInput
+  following?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.FollowUncheckedCreateNestedManyWithoutFolloweeInput
+  lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
+  daily_answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutUserInput
+  streak?: Prisma.StreakUncheckedCreateNestedOneWithoutUserInput
+  identity_game?: Prisma.IdentityGameUncheckedCreateNestedOneWithoutUserInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutUserInput
+  kill_spare_rounds?: Prisma.KillSpareRoundUncheckedCreateNestedManyWithoutUserInput
+  badges?: Prisma.UserBadgeUncheckedCreateNestedManyWithoutUserInput
+  person?: Prisma.PersonUncheckedCreateNestedOneWithoutUserInput
+  recognitions_sent?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutActorInput
+  recognitions_received?: Prisma.ArtistRecognitionUncheckedCreateNestedManyWithoutFanInput
+  role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewed_role_requests?: Prisma.RoleRequestUncheckedCreateNestedManyWithoutReviewerInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutApproverInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutFollowed_companiesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFollowed_companiesInput, Prisma.UserUncheckedCreateWithoutFollowed_companiesInput>
+}
+
+export type UserUpsertWithoutFollowed_companiesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFollowed_companiesInput, Prisma.UserUncheckedUpdateWithoutFollowed_companiesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFollowed_companiesInput, Prisma.UserUncheckedCreateWithoutFollowed_companiesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFollowed_companiesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFollowed_companiesInput, Prisma.UserUncheckedUpdateWithoutFollowed_companiesInput>
+}
+
+export type UserUpdateWithoutFollowed_companiesInput = {
+  cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
+  review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
+  allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  verified_roles?: Prisma.UserRoleUpdateManyWithoutVerifierNestedInput
+  following?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.FollowUpdateManyWithoutFolloweeNestedInput
+  lists?: Prisma.ListUpdateManyWithoutUserNestedInput
+  daily_answers?: Prisma.DailyAnswerUpdateManyWithoutUserNestedInput
+  streak?: Prisma.StreakUpdateOneWithoutUserNestedInput
+  identity_game?: Prisma.IdentityGameUpdateOneWithoutUserNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutUserNestedInput
+  kill_spare_rounds?: Prisma.KillSpareRoundUpdateManyWithoutUserNestedInput
+  badges?: Prisma.UserBadgeUpdateManyWithoutUserNestedInput
+  person?: Prisma.PersonUpdateOneWithoutUserNestedInput
+  recognitions_sent?: Prisma.ArtistRecognitionUpdateManyWithoutActorNestedInput
+  recognitions_received?: Prisma.ArtistRecognitionUpdateManyWithoutFanNestedInput
+  role_requests?: Prisma.RoleRequestUpdateManyWithoutUserNestedInput
+  reviewed_role_requests?: Prisma.RoleRequestUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFollowed_companiesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
+  review_language?: Prisma.EnumReviewLanguageFieldUpdateOperationsInput | $Enums.ReviewLanguage
+  allow_actor_tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  favorite_genres?: Prisma.UserUpdatefavorite_genresInput | string[]
+  main_region?: Prisma.NullableEnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag | null
+  home_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboarding_completed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  verified_roles?: Prisma.UserRoleUncheckedUpdateManyWithoutVerifierNestedInput
+  following?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.FollowUncheckedUpdateManyWithoutFolloweeNestedInput
+  lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
+  daily_answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutUserNestedInput
+  streak?: Prisma.StreakUncheckedUpdateOneWithoutUserNestedInput
+  identity_game?: Prisma.IdentityGameUncheckedUpdateOneWithoutUserNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutUserNestedInput
+  kill_spare_rounds?: Prisma.KillSpareRoundUncheckedUpdateManyWithoutUserNestedInput
+  badges?: Prisma.UserBadgeUncheckedUpdateManyWithoutUserNestedInput
+  person?: Prisma.PersonUncheckedUpdateOneWithoutUserNestedInput
+  recognitions_sent?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutActorNestedInput
+  recognitions_received?: Prisma.ArtistRecognitionUncheckedUpdateManyWithoutFanNestedInput
+  role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewed_role_requests?: Prisma.RoleRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  approved_dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutApproverNestedInput
+  dynamic_completions?: Prisma.DynamicCompletionUncheckedUpdateManyWithoutUserNestedInput
+}
+
 
 /**
  * Count Type UserCountOutputType
@@ -3673,6 +3920,7 @@ export type UserCountOutputType = {
   verified_roles: number
   following: number
   followers: number
+  followed_companies: number
   lists: number
   daily_answers: number
   thousand_times_history: number
@@ -3691,6 +3939,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   verified_roles?: boolean | UserCountOutputTypeCountVerified_rolesArgs
   following?: boolean | UserCountOutputTypeCountFollowingArgs
   followers?: boolean | UserCountOutputTypeCountFollowersArgs
+  followed_companies?: boolean | UserCountOutputTypeCountFollowed_companiesArgs
   lists?: boolean | UserCountOutputTypeCountListsArgs
   daily_answers?: boolean | UserCountOutputTypeCountDaily_answersArgs
   thousand_times_history?: boolean | UserCountOutputTypeCountThousand_times_historyArgs
@@ -3740,6 +3989,13 @@ export type UserCountOutputTypeCountFollowingArgs<ExtArgs extends runtime.Types.
  */
 export type UserCountOutputTypeCountFollowersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.FollowWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFollowed_companiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CompanyFollowWhereInput
 }
 
 /**
@@ -3839,6 +4095,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   verified_roles?: boolean | Prisma.User$verified_rolesArgs<ExtArgs>
   following?: boolean | Prisma.User$followingArgs<ExtArgs>
   followers?: boolean | Prisma.User$followersArgs<ExtArgs>
+  followed_companies?: boolean | Prisma.User$followed_companiesArgs<ExtArgs>
   lists?: boolean | Prisma.User$listsArgs<ExtArgs>
   daily_answers?: boolean | Prisma.User$daily_answersArgs<ExtArgs>
   streak?: boolean | Prisma.User$streakArgs<ExtArgs>
@@ -3913,6 +4170,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   verified_roles?: boolean | Prisma.User$verified_rolesArgs<ExtArgs>
   following?: boolean | Prisma.User$followingArgs<ExtArgs>
   followers?: boolean | Prisma.User$followersArgs<ExtArgs>
+  followed_companies?: boolean | Prisma.User$followed_companiesArgs<ExtArgs>
   lists?: boolean | Prisma.User$listsArgs<ExtArgs>
   daily_answers?: boolean | Prisma.User$daily_answersArgs<ExtArgs>
   streak?: boolean | Prisma.User$streakArgs<ExtArgs>
@@ -3939,6 +4197,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     verified_roles: Prisma.$UserRolePayload<ExtArgs>[]
     following: Prisma.$FollowPayload<ExtArgs>[]
     followers: Prisma.$FollowPayload<ExtArgs>[]
+    followed_companies: Prisma.$CompanyFollowPayload<ExtArgs>[]
     lists: Prisma.$ListPayload<ExtArgs>[]
     daily_answers: Prisma.$DailyAnswerPayload<ExtArgs>[]
     streak: Prisma.$StreakPayload<ExtArgs> | null
@@ -4367,6 +4626,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   verified_roles<T extends Prisma.User$verified_rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verified_rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   following<T extends Prisma.User$followingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$followingArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   followers<T extends Prisma.User$followersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$followersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  followed_companies<T extends Prisma.User$followed_companiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$followed_companiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyFollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lists<T extends Prisma.User$listsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$listsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ListPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   daily_answers<T extends Prisma.User$daily_answersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$daily_answersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   streak<T extends Prisma.User$streakArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$streakArgs<ExtArgs>>): Prisma.Prisma__StreakClient<runtime.Types.Result.GetResult<Prisma.$StreakPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -4910,6 +5170,30 @@ export type User$followersArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.FollowScalarFieldEnum | Prisma.FollowScalarFieldEnum[]
+}
+
+/**
+ * User.followed_companies
+ */
+export type User$followed_companiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CompanyFollow
+   */
+  select?: Prisma.CompanyFollowSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CompanyFollow
+   */
+  omit?: Prisma.CompanyFollowOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyFollowInclude<ExtArgs> | null
+  where?: Prisma.CompanyFollowWhereInput
+  orderBy?: Prisma.CompanyFollowOrderByWithRelationInput | Prisma.CompanyFollowOrderByWithRelationInput[]
+  cursor?: Prisma.CompanyFollowWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompanyFollowScalarFieldEnum | Prisma.CompanyFollowScalarFieldEnum[]
 }
 
 /**

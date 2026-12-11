@@ -425,7 +425,8 @@ export const ModelName = {
   UserBadge: 'UserBadge',
   ArtistRecognition: 'ArtistRecognition',
   EngagementDynamic: 'EngagementDynamic',
-  DynamicCompletion: 'DynamicCompletion'
+  DynamicCompletion: 'DynamicCompletion',
+  CompanyFollow: 'CompanyFollow'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -441,7 +442,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "reviewReport" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition" | "engagementDynamic" | "dynamicCompletion"
+    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "reviewReport" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition" | "engagementDynamic" | "dynamicCompletion" | "companyFollow"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2591,6 +2592,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CompanyFollow: {
+      payload: Prisma.$CompanyFollowPayload<ExtArgs>
+      fields: Prisma.CompanyFollowFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CompanyFollowFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CompanyFollowFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload>
+        }
+        findFirst: {
+          args: Prisma.CompanyFollowFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CompanyFollowFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload>
+        }
+        findMany: {
+          args: Prisma.CompanyFollowFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload>[]
+        }
+        create: {
+          args: Prisma.CompanyFollowCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload>
+        }
+        createMany: {
+          args: Prisma.CompanyFollowCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CompanyFollowCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload>[]
+        }
+        delete: {
+          args: Prisma.CompanyFollowDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload>
+        }
+        update: {
+          args: Prisma.CompanyFollowUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload>
+        }
+        deleteMany: {
+          args: Prisma.CompanyFollowDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CompanyFollowUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CompanyFollowUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload>[]
+        }
+        upsert: {
+          args: Prisma.CompanyFollowUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompanyFollowPayload>
+        }
+        aggregate: {
+          args: Prisma.CompanyFollowAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCompanyFollow>
+        }
+        groupBy: {
+          args: Prisma.CompanyFollowGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CompanyFollowGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CompanyFollowCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CompanyFollowCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2976,6 +3051,15 @@ export const DynamicCompletionScalarFieldEnum = {
 } as const
 
 export type DynamicCompletionScalarFieldEnum = (typeof DynamicCompletionScalarFieldEnum)[keyof typeof DynamicCompletionScalarFieldEnum]
+
+
+export const CompanyFollowScalarFieldEnum = {
+  user_id: 'user_id',
+  company_id: 'company_id',
+  created_at: 'created_at'
+} as const
+
+export type CompanyFollowScalarFieldEnum = (typeof CompanyFollowScalarFieldEnum)[keyof typeof CompanyFollowScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3462,6 +3546,7 @@ export type GlobalOmitConfig = {
   artistRecognition?: Prisma.ArtistRecognitionOmit
   engagementDynamic?: Prisma.EngagementDynamicOmit
   dynamicCompletion?: Prisma.DynamicCompletionOmit
+  companyFollow?: Prisma.CompanyFollowOmit
 }
 
 /* Types for Logging */

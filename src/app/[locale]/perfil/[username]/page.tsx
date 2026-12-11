@@ -9,6 +9,7 @@ import { FollowButton } from "@/components/profile/FollowButton";
 import { Passport } from "@/components/passport/Passport";
 import { AffinityUsers } from "@/components/profile/AffinityUsers";
 import { RetentionSection } from "@/components/profile/RetentionSection";
+import { SeasonProgress } from "@/components/profile/SeasonProgress";
 import { WrappedButton } from "@/components/profile/WrappedButton";
 import { fetchApi } from "@/lib/api-server";
 import { pickText } from "@/lib/catalog";
@@ -72,6 +73,7 @@ export default async function ProfilePage({
       </header>
 
       <RetentionSection username={profile.user.username} />
+      <SeasonProgress username={profile.user.username} />
       <AffinityUsers username={profile.user.username} />
       <WrappedButton username={profile.user.username} />
 

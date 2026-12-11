@@ -475,6 +475,16 @@
     "affinityEmpty": "Aún no hay usuarios con tus mismas elecciones en los juegos de identidad.",
     "commonChoices": "{count, plural, one {# elección en común} other {# elecciones en común}}"
   },
+  "season": {
+    "title": "Temporadas de tus compañías",
+    "progress": "Has visto {seen} de {total} obras de la temporada de {company}",
+    "remaining": "{count, plural, =0 {¡Temporada completa!} one {Te falta # obra} other {Te faltan # obras}}",
+    "empty": "Sigue a una compañía para ver tu avance en su temporada.",
+    "loadError": "No se pudo cargar el avance de temporada.",
+    "follow": "Seguir compañía",
+    "unfollow": "Dejar de seguir compañía",
+    "followError": "No se pudo actualizar el seguimiento de la compañía."
+  },
   "retention": {
     "onThisDayTitle": "Un día como hoy",
     "onThisDayEmpty": "Aún no tienes funciones registradas en esta fecha de años anteriores.",
