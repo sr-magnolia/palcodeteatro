@@ -463,6 +463,23 @@ export type EnumKillSpareVoteTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumKillSpareVoteTypeFilter<$PrismaModel>
 }
 
+export type EnumRecognitionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecognitionType | Prisma.EnumRecognitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel> | $Enums.RecognitionType
+}
+
+export type EnumRecognitionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecognitionType | Prisma.EnumRecognitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecognitionTypeWithAggregatesFilter<$PrismaModel> | $Enums.RecognitionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -896,6 +913,23 @@ export type NestedEnumKillSpareVoteTypeWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumKillSpareVoteTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumKillSpareVoteTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumRecognitionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecognitionType | Prisma.EnumRecognitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel> | $Enums.RecognitionType
+}
+
+export type NestedEnumRecognitionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecognitionType | Prisma.EnumRecognitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecognitionTypeWithAggregatesFilter<$PrismaModel> | $Enums.RecognitionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel>
 }
 
 

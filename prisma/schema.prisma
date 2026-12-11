@@ -96,6 +96,9 @@ model Person {
   id   Int        @id @default(autoincrement())
   name String
   role PersonRole
+  // Links a verified actor account to the credited person (actor audience panel).
+  user_id Int?  @unique
+  user    User? @relation(fields: [user_id], references: [id], onDelete: SetNull)
 
   productions ProductionPerson[]
 
@@ -188,6 +191,9 @@ model User {
   thousand_times_history ThousandTimesHistory[]
   kill_spare_rounds KillSpareRound[]
   badges         UserBadge[]
+  person                 Person?
+  recognitions_sent      ArtistRecognition[] @relation("RecognitionActor")
+  recognitions_received  ArtistRecognition[] @relation("RecognitionFan")
   role_requests          RoleRequest[] @relation("RoleRequestUser")
   reviewed_role_requests RoleRequest[] @relation("RoleRequestReviewer")
 
@@ -476,4 +482,26 @@ model UserBadge {
   @@id([user_id, badge_id])
   @@index([badge_id])
   @@map("user_badges")
+}
+enum RecognitionType {
+  public_thanks
+  badge
+  dm
+}
+
+// Requirement 9.2: an actor recognises their most frequent (opted-in) fan.
+model ArtistRecognition {
+  id            Int             @id @default(autoincrement())
+  actor_user_id Int
+  fan_user_id   Int
+  type          RecognitionType
+  message       String?         @db.Text
+  sent_at       DateTime        @default(now())
+
+  actor User @relation("RecognitionActor", fields: [actor_user_id], references: [id], onDelete: Cascade)
+  fan   User @relation("RecognitionFan", fields: [fan_user_id], references: [id], onDelete: Cascade)
+
+  @@index([actor_user_id, sent_at])
+  @@index([fan_user_id])
+  @@map("artist_recognitions")
 }

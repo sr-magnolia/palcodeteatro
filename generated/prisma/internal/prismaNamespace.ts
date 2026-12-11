@@ -421,7 +421,8 @@ export const ModelName = {
   KillSpareRound: 'KillSpareRound',
   KillSpareVote: 'KillSpareVote',
   Badge: 'Badge',
-  UserBadge: 'UserBadge'
+  UserBadge: 'UserBadge',
+  ArtistRecognition: 'ArtistRecognition'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -437,7 +438,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge"
+    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2291,6 +2292,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ArtistRecognition: {
+      payload: Prisma.$ArtistRecognitionPayload<ExtArgs>
+      fields: Prisma.ArtistRecognitionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ArtistRecognitionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ArtistRecognitionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload>
+        }
+        findFirst: {
+          args: Prisma.ArtistRecognitionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ArtistRecognitionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload>
+        }
+        findMany: {
+          args: Prisma.ArtistRecognitionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload>[]
+        }
+        create: {
+          args: Prisma.ArtistRecognitionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload>
+        }
+        createMany: {
+          args: Prisma.ArtistRecognitionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ArtistRecognitionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload>[]
+        }
+        delete: {
+          args: Prisma.ArtistRecognitionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload>
+        }
+        update: {
+          args: Prisma.ArtistRecognitionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ArtistRecognitionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ArtistRecognitionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ArtistRecognitionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ArtistRecognitionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtistRecognitionPayload>
+        }
+        aggregate: {
+          args: Prisma.ArtistRecognitionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateArtistRecognition>
+        }
+        groupBy: {
+          args: Prisma.ArtistRecognitionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ArtistRecognitionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ArtistRecognitionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ArtistRecognitionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2387,7 +2462,8 @@ export type ProductionScalarFieldEnum = (typeof ProductionScalarFieldEnum)[keyof
 export const PersonScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  role: 'role'
+  role: 'role',
+  user_id: 'user_id'
 } as const
 
 export type PersonScalarFieldEnum = (typeof PersonScalarFieldEnum)[keyof typeof PersonScalarFieldEnum]
@@ -2623,6 +2699,18 @@ export const UserBadgeScalarFieldEnum = {
 } as const
 
 export type UserBadgeScalarFieldEnum = (typeof UserBadgeScalarFieldEnum)[keyof typeof UserBadgeScalarFieldEnum]
+
+
+export const ArtistRecognitionScalarFieldEnum = {
+  id: 'id',
+  actor_user_id: 'actor_user_id',
+  fan_user_id: 'fan_user_id',
+  type: 'type',
+  message: 'message',
+  sent_at: 'sent_at'
+} as const
+
+export type ArtistRecognitionScalarFieldEnum = (typeof ArtistRecognitionScalarFieldEnum)[keyof typeof ArtistRecognitionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2875,6 +2963,20 @@ export type ListEnumKillSpareVoteTypeFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'RecognitionType'
+ */
+export type EnumRecognitionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RecognitionType'>
+    
+
+
+/**
+ * Reference to a field of type 'RecognitionType[]'
+ */
+export type ListEnumRecognitionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RecognitionType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -3063,6 +3165,7 @@ export type GlobalOmitConfig = {
   killSpareVote?: Prisma.KillSpareVoteOmit
   badge?: Prisma.BadgeOmit
   userBadge?: Prisma.UserBadgeOmit
+  artistRecognition?: Prisma.ArtistRecognitionOmit
 }
 
 /* Types for Logging */

@@ -166,3 +166,8 @@ export type Badge = Prisma.BadgeModel
  * 
  */
 export type UserBadge = Prisma.UserBadgeModel
+/**
+ * Model ArtistRecognition
+ * 
+ */
+export type ArtistRecognition = Prisma.ArtistRecognitionModel

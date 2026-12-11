@@ -91,3 +91,12 @@ export const KillSpareVoteType = {
 } as const
 
 export type KillSpareVoteType = (typeof KillSpareVoteType)[keyof typeof KillSpareVoteType]
+
+
+export const RecognitionType = {
+  public_thanks: 'public_thanks',
+  badge: 'badge',
+  dm: 'dm'
+} as const
+
+export type RecognitionType = (typeof RecognitionType)[keyof typeof RecognitionType]

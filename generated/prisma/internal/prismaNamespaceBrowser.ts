@@ -75,7 +75,8 @@ export const ModelName = {
   KillSpareRound: 'KillSpareRound',
   KillSpareVote: 'KillSpareVote',
   Badge: 'Badge',
-  UserBadge: 'UserBadge'
+  UserBadge: 'UserBadge',
+  ArtistRecognition: 'ArtistRecognition'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -151,7 +152,8 @@ export type ProductionScalarFieldEnum = (typeof ProductionScalarFieldEnum)[keyof
 export const PersonScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  role: 'role'
+  role: 'role',
+  user_id: 'user_id'
 } as const
 
 export type PersonScalarFieldEnum = (typeof PersonScalarFieldEnum)[keyof typeof PersonScalarFieldEnum]
@@ -387,6 +389,18 @@ export const UserBadgeScalarFieldEnum = {
 } as const
 
 export type UserBadgeScalarFieldEnum = (typeof UserBadgeScalarFieldEnum)[keyof typeof UserBadgeScalarFieldEnum]
+
+
+export const ArtistRecognitionScalarFieldEnum = {
+  id: 'id',
+  actor_user_id: 'actor_user_id',
+  fan_user_id: 'fan_user_id',
+  type: 'type',
+  message: 'message',
+  sent_at: 'sent_at'
+} as const
+
+export type ArtistRecognitionScalarFieldEnum = (typeof ArtistRecognitionScalarFieldEnum)[keyof typeof ArtistRecognitionScalarFieldEnum]
 
 
 export const SortOrder = {
