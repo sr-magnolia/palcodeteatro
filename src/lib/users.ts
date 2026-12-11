@@ -13,12 +13,9 @@
 import type { CognitoUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
-export const USERNAME_PATTERN = /^[a-z0-9_-]{3,30}$/;
+import { profileFromClaims, usernameCandidates } from "@/lib/user-profile-logic";
 
-export function normalizeUsername(raw: string): string | null {
-  const u = raw.trim().toLowerCase();
-  return USERNAME_PATTERN.test(u) ? u : null;
-}
+export { USERNAME_PATTERN, normalizeUsername } from "@/lib/user-profile-logic";
 
 function baseUsername(user: CognitoUser): string {
   const local = user.email.split("@")[0] ?? "";
@@ -36,7 +33,8 @@ export async function ensureUser(user: CognitoUser) {
 
   const base = baseUsername(user);
   const suffix = user.sub.replace(/-/g, "").slice(0, 6);
-  const candidates = [base, `${base}-${suffix}`];
+  const profile = profileFromClaims(user.raw ?? {});
+  const candidates = usernameCandidates(profile.preferredUsername, base, suffix);
 
   for (const username of candidates) {
     try {
@@ -47,7 +45,9 @@ export async function ensureUser(user: CognitoUser) {
         data: {
           cognito_sub: user.sub,
           email: user.email,
-          display_name: user.username || base,
+          display_name: profile.displayName ?? (user.username || base),
+          first_name: profile.firstName,
+          last_name: profile.lastName,
           username,
         },
       });

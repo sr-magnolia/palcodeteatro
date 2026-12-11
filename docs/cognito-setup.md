@@ -54,6 +54,25 @@ The Compute_Role (the IAM role attached to the Hosting SSR compute) needs `cogni
 
 `NEXT_PUBLIC_COGNITO_USER_POOL_ID`, `NEXT_PUBLIC_COGNITO_CLIENT_ID`, `COGNITO_REGION` and `COGNITO_USER_POOL_ID` keep the same names. In CI they are written to `.env.production` by `scripts/write-env-from-outputs.mjs`. In a sandbox, run `npx ampx sandbox`, then `node scripts/write-env-from-outputs.mjs .env.local`. The application does not read `amplify_outputs.json` at request time.
 
+### Sign-up attributes
+
+The registration form sends `given_name`, `family_name` and (optionally) `preferred_username` as user attributes in the `signUp` request. `referenceAuth` cannot change the app client, so enable these permissions by hand on the existing pool, once per pool, before deploying the registration change:
+
+1. Open the [AWS Console → Cognito](https://console.aws.amazon.com/cognito/home) and click the user pool.
+2. Open **App integration**, scroll to **App clients and analytics**, and click the app client (`palco-web`).
+3. In the **Attribute permissions** section, click **Edit**.
+4. Enable both **Read** and **Write** for `given_name`, `family_name` and `preferred_username`.
+5. Click **Save changes**.
+
+Notes:
+
+- The three attributes are standard Cognito attributes, so you do not need to create custom attributes.
+- The claims appear in the **ID token** only. The access token does not carry them, so server code that needs them must read the ID token.
+- If **Write** is missing for any of the three attributes, `signUp` fails with an attribute-permission error from Cognito. The registration form shows the message returned by Cognito.
+- The same **Write** permission is required by the profile edit page. After the profile is saved, the browser calls `updateUserAttributes` (Amplify Auth) with the new `given_name`, `family_name` and `preferred_username` so the current session's attributes match the database. Without **Write** on those three attributes, Cognito rejects the call with a `NotAuthorizedException`. The profile data is still saved, but the Cognito attributes (and the claims in the next ID token) stay stale. The step list above already covers this configuration, so no additional setup is needed.
+- `updateUserAttributes` runs with the signed-in user's access token and needs no IAM permission on the Compute_Role.
+- Existing accounts are not migrated. Their ID tokens have no such claims, and they keep working.
+
 ### Verify
 
 Use section 5 of the legacy procedure below (sign-up, group assignment, `/api/auth/me`). The full post-cutover checklist is in `docs/migration-runbook.md`.

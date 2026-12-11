@@ -179,6 +179,8 @@ export const UserScalarFieldEnum = {
   cognito_sub: 'cognito_sub',
   email: 'email',
   display_name: 'display_name',
+  first_name: 'first_name',
+  last_name: 'last_name',
   username: 'username',
   origin_country: 'origin_country',
   ui_language: 'ui_language',
