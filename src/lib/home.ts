@@ -98,7 +98,7 @@ export async function getPopularThisWeek(
   const [reviews, diary] = await Promise.all([
     prisma.review.groupBy({
       by: ["production_id"],
-      where: { created_at: { gte: since } },
+      where: { is_hidden: false, created_at: { gte: since } },
       _count: { _all: true },
     }),
     prisma.diaryEntry.groupBy({

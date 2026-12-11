@@ -8,6 +8,7 @@ import { RegionTag } from "@/components/ui/RegionTag";
 import { StarRating } from "@/components/ui/StarRating";
 import { RadarChart, type CategoryAverage } from "@/components/reviews/RadarChart";
 import { ReviewForm } from "@/components/reviews/ReviewForm";
+import { authFetch, getIdToken } from "@/lib/client-auth";
 import { formatDate } from "@/lib/format";
 import type { Review } from "@/lib/catalog";
 
@@ -20,6 +21,34 @@ type ReviewsResponse = {
 };
 
 const FILTERS: LanguageFilter[] = ["es", "en", "all"];
+
+function ReportButton({ reviewId }: { reviewId: number }) {
+  const t = useTranslations("moderation");
+  const [state, setState] = useState<"idle" | "sent" | "error">("idle");
+
+  async function report() {
+    // Reporting requires an account; anonymous visitors are not prompted.
+    if (!(await getIdToken())) return setState("error");
+    try {
+      const res = await authFetch(`/api/reviews/${reviewId}/report`, { method: "POST" });
+      // 409 = own review: nothing to report, treat as no-op error.
+      setState(res.ok ? "sent" : "error");
+    } catch {
+      setState("error");
+    }
+  }
+
+  if (state === "sent") return <span className="text-xs text-gray-500">{t("reported")}</span>;
+  return (
+    <button
+      type="button"
+      onClick={() => void report()}
+      className="text-xs text-gray-500 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-palco-gold"
+    >
+      {state === "error" ? t("reportError") : t("report")}
+    </button>
+  );
+}
 
 export function ProductionReviews({ productionId }: { productionId: number }) {
   const t = useTranslations("production");
@@ -107,6 +136,7 @@ export function ProductionReviews({ productionId }: { productionId: number }) {
                       <span className="ml-auto text-xs text-gray-500">
                         {formatDate(r.created_at, locale)}
                       </span>
+                      <ReportButton reviewId={r.id} />
                     </div>
                     {r.review_text && (
                       <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-gray-300">

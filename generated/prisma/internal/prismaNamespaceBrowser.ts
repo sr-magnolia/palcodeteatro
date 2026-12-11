@@ -59,6 +59,7 @@ export const ModelName = {
   ProductionPerson: 'ProductionPerson',
   User: 'User',
   UserRole: 'UserRole',
+  RoleRequest: 'RoleRequest',
   Follow: 'Follow',
   List: 'List',
   ListItem: 'ListItem',
@@ -66,6 +67,7 @@ export const ModelName = {
   Review: 'Review',
   ReviewCategory: 'ReviewCategory',
   ReviewLike: 'ReviewLike',
+  ReviewReport: 'ReviewReport',
   DailyQuestion: 'DailyQuestion',
   DailyAnswer: 'DailyAnswer',
   Streak: 'Streak',
@@ -74,7 +76,11 @@ export const ModelName = {
   KillSpareRound: 'KillSpareRound',
   KillSpareVote: 'KillSpareVote',
   Badge: 'Badge',
-  UserBadge: 'UserBadge'
+  UserBadge: 'UserBadge',
+  ArtistRecognition: 'ArtistRecognition',
+  EngagementDynamic: 'EngagementDynamic',
+  DynamicCompletion: 'DynamicCompletion',
+  CompanyFollow: 'CompanyFollow'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -150,7 +156,8 @@ export type ProductionScalarFieldEnum = (typeof ProductionScalarFieldEnum)[keyof
 export const PersonScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  role: 'role'
+  role: 'role',
+  user_id: 'user_id'
 } as const
 
 export type PersonScalarFieldEnum = (typeof PersonScalarFieldEnum)[keyof typeof PersonScalarFieldEnum]
@@ -194,6 +201,20 @@ export const UserRoleScalarFieldEnum = {
 } as const
 
 export type UserRoleScalarFieldEnum = (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum]
+
+
+export const RoleRequestScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  role: 'role',
+  message: 'message',
+  status: 'status',
+  created_at: 'created_at',
+  reviewed_at: 'reviewed_at',
+  reviewed_by: 'reviewed_by'
+} as const
+
+export type RoleRequestScalarFieldEnum = (typeof RoleRequestScalarFieldEnum)[keyof typeof RoleRequestScalarFieldEnum]
 
 
 export const FollowScalarFieldEnum = {
@@ -253,6 +274,7 @@ export const ReviewScalarFieldEnum = {
   review_text: 'review_text',
   review_language: 'review_language',
   has_spoiler: 'has_spoiler',
+  is_hidden: 'is_hidden',
   template_role: 'template_role',
   region_tag: 'region_tag',
   created_at: 'created_at'
@@ -278,6 +300,18 @@ export const ReviewLikeScalarFieldEnum = {
 } as const
 
 export type ReviewLikeScalarFieldEnum = (typeof ReviewLikeScalarFieldEnum)[keyof typeof ReviewLikeScalarFieldEnum]
+
+
+export const ReviewReportScalarFieldEnum = {
+  id: 'id',
+  review_id: 'review_id',
+  reporter_sub: 'reporter_sub',
+  reason: 'reason',
+  created_at: 'created_at',
+  resolved_at: 'resolved_at'
+} as const
+
+export type ReviewReportScalarFieldEnum = (typeof ReviewReportScalarFieldEnum)[keyof typeof ReviewReportScalarFieldEnum]
 
 
 export const DailyQuestionScalarFieldEnum = {
@@ -372,6 +406,54 @@ export const UserBadgeScalarFieldEnum = {
 } as const
 
 export type UserBadgeScalarFieldEnum = (typeof UserBadgeScalarFieldEnum)[keyof typeof UserBadgeScalarFieldEnum]
+
+
+export const ArtistRecognitionScalarFieldEnum = {
+  id: 'id',
+  actor_user_id: 'actor_user_id',
+  fan_user_id: 'fan_user_id',
+  type: 'type',
+  message: 'message',
+  sent_at: 'sent_at'
+} as const
+
+export type ArtistRecognitionScalarFieldEnum = (typeof ArtistRecognitionScalarFieldEnum)[keyof typeof ArtistRecognitionScalarFieldEnum]
+
+
+export const EngagementDynamicScalarFieldEnum = {
+  id: 'id',
+  company_id: 'company_id',
+  production_id: 'production_id',
+  type: 'type',
+  title: 'title',
+  description: 'description',
+  conditions: 'conditions',
+  starts_at: 'starts_at',
+  ends_at: 'ends_at',
+  approved_by: 'approved_by',
+  status: 'status',
+  created_at: 'created_at'
+} as const
+
+export type EngagementDynamicScalarFieldEnum = (typeof EngagementDynamicScalarFieldEnum)[keyof typeof EngagementDynamicScalarFieldEnum]
+
+
+export const DynamicCompletionScalarFieldEnum = {
+  user_id: 'user_id',
+  dynamic_id: 'dynamic_id',
+  completed_at: 'completed_at'
+} as const
+
+export type DynamicCompletionScalarFieldEnum = (typeof DynamicCompletionScalarFieldEnum)[keyof typeof DynamicCompletionScalarFieldEnum]
+
+
+export const CompanyFollowScalarFieldEnum = {
+  user_id: 'user_id',
+  company_id: 'company_id',
+  created_at: 'created_at'
+} as const
+
+export type CompanyFollowScalarFieldEnum = (typeof CompanyFollowScalarFieldEnum)[keyof typeof CompanyFollowScalarFieldEnum]
 
 
 export const SortOrder = {

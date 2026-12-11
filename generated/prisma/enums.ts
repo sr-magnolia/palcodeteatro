@@ -91,3 +91,32 @@ export const KillSpareVoteType = {
 } as const
 
 export type KillSpareVoteType = (typeof KillSpareVoteType)[keyof typeof KillSpareVoteType]
+
+
+export const RecognitionType = {
+  public_thanks: 'public_thanks',
+  badge: 'badge',
+  dm: 'dm'
+} as const
+
+export type RecognitionType = (typeof RecognitionType)[keyof typeof RecognitionType]
+
+
+export const DynamicType = {
+  comeback_challenge: 'comeback_challenge',
+  group_checkin: 'group_checkin',
+  premiere_critic: 'premiere_critic',
+  season_marathon: 'season_marathon'
+} as const
+
+export type DynamicType = (typeof DynamicType)[keyof typeof DynamicType]
+
+
+export const DynamicStatus = {
+  pending: 'pending',
+  active: 'active',
+  paused: 'paused',
+  ended: 'ended'
+} as const
+
+export type DynamicStatus = (typeof DynamicStatus)[keyof typeof DynamicStatus]

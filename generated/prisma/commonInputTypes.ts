@@ -463,6 +463,57 @@ export type EnumKillSpareVoteTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumKillSpareVoteTypeFilter<$PrismaModel>
 }
 
+export type EnumRecognitionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecognitionType | Prisma.EnumRecognitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel> | $Enums.RecognitionType
+}
+
+export type EnumRecognitionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecognitionType | Prisma.EnumRecognitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecognitionTypeWithAggregatesFilter<$PrismaModel> | $Enums.RecognitionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel>
+}
+
+export type EnumDynamicTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.DynamicType | Prisma.EnumDynamicTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.DynamicType[] | Prisma.ListEnumDynamicTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DynamicType[] | Prisma.ListEnumDynamicTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDynamicTypeFilter<$PrismaModel> | $Enums.DynamicType
+}
+
+export type EnumDynamicStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.DynamicStatus | Prisma.EnumDynamicStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DynamicStatus[] | Prisma.ListEnumDynamicStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DynamicStatus[] | Prisma.ListEnumDynamicStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDynamicStatusFilter<$PrismaModel> | $Enums.DynamicStatus
+}
+
+export type EnumDynamicTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DynamicType | Prisma.EnumDynamicTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.DynamicType[] | Prisma.ListEnumDynamicTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DynamicType[] | Prisma.ListEnumDynamicTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDynamicTypeWithAggregatesFilter<$PrismaModel> | $Enums.DynamicType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDynamicTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDynamicTypeFilter<$PrismaModel>
+}
+
+export type EnumDynamicStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DynamicStatus | Prisma.EnumDynamicStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DynamicStatus[] | Prisma.ListEnumDynamicStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DynamicStatus[] | Prisma.ListEnumDynamicStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDynamicStatusWithAggregatesFilter<$PrismaModel> | $Enums.DynamicStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDynamicStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDynamicStatusFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -896,6 +947,57 @@ export type NestedEnumKillSpareVoteTypeWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumKillSpareVoteTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumKillSpareVoteTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumRecognitionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecognitionType | Prisma.EnumRecognitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel> | $Enums.RecognitionType
+}
+
+export type NestedEnumRecognitionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecognitionType | Prisma.EnumRecognitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecognitionType[] | Prisma.ListEnumRecognitionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecognitionTypeWithAggregatesFilter<$PrismaModel> | $Enums.RecognitionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRecognitionTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumDynamicTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.DynamicType | Prisma.EnumDynamicTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.DynamicType[] | Prisma.ListEnumDynamicTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DynamicType[] | Prisma.ListEnumDynamicTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDynamicTypeFilter<$PrismaModel> | $Enums.DynamicType
+}
+
+export type NestedEnumDynamicStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.DynamicStatus | Prisma.EnumDynamicStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DynamicStatus[] | Prisma.ListEnumDynamicStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DynamicStatus[] | Prisma.ListEnumDynamicStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDynamicStatusFilter<$PrismaModel> | $Enums.DynamicStatus
+}
+
+export type NestedEnumDynamicTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DynamicType | Prisma.EnumDynamicTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.DynamicType[] | Prisma.ListEnumDynamicTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DynamicType[] | Prisma.ListEnumDynamicTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDynamicTypeWithAggregatesFilter<$PrismaModel> | $Enums.DynamicType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDynamicTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDynamicTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumDynamicStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DynamicStatus | Prisma.EnumDynamicStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DynamicStatus[] | Prisma.ListEnumDynamicStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DynamicStatus[] | Prisma.ListEnumDynamicStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDynamicStatusWithAggregatesFilter<$PrismaModel> | $Enums.DynamicStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDynamicStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDynamicStatusFilter<$PrismaModel>
 }
 
 

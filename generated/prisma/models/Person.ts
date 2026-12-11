@@ -28,56 +28,66 @@ export type AggregatePerson = {
 
 export type PersonAvgAggregateOutputType = {
   id: number | null
+  user_id: number | null
 }
 
 export type PersonSumAggregateOutputType = {
   id: number | null
+  user_id: number | null
 }
 
 export type PersonMinAggregateOutputType = {
   id: number | null
   name: string | null
   role: $Enums.PersonRole | null
+  user_id: number | null
 }
 
 export type PersonMaxAggregateOutputType = {
   id: number | null
   name: string | null
   role: $Enums.PersonRole | null
+  user_id: number | null
 }
 
 export type PersonCountAggregateOutputType = {
   id: number
   name: number
   role: number
+  user_id: number
   _all: number
 }
 
 
 export type PersonAvgAggregateInputType = {
   id?: true
+  user_id?: true
 }
 
 export type PersonSumAggregateInputType = {
   id?: true
+  user_id?: true
 }
 
 export type PersonMinAggregateInputType = {
   id?: true
   name?: true
   role?: true
+  user_id?: true
 }
 
 export type PersonMaxAggregateInputType = {
   id?: true
   name?: true
   role?: true
+  user_id?: true
 }
 
 export type PersonCountAggregateInputType = {
   id?: true
   name?: true
   role?: true
+  user_id?: true
   _all?: true
 }
 
@@ -171,6 +181,7 @@ export type PersonGroupByOutputType = {
   id: number
   name: string
   role: $Enums.PersonRole
+  user_id: number | null
   _count: PersonCountAggregateOutputType | null
   _avg: PersonAvgAggregateOutputType | null
   _sum: PersonSumAggregateOutputType | null
@@ -200,6 +211,8 @@ export type PersonWhereInput = {
   id?: Prisma.IntFilter<"Person"> | number
   name?: Prisma.StringFilter<"Person"> | string
   role?: Prisma.EnumPersonRoleFilter<"Person"> | $Enums.PersonRole
+  user_id?: Prisma.IntNullableFilter<"Person"> | number | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   productions?: Prisma.ProductionPersonListRelationFilter
 }
 
@@ -207,23 +220,28 @@ export type PersonOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  user_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
   productions?: Prisma.ProductionPersonOrderByRelationAggregateInput
 }
 
 export type PersonWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  user_id?: number
   AND?: Prisma.PersonWhereInput | Prisma.PersonWhereInput[]
   OR?: Prisma.PersonWhereInput[]
   NOT?: Prisma.PersonWhereInput | Prisma.PersonWhereInput[]
   name?: Prisma.StringFilter<"Person"> | string
   role?: Prisma.EnumPersonRoleFilter<"Person"> | $Enums.PersonRole
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   productions?: Prisma.ProductionPersonListRelationFilter
-}, "id">
+}, "id" | "user_id">
 
 export type PersonOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  user_id?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PersonCountOrderByAggregateInput
   _avg?: Prisma.PersonAvgOrderByAggregateInput
   _max?: Prisma.PersonMaxOrderByAggregateInput
@@ -238,11 +256,13 @@ export type PersonScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Person"> | number
   name?: Prisma.StringWithAggregatesFilter<"Person"> | string
   role?: Prisma.EnumPersonRoleWithAggregatesFilter<"Person"> | $Enums.PersonRole
+  user_id?: Prisma.IntNullableWithAggregatesFilter<"Person"> | number | null
 }
 
 export type PersonCreateInput = {
   name: string
   role: $Enums.PersonRole
+  user?: Prisma.UserCreateNestedOneWithoutPersonInput
   productions?: Prisma.ProductionPersonCreateNestedManyWithoutPersonInput
 }
 
@@ -250,12 +270,14 @@ export type PersonUncheckedCreateInput = {
   id?: number
   name: string
   role: $Enums.PersonRole
+  user_id?: number | null
   productions?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutPersonInput
 }
 
 export type PersonUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPersonRoleFieldUpdateOperationsInput | $Enums.PersonRole
+  user?: Prisma.UserUpdateOneWithoutPersonNestedInput
   productions?: Prisma.ProductionPersonUpdateManyWithoutPersonNestedInput
 }
 
@@ -263,6 +285,7 @@ export type PersonUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPersonRoleFieldUpdateOperationsInput | $Enums.PersonRole
+  user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   productions?: Prisma.ProductionPersonUncheckedUpdateManyWithoutPersonNestedInput
 }
 
@@ -270,6 +293,7 @@ export type PersonCreateManyInput = {
   id?: number
   name: string
   role: $Enums.PersonRole
+  user_id?: number | null
 }
 
 export type PersonUpdateManyMutationInput = {
@@ -281,37 +305,48 @@ export type PersonUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPersonRoleFieldUpdateOperationsInput | $Enums.PersonRole
+  user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PersonCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
 export type PersonAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
 export type PersonMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
 export type PersonMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
 export type PersonSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
 export type PersonScalarRelationFilter = {
   is?: Prisma.PersonWhereInput
   isNot?: Prisma.PersonWhereInput
+}
+
+export type PersonNullableScalarRelationFilter = {
+  is?: Prisma.PersonWhereInput | null
+  isNot?: Prisma.PersonWhereInput | null
 }
 
 export type EnumPersonRoleFieldUpdateOperationsInput = {
@@ -332,15 +367,49 @@ export type PersonUpdateOneRequiredWithoutProductionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PersonUpdateToOneWithWhereWithoutProductionsInput, Prisma.PersonUpdateWithoutProductionsInput>, Prisma.PersonUncheckedUpdateWithoutProductionsInput>
 }
 
+export type PersonCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutUserInput, Prisma.PersonUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutUserInput
+  connect?: Prisma.PersonWhereUniqueInput
+}
+
+export type PersonUncheckedCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutUserInput, Prisma.PersonUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutUserInput
+  connect?: Prisma.PersonWhereUniqueInput
+}
+
+export type PersonUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutUserInput, Prisma.PersonUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutUserInput
+  upsert?: Prisma.PersonUpsertWithoutUserInput
+  disconnect?: Prisma.PersonWhereInput | boolean
+  delete?: Prisma.PersonWhereInput | boolean
+  connect?: Prisma.PersonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonUpdateToOneWithWhereWithoutUserInput, Prisma.PersonUpdateWithoutUserInput>, Prisma.PersonUncheckedUpdateWithoutUserInput>
+}
+
+export type PersonUncheckedUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutUserInput, Prisma.PersonUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutUserInput
+  upsert?: Prisma.PersonUpsertWithoutUserInput
+  disconnect?: Prisma.PersonWhereInput | boolean
+  delete?: Prisma.PersonWhereInput | boolean
+  connect?: Prisma.PersonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonUpdateToOneWithWhereWithoutUserInput, Prisma.PersonUpdateWithoutUserInput>, Prisma.PersonUncheckedUpdateWithoutUserInput>
+}
+
 export type PersonCreateWithoutProductionsInput = {
   name: string
   role: $Enums.PersonRole
+  user?: Prisma.UserCreateNestedOneWithoutPersonInput
 }
 
 export type PersonUncheckedCreateWithoutProductionsInput = {
   id?: number
   name: string
   role: $Enums.PersonRole
+  user_id?: number | null
 }
 
 export type PersonCreateOrConnectWithoutProductionsInput = {
@@ -362,12 +431,56 @@ export type PersonUpdateToOneWithWhereWithoutProductionsInput = {
 export type PersonUpdateWithoutProductionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPersonRoleFieldUpdateOperationsInput | $Enums.PersonRole
+  user?: Prisma.UserUpdateOneWithoutPersonNestedInput
 }
 
 export type PersonUncheckedUpdateWithoutProductionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPersonRoleFieldUpdateOperationsInput | $Enums.PersonRole
+  user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type PersonCreateWithoutUserInput = {
+  name: string
+  role: $Enums.PersonRole
+  productions?: Prisma.ProductionPersonCreateNestedManyWithoutPersonInput
+}
+
+export type PersonUncheckedCreateWithoutUserInput = {
+  id?: number
+  name: string
+  role: $Enums.PersonRole
+  productions?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutPersonInput
+}
+
+export type PersonCreateOrConnectWithoutUserInput = {
+  where: Prisma.PersonWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonCreateWithoutUserInput, Prisma.PersonUncheckedCreateWithoutUserInput>
+}
+
+export type PersonUpsertWithoutUserInput = {
+  update: Prisma.XOR<Prisma.PersonUpdateWithoutUserInput, Prisma.PersonUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.PersonCreateWithoutUserInput, Prisma.PersonUncheckedCreateWithoutUserInput>
+  where?: Prisma.PersonWhereInput
+}
+
+export type PersonUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.PersonWhereInput
+  data: Prisma.XOR<Prisma.PersonUpdateWithoutUserInput, Prisma.PersonUncheckedUpdateWithoutUserInput>
+}
+
+export type PersonUpdateWithoutUserInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumPersonRoleFieldUpdateOperationsInput | $Enums.PersonRole
+  productions?: Prisma.ProductionPersonUpdateManyWithoutPersonNestedInput
+}
+
+export type PersonUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumPersonRoleFieldUpdateOperationsInput | $Enums.PersonRole
+  productions?: Prisma.ProductionPersonUncheckedUpdateManyWithoutPersonNestedInput
 }
 
 
@@ -405,6 +518,8 @@ export type PersonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   name?: boolean
   role?: boolean
+  user_id?: boolean
+  user?: boolean | Prisma.Person$userArgs<ExtArgs>
   productions?: boolean | Prisma.Person$productionsArgs<ExtArgs>
   _count?: boolean | Prisma.PersonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["person"]>
@@ -413,37 +528,49 @@ export type PersonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   name?: boolean
   role?: boolean
+  user_id?: boolean
+  user?: boolean | Prisma.Person$userArgs<ExtArgs>
 }, ExtArgs["result"]["person"]>
 
 export type PersonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   role?: boolean
+  user_id?: boolean
+  user?: boolean | Prisma.Person$userArgs<ExtArgs>
 }, ExtArgs["result"]["person"]>
 
 export type PersonSelectScalar = {
   id?: boolean
   name?: boolean
   role?: boolean
+  user_id?: boolean
 }
 
-export type PersonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "role", ExtArgs["result"]["person"]>
+export type PersonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "role" | "user_id", ExtArgs["result"]["person"]>
 export type PersonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Person$userArgs<ExtArgs>
   productions?: boolean | Prisma.Person$productionsArgs<ExtArgs>
   _count?: boolean | Prisma.PersonCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type PersonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type PersonIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type PersonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Person$userArgs<ExtArgs>
+}
+export type PersonIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Person$userArgs<ExtArgs>
+}
 
 export type $PersonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Person"
   objects: {
+    user: Prisma.$UserPayload<ExtArgs> | null
     productions: Prisma.$ProductionPersonPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
     role: $Enums.PersonRole
+    user_id: number | null
   }, ExtArgs["result"]["person"]>
   composites: {}
 }
@@ -838,6 +965,7 @@ readonly fields: PersonFieldRefs;
  */
 export interface Prisma__PersonClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  user<T extends Prisma.Person$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   productions<T extends Prisma.Person$productionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$productionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionPersonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -871,6 +999,7 @@ export interface PersonFieldRefs {
   readonly id: Prisma.FieldRef<"Person", 'Int'>
   readonly name: Prisma.FieldRef<"Person", 'String'>
   readonly role: Prisma.FieldRef<"Person", 'PersonRole'>
+  readonly user_id: Prisma.FieldRef<"Person", 'Int'>
 }
     
 
@@ -1125,6 +1254,10 @@ export type PersonCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    */
   data: Prisma.PersonCreateManyInput | Prisma.PersonCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1195,6 +1328,10 @@ export type PersonUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many People to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1261,6 +1398,25 @@ export type PersonDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many People to delete.
    */
   limit?: number
+}
+
+/**
+ * Person.user
+ */
+export type Person$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

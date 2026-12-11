@@ -122,12 +122,12 @@ export async function getProfile(user: {
       },
     }),
     prisma.review.aggregate({
-      where: { user_sub: sub, overall_score: { not: null } },
+      where: { user_sub: sub, is_hidden: false, overall_score: { not: null } },
       _avg: { overall_score: true },
       _count: { overall_score: true },
     }),
     prisma.review.findMany({
-      where: { user_sub: sub, review_text: { not: null } },
+      where: { user_sub: sub, is_hidden: false, review_text: { not: null } },
       orderBy: [{ likes: { _count: "desc" } }, { overall_score: "desc" }, { id: "desc" }],
       take: 3,
       select: {

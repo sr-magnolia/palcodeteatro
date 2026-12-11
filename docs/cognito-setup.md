@@ -124,6 +124,22 @@ To check that the trigger works, register a test user at `/registro` and confirm
 
 ---
 
+### Role verification (actor / producer)
+
+When an admin approves a role request (`POST /api/admin/verify-role`), the API calls `AdminAddUserToGroup` itself. The identity that runs the Next.js server (the Amplify compute role, or your local AWS credentials in dev) needs this permission:
+
+```json
+{
+  "Effect": "Allow",
+  "Action": "cognito-idp:AdminAddUserToGroup",
+  "Resource": "arn:aws:cognito-idp:REGION:ACCOUNT_ID:userpool/USER_POOL_ID"
+}
+```
+
+The first admin must be added to the `admin` group by hand (Console → Groups → `admin` → Add user). The new group appears in the user's ID token after the next refresh; the settings page forces that refresh.
+
+---
+
 ## 4. Fill in environment variables
 
 After creating the User Pool, copy the values into `.env.local` (never commit this file):

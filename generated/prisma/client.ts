@@ -82,6 +82,11 @@ export type User = Prisma.UserModel
  */
 export type UserRole = Prisma.UserRoleModel
 /**
+ * Model RoleRequest
+ * 
+ */
+export type RoleRequest = Prisma.RoleRequestModel
+/**
  * Model Follow
  * 
  */
@@ -116,6 +121,11 @@ export type ReviewCategory = Prisma.ReviewCategoryModel
  * 
  */
 export type ReviewLike = Prisma.ReviewLikeModel
+/**
+ * Model ReviewReport
+ * 
+ */
+export type ReviewReport = Prisma.ReviewReportModel
 /**
  * Model DailyQuestion
  * 
@@ -161,3 +171,23 @@ export type Badge = Prisma.BadgeModel
  * 
  */
 export type UserBadge = Prisma.UserBadgeModel
+/**
+ * Model ArtistRecognition
+ * 
+ */
+export type ArtistRecognition = Prisma.ArtistRecognitionModel
+/**
+ * Model EngagementDynamic
+ * 
+ */
+export type EngagementDynamic = Prisma.EngagementDynamicModel
+/**
+ * Model DynamicCompletion
+ * 
+ */
+export type DynamicCompletion = Prisma.DynamicCompletionModel
+/**
+ * Model CompanyFollow
+ * A user following a theater company (Requirement 6.4: active-season count).
+ */
+export type CompanyFollow = Prisma.CompanyFollowModel
