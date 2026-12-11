@@ -10,6 +10,7 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { publicCardUrl } from "@/lib/storage";
 import { Resvg } from "@resvg/resvg-js";
 import QRCode from "qrcode";
 import satori from "satori";
@@ -78,14 +79,11 @@ function config() {
   const bucket = process.env.S3_CARDS_BUCKET;
   if (!bucket) throw new Error("Missing S3_CARDS_BUCKET.");
   const region = process.env.S3_CARDS_REGION ?? process.env.AWS_REGION ?? "us-east-1";
-  const base =
-    process.env.S3_CARDS_PUBLIC_URL?.replace(/\/+$/, "") ??
-    `https://${bucket}.s3.${region}.amazonaws.com`;
-  return { bucket, region, base };
+  return { bucket, region };
 }
 
 export async function uploadCard(png: Buffer, key: string): Promise<string> {
-  const { bucket, region, base } = config();
+  const { bucket, region } = config();
   s3 ??= new S3Client({ region });
   await s3.send(
     new PutObjectCommand({
@@ -96,7 +94,7 @@ export async function uploadCard(png: Buffer, key: string): Promise<string> {
       CacheControl: "public, max-age=31536000, immutable",
     }),
   );
-  return `${base}/${key}`;
+  return publicCardUrl(key);
 }
 
 export function cardKey(userId: number, type: CardType, format: CardFormat): string {

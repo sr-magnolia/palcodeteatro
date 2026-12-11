@@ -147,7 +147,8 @@ export const ProductionScalarFieldEnum = {
   language: 'language',
   created_at: 'created_at',
   approval_status: 'approval_status',
-  created_by_sub: 'created_by_sub'
+  created_by_sub: 'created_by_sub',
+  photo_key: 'photo_key'
 } as const
 
 export type ProductionScalarFieldEnum = (typeof ProductionScalarFieldEnum)[keyof typeof ProductionScalarFieldEnum]

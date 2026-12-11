@@ -68,6 +68,8 @@ export type Review = {
 export type ProductionDetail = Omit<ProductionSummary, "rating"> & {
   play: Omit<PlaySummary, "production_count" | "rating">;
   cast: CastMember[];
+  /** Short-lived pre-signed URL of the production photo, if any. */
+  photo_url?: string | null;
   rating: RatingSummary;
   reviews: Review[];
 };

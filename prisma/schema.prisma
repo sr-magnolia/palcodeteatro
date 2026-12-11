@@ -77,6 +77,9 @@ model Production {
   approval_status ApprovalStatus @default(approved)
   created_by_sub  String?
 
+  // S3 object key of the production photo (private bucket; served via pre-signed URL).
+  photo_key String?
+
   play                   Play                   @relation(fields: [play_id], references: [id])
   company                Company?               @relation(fields: [company_id], references: [id])
   theater                Theater?               @relation(fields: [theater_id], references: [id])

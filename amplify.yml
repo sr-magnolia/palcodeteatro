@@ -1,0 +1,39 @@
+version: 1
+# AWS Amplify Hosting build spec. Amplify detects Next.js (SSR) automatically
+# from package.json and deploys .next as a compute app.
+# Env vars set in the Amplify console are available at build time; the ones the
+# server needs at runtime are written to .env.production below, because Amplify
+# SSR compute does not expose console env vars to the running app by default.
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm use 20 || true
+        - npm ci
+        # Regenerate the Prisma client (output: generated/prisma).
+        - npx prisma generate --config prisma7.config.ts
+        # Run the test suite before building; a failure aborts the deploy.
+        - npm test
+        # Apply migrations only when explicitly enabled (RUN_MIGRATIONS=true)
+        # and only on the production branch. Requires DATABASE_URL reachable
+        # from the Amplify build container. DIRECT_URL (cluster endpoint, no proxy) is\n        # preferred for migrations when set (see docs/aurora-setup.md).
+        - |
+          if [ "$RUN_MIGRATIONS" = "true" ] && [ "$AWS_BRANCH" = "main" ]; then
+            npx prisma migrate deploy --config prisma7.config.ts
+          else
+            echo "Skipping prisma migrate deploy (RUN_MIGRATIONS=$RUN_MIGRATIONS, branch=$AWS_BRANCH)"
+          fi
+    build:
+      commands:
+        # Expose runtime server vars to the SSR runtime (names only; values come from the console).
+        - env | grep -E '^(DATABASE_URL|DATABASE_POOL_MAX|NEXT_PUBLIC_|COGNITO_|S3_CARDS_|APP_)' >> .env.production || true
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*
+

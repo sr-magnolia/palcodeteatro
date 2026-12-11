@@ -253,6 +253,7 @@
     "unrated": "Sin valoraciones"
   },
   "production": {
+    "photoAlt": "Foto de {title}",
     "cast": "Elenco",
     "noCast": "Aún no se ha registrado el elenco.",
     "asCharacter": "como {character}",
