@@ -53,7 +53,21 @@
     "confirmButton": "Confirmar",
     "errorInvalidCredentials": "Correo electrónico o contraseña incorrectos.",
     "errorUnknown": "Error desconocido. Inténtalo de nuevo.",
-    "errorAdditionalStep": "Se requiere un paso adicional. Por favor, contacta soporte."
+    "errorAdditionalStep": "Se requiere un paso adicional. Por favor, contacta soporte.",
+    "firstNameLabel": "Nombre",
+    "firstNamePlaceholder": "Tu nombre",
+    "lastNameLabel": "Apellido",
+    "lastNamePlaceholder": "Tu apellido",
+    "usernameLabel": "Nombre de usuario (opcional)",
+    "usernamePlaceholder": "tu_usuario",
+    "usernameHint": "De 3 a 30 caracteres: letras minúsculas (a-z), números (0-9), guion bajo (_) y guion (-).",
+    "usernameAvailable": "Nombre de usuario disponible.",
+    "usernameTaken": "Ese nombre de usuario ya está en uso.",
+    "errors": {
+      "nameRequired": "Este campo es obligatorio.",
+      "nameTooLong": "Debe tener 60 caracteres o menos.",
+      "usernameInvalid": "El nombre de usuario debe tener de 3 a 30 caracteres y usar solo letras minúsculas (a-z), números (0-9), guion bajo (_) o guion (-)."
+    }
   },
   "onboarding": {
     "welcome": "¡Bienvenido a Palco!",
@@ -253,6 +267,7 @@
     "unrated": "Sin valoraciones"
   },
   "production": {
+    "photoAlt": "Foto de {title}",
     "cast": "Elenco",
     "noCast": "Aún no se ha registrado el elenco.",
     "asCharacter": "como {character}",
@@ -709,5 +724,38 @@
     "topTitle": "Obras más activas",
     "empty": "Aún no hay funciones loggeadas.",
     "region": { "mx": "México", "us": "Estados Unidos", "intl": "Internacional" }
+  },
+  "editProfile": {
+    "link": "Editar perfil",
+    "title": "Editar perfil",
+    "loading": "Cargando tus datos…",
+    "firstNameLabel": "Nombre",
+    "firstNamePlaceholder": "Tu nombre",
+    "firstNameHint": "Hasta 60 caracteres.",
+    "lastNameLabel": "Apellido",
+    "lastNamePlaceholder": "Tu apellido",
+    "lastNameHint": "Hasta 60 caracteres.",
+    "usernameLabel": "Nombre de usuario",
+    "usernamePlaceholder": "tu_usuario",
+    "usernameHint": "De 3 a 30 caracteres: letras minúsculas (a-z), números (0-9), guion bajo (_) y guion (-). Cambiarlo modifica la dirección de tu perfil.",
+    "saveButton": "Guardar cambios",
+    "saving": "Guardando…",
+    "retryButton": "Reintentar",
+    "loadError": "No se pudieron cargar tus datos. Inténtalo de nuevo.",
+    "errors": {
+      "empty": "Este campo es obligatorio.",
+      "too_long": "Debe tener 60 caracteres o menos.",
+      "invalid_username": "El nombre de usuario debe tener de 3 a 30 caracteres y usar solo letras minúsculas (a-z), números (0-9), guion bajo (_) o guion (-)."
+    },
+    "availability": {
+      "checking": "Comprobando disponibilidad…",
+      "free": "Nombre de usuario disponible.",
+      "taken": "Ese nombre de usuario ya está en uso.",
+      "unknown": "No se pudo comprobar la disponibilidad. Puedes intentar guardar de todos modos."
+    },
+    "usernameTaken": "Ese nombre de usuario ya está en uso.",
+    "saved": "Perfil actualizado.",
+    "syncFailed": "Tu perfil se guardó, pero no se pudo sincronizar con tu cuenta. Los cambios pueden tardar en reflejarse en tu sesión.",
+    "genericError": "No se pudo guardar el perfil. Inténtalo de nuevo."
   }
 }

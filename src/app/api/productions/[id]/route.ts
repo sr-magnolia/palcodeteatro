@@ -15,6 +15,7 @@ import { HttpError, errorResponse, parseId, readJsonObject } from "@/lib/api";
 import { validateProduction } from "@/lib/catalog-validation";
 import { assertReferencesExist, requireProductionWriter } from "@/lib/production-access";
 import { prisma } from "@/lib/prisma";
+import { presignedMediaUrl } from "@/lib/storage";
 import { getProductionRating, getProductionReviews } from "@/lib/ratings";
 
 export async function GET(request: Request, ctx: { params: Promise<{ id: string }> }) {
@@ -47,9 +48,19 @@ export async function GET(request: Request, ctx: { params: Promise<{ id: string 
     ]);
 
     const { persons, ...rest } = production;
+    let photo_url: string | null = null;
+    if (production.photo_key) {
+      try {
+        photo_url = await presignedMediaUrl(production.photo_key);
+      } catch (e) {
+        console.error("Could not sign production photo URL", e);
+      }
+    }
     return Response.json({
       ...rest,
       created_by_sub: undefined, // internal; never exposed
+      photo_key: undefined, // internal; clients get `photo_url`
+      photo_url,
       cast: persons.map((pp) => ({
         person_id: pp.person_id,
         name: pp.person.name,

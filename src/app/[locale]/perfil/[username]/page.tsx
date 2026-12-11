@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
 import { StarRating } from "@/components/ui/StarRating";
+import { EditProfileLink } from "@/components/profile/EditProfileLink";
 import { FollowButton } from "@/components/profile/FollowButton";
 import { Passport } from "@/components/passport/Passport";
 import { AffinityUsers } from "@/components/profile/AffinityUsers";
@@ -69,7 +70,10 @@ export default async function ProfilePage({
             {t("followingCount", { count: profile.following })}
           </p>
         </div>
-        <FollowButton username={profile.user.username} />
+        <div className="flex flex-col items-end gap-2">
+          <FollowButton username={profile.user.username} />
+          <EditProfileLink username={profile.user.username} />
+        </div>
       </header>
 
       <RetentionSection username={profile.user.username} />

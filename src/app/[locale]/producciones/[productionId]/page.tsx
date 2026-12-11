@@ -55,6 +55,14 @@ export default async function ProductionPage({
       </Link>
 
       <header className="mt-4">
+        {production.photo_url && (
+          // Pre-signed S3 URL (expires); a plain <img> avoids image-optimizer caching of it.
+          <img
+            src={production.photo_url}
+            alt={t("photoAlt", { title: title.text ?? "" })}
+            className="mb-6 max-h-96 w-full rounded-lg object-cover"
+          />
+        )}
         <h1 className="font-serif text-4xl font-bold text-white">
           {title.text}
           {title.isFallback && <LanguageFallbackLabel lang={title.lang} />}

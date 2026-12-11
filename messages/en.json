@@ -53,7 +53,21 @@
     "confirmButton": "Confirm",
     "errorInvalidCredentials": "Incorrect email or password.",
     "errorUnknown": "Unknown error. Please try again.",
-    "errorAdditionalStep": "An additional step is required. Please contact support."
+    "errorAdditionalStep": "An additional step is required. Please contact support.",
+    "firstNameLabel": "First name",
+    "firstNamePlaceholder": "Your first name",
+    "lastNameLabel": "Last name",
+    "lastNamePlaceholder": "Your last name",
+    "usernameLabel": "Username (optional)",
+    "usernamePlaceholder": "your_username",
+    "usernameHint": "3 to 30 characters: lowercase letters (a-z), numbers (0-9), underscore (_) and hyphen (-).",
+    "usernameAvailable": "Username available.",
+    "usernameTaken": "That username is already taken.",
+    "errors": {
+      "nameRequired": "This field is required.",
+      "nameTooLong": "Must be 60 characters or fewer.",
+      "usernameInvalid": "Username must be 3 to 30 characters and use only lowercase letters (a-z), numbers (0-9), underscore (_) or hyphen (-)."
+    }
   },
   "onboarding": {
     "welcome": "Welcome to Palco!",
@@ -253,6 +267,7 @@
     "unrated": "No ratings yet"
   },
   "production": {
+    "photoAlt": "Photo of {title}",
     "cast": "Cast",
     "noCast": "The cast has not been registered yet.",
     "asCharacter": "as {character}",
@@ -709,5 +724,38 @@
     "topTitle": "Most active productions",
     "empty": "No functions logged yet.",
     "region": { "mx": "Mexico", "us": "United States", "intl": "International" }
+  },
+  "editProfile": {
+    "link": "Edit profile",
+    "title": "Edit profile",
+    "loading": "Loading your details…",
+    "firstNameLabel": "First name",
+    "firstNamePlaceholder": "Your first name",
+    "firstNameHint": "Up to 60 characters.",
+    "lastNameLabel": "Last name",
+    "lastNamePlaceholder": "Your last name",
+    "lastNameHint": "Up to 60 characters.",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "your_username",
+    "usernameHint": "3 to 30 characters: lowercase letters (a-z), numbers (0-9), underscore (_) and hyphen (-). Changing it changes your profile address.",
+    "saveButton": "Save changes",
+    "saving": "Saving…",
+    "retryButton": "Try again",
+    "loadError": "Could not load your details. Please try again.",
+    "errors": {
+      "empty": "This field is required.",
+      "too_long": "Must be 60 characters or fewer.",
+      "invalid_username": "The username must be 3 to 30 characters and use only lowercase letters (a-z), numbers (0-9), underscore (_) or hyphen (-)."
+    },
+    "availability": {
+      "checking": "Checking availability…",
+      "free": "Username available.",
+      "taken": "That username is already taken.",
+      "unknown": "Could not check availability. You can still try to save."
+    },
+    "usernameTaken": "That username is already taken.",
+    "saved": "Profile updated.",
+    "syncFailed": "Your profile was saved, but it could not be synced with your account. Changes may take a while to show in your session.",
+    "genericError": "Could not save your profile. Please try again."
   }
 }

@@ -39,6 +39,8 @@ export type UserMinAggregateOutputType = {
   cognito_sub: string | null
   email: string | null
   display_name: string | null
+  first_name: string | null
+  last_name: string | null
   username: string | null
   origin_country: string | null
   ui_language: $Enums.UiLanguage | null
@@ -55,6 +57,8 @@ export type UserMaxAggregateOutputType = {
   cognito_sub: string | null
   email: string | null
   display_name: string | null
+  first_name: string | null
+  last_name: string | null
   username: string | null
   origin_country: string | null
   ui_language: $Enums.UiLanguage | null
@@ -71,6 +75,8 @@ export type UserCountAggregateOutputType = {
   cognito_sub: number
   email: number
   display_name: number
+  first_name: number
+  last_name: number
   username: number
   origin_country: number
   ui_language: number
@@ -98,6 +104,8 @@ export type UserMinAggregateInputType = {
   cognito_sub?: true
   email?: true
   display_name?: true
+  first_name?: true
+  last_name?: true
   username?: true
   origin_country?: true
   ui_language?: true
@@ -114,6 +122,8 @@ export type UserMaxAggregateInputType = {
   cognito_sub?: true
   email?: true
   display_name?: true
+  first_name?: true
+  last_name?: true
   username?: true
   origin_country?: true
   ui_language?: true
@@ -130,6 +140,8 @@ export type UserCountAggregateInputType = {
   cognito_sub?: true
   email?: true
   display_name?: true
+  first_name?: true
+  last_name?: true
   username?: true
   origin_country?: true
   ui_language?: true
@@ -234,6 +246,8 @@ export type UserGroupByOutputType = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name: string | null
+  last_name: string | null
   username: string | null
   origin_country: string | null
   ui_language: $Enums.UiLanguage
@@ -274,6 +288,8 @@ export type UserWhereInput = {
   cognito_sub?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   display_name?: Prisma.StringFilter<"User"> | string
+  first_name?: Prisma.StringNullableFilter<"User"> | string | null
+  last_name?: Prisma.StringNullableFilter<"User"> | string | null
   username?: Prisma.StringNullableFilter<"User"> | string | null
   origin_country?: Prisma.StringNullableFilter<"User"> | string | null
   ui_language?: Prisma.EnumUiLanguageFilter<"User"> | $Enums.UiLanguage
@@ -310,6 +326,8 @@ export type UserOrderByWithRelationInput = {
   cognito_sub?: Prisma.SortOrder
   email?: Prisma.SortOrder
   display_name?: Prisma.SortOrder
+  first_name?: Prisma.SortOrderInput | Prisma.SortOrder
+  last_name?: Prisma.SortOrderInput | Prisma.SortOrder
   username?: Prisma.SortOrderInput | Prisma.SortOrder
   origin_country?: Prisma.SortOrderInput | Prisma.SortOrder
   ui_language?: Prisma.SortOrder
@@ -350,6 +368,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   display_name?: Prisma.StringFilter<"User"> | string
+  first_name?: Prisma.StringNullableFilter<"User"> | string | null
+  last_name?: Prisma.StringNullableFilter<"User"> | string | null
   origin_country?: Prisma.StringNullableFilter<"User"> | string | null
   ui_language?: Prisma.EnumUiLanguageFilter<"User"> | $Enums.UiLanguage
   review_language?: Prisma.EnumReviewLanguageFilter<"User"> | $Enums.ReviewLanguage
@@ -385,6 +405,8 @@ export type UserOrderByWithAggregationInput = {
   cognito_sub?: Prisma.SortOrder
   email?: Prisma.SortOrder
   display_name?: Prisma.SortOrder
+  first_name?: Prisma.SortOrderInput | Prisma.SortOrder
+  last_name?: Prisma.SortOrderInput | Prisma.SortOrder
   username?: Prisma.SortOrderInput | Prisma.SortOrder
   origin_country?: Prisma.SortOrderInput | Prisma.SortOrder
   ui_language?: Prisma.SortOrder
@@ -410,6 +432,8 @@ export type UserScalarWhereWithAggregatesInput = {
   cognito_sub?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   display_name?: Prisma.StringWithAggregatesFilter<"User"> | string
+  first_name?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  last_name?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   username?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   origin_country?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   ui_language?: Prisma.EnumUiLanguageWithAggregatesFilter<"User"> | $Enums.UiLanguage
@@ -426,6 +450,8 @@ export type UserCreateInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -462,6 +488,8 @@ export type UserUncheckedCreateInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -497,6 +525,8 @@ export type UserUpdateInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -533,6 +563,8 @@ export type UserUncheckedUpdateInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -569,6 +601,8 @@ export type UserCreateManyInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -585,6 +619,8 @@ export type UserUpdateManyMutationInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -602,6 +638,8 @@ export type UserUncheckedUpdateManyInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -632,6 +670,8 @@ export type UserCountOrderByAggregateInput = {
   cognito_sub?: Prisma.SortOrder
   email?: Prisma.SortOrder
   display_name?: Prisma.SortOrder
+  first_name?: Prisma.SortOrder
+  last_name?: Prisma.SortOrder
   username?: Prisma.SortOrder
   origin_country?: Prisma.SortOrder
   ui_language?: Prisma.SortOrder
@@ -653,6 +693,8 @@ export type UserMaxOrderByAggregateInput = {
   cognito_sub?: Prisma.SortOrder
   email?: Prisma.SortOrder
   display_name?: Prisma.SortOrder
+  first_name?: Prisma.SortOrder
+  last_name?: Prisma.SortOrder
   username?: Prisma.SortOrder
   origin_country?: Prisma.SortOrder
   ui_language?: Prisma.SortOrder
@@ -669,6 +711,8 @@ export type UserMinOrderByAggregateInput = {
   cognito_sub?: Prisma.SortOrder
   email?: Prisma.SortOrder
   display_name?: Prisma.SortOrder
+  first_name?: Prisma.SortOrder
+  last_name?: Prisma.SortOrder
   username?: Prisma.SortOrder
   origin_country?: Prisma.SortOrder
   ui_language?: Prisma.SortOrder
@@ -988,6 +1032,8 @@ export type UserCreateWithoutPersonInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1023,6 +1069,8 @@ export type UserUncheckedCreateWithoutPersonInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1073,6 +1121,8 @@ export type UserUpdateWithoutPersonInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1108,6 +1158,8 @@ export type UserUncheckedUpdateWithoutPersonInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1142,6 +1194,8 @@ export type UserCreateWithoutRolesInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1177,6 +1231,8 @@ export type UserUncheckedCreateWithoutRolesInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1216,6 +1272,8 @@ export type UserCreateWithoutVerified_rolesInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1251,6 +1309,8 @@ export type UserUncheckedCreateWithoutVerified_rolesInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1301,6 +1361,8 @@ export type UserUpdateWithoutRolesInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1336,6 +1398,8 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1381,6 +1445,8 @@ export type UserUpdateWithoutVerified_rolesInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1416,6 +1482,8 @@ export type UserUncheckedUpdateWithoutVerified_rolesInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1450,6 +1518,8 @@ export type UserCreateWithoutRole_requestsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1485,6 +1555,8 @@ export type UserUncheckedCreateWithoutRole_requestsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1524,6 +1596,8 @@ export type UserCreateWithoutReviewed_role_requestsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1559,6 +1633,8 @@ export type UserUncheckedCreateWithoutReviewed_role_requestsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1609,6 +1685,8 @@ export type UserUpdateWithoutRole_requestsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1644,6 +1722,8 @@ export type UserUncheckedUpdateWithoutRole_requestsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1689,6 +1769,8 @@ export type UserUpdateWithoutReviewed_role_requestsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1724,6 +1806,8 @@ export type UserUncheckedUpdateWithoutReviewed_role_requestsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1758,6 +1842,8 @@ export type UserCreateWithoutFollowingInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1793,6 +1879,8 @@ export type UserUncheckedCreateWithoutFollowingInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1832,6 +1920,8 @@ export type UserCreateWithoutFollowersInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1867,6 +1957,8 @@ export type UserUncheckedCreateWithoutFollowersInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -1917,6 +2009,8 @@ export type UserUpdateWithoutFollowingInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1952,6 +2046,8 @@ export type UserUncheckedUpdateWithoutFollowingInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -1997,6 +2093,8 @@ export type UserUpdateWithoutFollowersInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2032,6 +2130,8 @@ export type UserUncheckedUpdateWithoutFollowersInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2066,6 +2166,8 @@ export type UserCreateWithoutListsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2101,6 +2203,8 @@ export type UserUncheckedCreateWithoutListsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2151,6 +2255,8 @@ export type UserUpdateWithoutListsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2186,6 +2292,8 @@ export type UserUncheckedUpdateWithoutListsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2220,6 +2328,8 @@ export type UserCreateWithoutDaily_answersInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2255,6 +2365,8 @@ export type UserUncheckedCreateWithoutDaily_answersInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2305,6 +2417,8 @@ export type UserUpdateWithoutDaily_answersInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2340,6 +2454,8 @@ export type UserUncheckedUpdateWithoutDaily_answersInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2374,6 +2490,8 @@ export type UserCreateWithoutStreakInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2409,6 +2527,8 @@ export type UserUncheckedCreateWithoutStreakInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2459,6 +2579,8 @@ export type UserUpdateWithoutStreakInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2494,6 +2616,8 @@ export type UserUncheckedUpdateWithoutStreakInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2528,6 +2652,8 @@ export type UserCreateWithoutIdentity_gameInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2563,6 +2689,8 @@ export type UserUncheckedCreateWithoutIdentity_gameInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2613,6 +2741,8 @@ export type UserUpdateWithoutIdentity_gameInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2648,6 +2778,8 @@ export type UserUncheckedUpdateWithoutIdentity_gameInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2682,6 +2814,8 @@ export type UserCreateWithoutThousand_times_historyInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2717,6 +2851,8 @@ export type UserUncheckedCreateWithoutThousand_times_historyInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2767,6 +2903,8 @@ export type UserUpdateWithoutThousand_times_historyInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2802,6 +2940,8 @@ export type UserUncheckedUpdateWithoutThousand_times_historyInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2836,6 +2976,8 @@ export type UserCreateWithoutKill_spare_roundsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2871,6 +3013,8 @@ export type UserUncheckedCreateWithoutKill_spare_roundsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -2921,6 +3065,8 @@ export type UserUpdateWithoutKill_spare_roundsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2956,6 +3102,8 @@ export type UserUncheckedUpdateWithoutKill_spare_roundsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -2990,6 +3138,8 @@ export type UserCreateWithoutBadgesInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3025,6 +3175,8 @@ export type UserUncheckedCreateWithoutBadgesInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3075,6 +3227,8 @@ export type UserUpdateWithoutBadgesInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3110,6 +3264,8 @@ export type UserUncheckedUpdateWithoutBadgesInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3144,6 +3300,8 @@ export type UserCreateWithoutRecognitions_sentInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3179,6 +3337,8 @@ export type UserUncheckedCreateWithoutRecognitions_sentInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3218,6 +3378,8 @@ export type UserCreateWithoutRecognitions_receivedInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3253,6 +3415,8 @@ export type UserUncheckedCreateWithoutRecognitions_receivedInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3303,6 +3467,8 @@ export type UserUpdateWithoutRecognitions_sentInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3338,6 +3504,8 @@ export type UserUncheckedUpdateWithoutRecognitions_sentInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3383,6 +3551,8 @@ export type UserUpdateWithoutRecognitions_receivedInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3418,6 +3588,8 @@ export type UserUncheckedUpdateWithoutRecognitions_receivedInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3452,6 +3624,8 @@ export type UserCreateWithoutApproved_dynamicsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3487,6 +3661,8 @@ export type UserUncheckedCreateWithoutApproved_dynamicsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3537,6 +3713,8 @@ export type UserUpdateWithoutApproved_dynamicsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3572,6 +3750,8 @@ export type UserUncheckedUpdateWithoutApproved_dynamicsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3606,6 +3786,8 @@ export type UserCreateWithoutDynamic_completionsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3641,6 +3823,8 @@ export type UserUncheckedCreateWithoutDynamic_completionsInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3691,6 +3875,8 @@ export type UserUpdateWithoutDynamic_completionsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3726,6 +3912,8 @@ export type UserUncheckedUpdateWithoutDynamic_completionsInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3760,6 +3948,8 @@ export type UserCreateWithoutFollowed_companiesInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3795,6 +3985,8 @@ export type UserUncheckedCreateWithoutFollowed_companiesInput = {
   cognito_sub: string
   email: string
   display_name: string
+  first_name?: string | null
+  last_name?: string | null
   username?: string | null
   origin_country?: string | null
   ui_language?: $Enums.UiLanguage
@@ -3845,6 +4037,8 @@ export type UserUpdateWithoutFollowed_companiesInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -3880,6 +4074,8 @@ export type UserUncheckedUpdateWithoutFollowed_companiesInput = {
   cognito_sub?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ui_language?: Prisma.EnumUiLanguageFieldUpdateOperationsInput | $Enums.UiLanguage
@@ -4081,6 +4277,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   cognito_sub?: boolean
   email?: boolean
   display_name?: boolean
+  first_name?: boolean
+  last_name?: boolean
   username?: boolean
   origin_country?: boolean
   ui_language?: boolean
@@ -4118,6 +4316,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   cognito_sub?: boolean
   email?: boolean
   display_name?: boolean
+  first_name?: boolean
+  last_name?: boolean
   username?: boolean
   origin_country?: boolean
   ui_language?: boolean
@@ -4135,6 +4335,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   cognito_sub?: boolean
   email?: boolean
   display_name?: boolean
+  first_name?: boolean
+  last_name?: boolean
   username?: boolean
   origin_country?: boolean
   ui_language?: boolean
@@ -4152,6 +4354,8 @@ export type UserSelectScalar = {
   cognito_sub?: boolean
   email?: boolean
   display_name?: boolean
+  first_name?: boolean
+  last_name?: boolean
   username?: boolean
   origin_country?: boolean
   ui_language?: boolean
@@ -4164,7 +4368,7 @@ export type UserSelectScalar = {
   created_at?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cognito_sub" | "email" | "display_name" | "username" | "origin_country" | "ui_language" | "review_language" | "allow_actor_tracking" | "favorite_genres" | "main_region" | "home_city" | "onboarding_completed_at" | "created_at", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cognito_sub" | "email" | "display_name" | "first_name" | "last_name" | "username" | "origin_country" | "ui_language" | "review_language" | "allow_actor_tracking" | "favorite_genres" | "main_region" | "home_city" | "onboarding_completed_at" | "created_at", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   verified_roles?: boolean | Prisma.User$verified_rolesArgs<ExtArgs>
@@ -4218,6 +4422,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     cognito_sub: string
     email: string
     display_name: string
+    first_name: string | null
+    last_name: string | null
     username: string | null
     origin_country: string | null
     ui_language: $Enums.UiLanguage
@@ -4674,6 +4880,8 @@ export interface UserFieldRefs {
   readonly cognito_sub: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly display_name: Prisma.FieldRef<"User", 'String'>
+  readonly first_name: Prisma.FieldRef<"User", 'String'>
+  readonly last_name: Prisma.FieldRef<"User", 'String'>
   readonly username: Prisma.FieldRef<"User", 'String'>
   readonly origin_country: Prisma.FieldRef<"User", 'String'>
   readonly ui_language: Prisma.FieldRef<"User", 'UiLanguage'>

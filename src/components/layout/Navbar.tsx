@@ -160,9 +160,22 @@ function useAuthState(): AuthState {
       if (payload.event === "signedIn") void load();
       if (payload.event === "signedOut") setState({ kind: "anonymous" });
     });
+    function onProfileUpdated(event: Event) {
+      const detail = (event as CustomEvent<{ username?: string; displayName?: string | null }>)
+        .detail;
+      if (!detail || typeof detail.username !== "string") return;
+      const { username, displayName } = detail;
+      setState((prev) =>
+        prev.kind === "user"
+          ? { kind: "user", username, displayName: displayName ?? null }
+          : prev,
+      );
+    }
+    window.addEventListener("palco:profile-updated", onProfileUpdated);
     return () => {
       cancelled = true;
       stop();
+      window.removeEventListener("palco:profile-updated", onProfileUpdated);
     };
   }, []);
 

@@ -21,20 +21,52 @@
 import { Suspense, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { signUp, confirmSignUp } from "@aws-amplify/auth";
+import {
+  buildSignUpAttributes,
+  normalizeUsername,
+  validateName,
+} from "@/lib/user-profile-logic";
 
 type Step = "register" | "confirm";
 
 type RegisterForm = {
+  firstName: string;
+  lastName: string;
+  username: string;
   email: string;
   password: string;
   confirmPassword: string;
 };
 
 type Status = "idle" | "loading" | "error";
+type UsernameCheck = "idle" | "available" | "taken";
+
+/** Returns true/false, or null when the check could not be performed. */
+async function fetchUsernameAvailable(username: string): Promise<boolean | null> {
+  try {
+    const res = await fetch(
+      `/api/users/username-available?u=${encodeURIComponent(username)}`,
+    );
+    if (!res.ok) return null;
+    const data: unknown = await res.json();
+    if (
+      typeof data === "object" &&
+      data !== null &&
+      typeof (data as { available?: unknown }).available === "boolean"
+    ) {
+      return (data as { available: boolean }).available;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 // Inner component that uses useSearchParams — must be wrapped in Suspense
 function RegistroForm() {
+  const t = useTranslations("auth");
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -43,6 +75,9 @@ function RegistroForm() {
 
   const [step, setStep] = useState<Step>(startAtConfirm ? "confirm" : "register");
   const [form, setForm] = useState<RegisterForm>({
+    firstName: "",
+    lastName: "",
+    username: "",
     email: initialEmail,
     password: "",
     confirmPassword: "",
@@ -51,15 +86,55 @@ function RegistroForm() {
   const [code, setCode] = useState<string>("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string>("");
+  const [usernameCheck, setUsernameCheck] = useState<UsernameCheck>("idle");
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    if (e.target.name === "username") setUsernameCheck("idle");
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  }
+
+  async function handleUsernameBlur() {
+    const normalized = normalizeUsername(form.username);
+    if (!normalized) {
+      setUsernameCheck("idle");
+      return;
+    }
+    const available = await fetchUsernameAvailable(normalized);
+    if (available === null) setUsernameCheck("idle");
+    else setUsernameCheck(available ? "available" : "taken");
   }
 
   async function handleRegister(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
     setErrorMsg("");
+
+    for (const raw of [form.firstName, form.lastName]) {
+      const result = validateName(raw);
+      if (!result.ok) {
+        setErrorMsg(
+          result.error === "empty" ? t("errors.nameRequired") : t("errors.nameTooLong"),
+        );
+        setStatus("error");
+        return;
+      }
+    }
+
+    if (form.username.trim() !== "") {
+      const normalized = normalizeUsername(form.username);
+      if (!normalized) {
+        setErrorMsg(t("errors.usernameInvalid"));
+        setStatus("error");
+        return;
+      }
+      const available = await fetchUsernameAvailable(normalized);
+      if (available === false) {
+        setUsernameCheck("taken");
+        setErrorMsg(t("usernameTaken"));
+        setStatus("error");
+        return;
+      }
+    }
 
     if (form.password !== form.confirmPassword) {
       setErrorMsg("Las contraseñas no coinciden.");
@@ -78,7 +153,12 @@ function RegistroForm() {
         username: form.email,
         password: form.password,
         options: {
-          userAttributes: { email: form.email },
+          userAttributes: buildSignUpAttributes({
+            email: form.email,
+            firstName: form.firstName,
+            lastName: form.lastName,
+            username: form.username,
+          }),
           autoSignIn: true,
         },
       });
@@ -156,6 +236,65 @@ function RegistroForm() {
           </h2>
 
           <form onSubmit={handleRegister} noValidate className="flex flex-col gap-4">
+            <div>
+              <label htmlFor="firstName" className="mb-1 block text-sm text-gray-300">
+                {t("firstNameLabel")}
+              </label>
+              <input
+                id="firstName"
+                name="firstName"
+                type="text"
+                autoComplete="given-name"
+                required
+                value={form.firstName}
+                onChange={handleChange}
+                placeholder={t("firstNamePlaceholder")}
+                className="w-full rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-white placeholder-gray-500 focus:border-palco-gold focus:outline-none focus:ring-1 focus:ring-palco-gold"
+              />            </div>
+
+            <div>
+              <label htmlFor="lastName" className="mb-1 block text-sm text-gray-300">
+                {t("lastNameLabel")}
+              </label>
+              <input
+                id="lastName"
+                name="lastName"
+                type="text"
+                autoComplete="family-name"
+                required
+                value={form.lastName}
+                onChange={handleChange}
+                placeholder={t("lastNamePlaceholder")}
+                className="w-full rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-white placeholder-gray-500 focus:border-palco-gold focus:outline-none focus:ring-1 focus:ring-palco-gold"
+              />            </div>
+
+            <div>
+              <label htmlFor="username" className="mb-1 block text-sm text-gray-300">
+                {t("usernameLabel")}
+              </label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                autoComplete="username"
+                autoCapitalize="none"
+                onBlur={handleUsernameBlur}
+                aria-describedby="username-hint"
+                value={form.username}
+                onChange={handleChange}
+                placeholder={t("usernamePlaceholder")}
+                className="w-full rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-white placeholder-gray-500 focus:border-palco-gold focus:outline-none focus:ring-1 focus:ring-palco-gold"
+              />              <p id="username-hint" className="mt-1 text-xs text-gray-500">
+                {t("usernameHint")}
+              </p>
+              {usernameCheck === "available" && (
+                <p className="mt-1 text-xs text-green-400">{t("usernameAvailable")}</p>
+              )}
+              {usernameCheck === "taken" && (
+                <p className="mt-1 text-xs text-red-300">{t("usernameTaken")}</p>
+              )}
+            </div>
+
             <div>
               <label htmlFor="email" className="mb-1 block text-sm text-gray-300">
                 Correo electrónico
