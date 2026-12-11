@@ -470,6 +470,11 @@
     "empty": "Aún no hay votos.",
     "count": "{count, plural, one {# voto} other {# votos}}"
   },
+  "recommendations": {
+    "affinityTitle": "Afinidad teatral alta",
+    "affinityEmpty": "Aún no hay usuarios con tus mismas elecciones en los juegos de identidad.",
+    "commonChoices": "{count, plural, one {# elección en común} other {# elecciones en común}}"
+  },
   "retention": {
     "onThisDayTitle": "Un día como hoy",
     "onThisDayEmpty": "Aún no tienes funciones registradas en esta fecha de años anteriores.",
@@ -682,5 +687,17 @@
     "report": "Reportar",
     "reported": "Reportada",
     "reportError": "No se pudo enviar el reporte."
+  },
+  "metrics": {
+    "title": "Métricas globales",
+    "loginRequired": "Inicia sesión para continuar.",
+    "login": "Iniciar sesión",
+    "forbidden": "Solo los administradores pueden ver esta página.",
+    "loadError": "No se pudieron cargar las métricas.",
+    "signupsTitle": "Registros nuevos por semana",
+    "regionTitle": "Funciones loggeadas por región",
+    "topTitle": "Obras más activas",
+    "empty": "Aún no hay funciones loggeadas.",
+    "region": { "mx": "México", "us": "Estados Unidos", "intl": "Internacional" }
   }
 }

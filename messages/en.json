@@ -470,6 +470,11 @@
     "empty": "No votes yet.",
     "count": "{count, plural, one {# vote} other {# votes}}"
   },
+  "recommendations": {
+    "affinityTitle": "High theatrical affinity",
+    "affinityEmpty": "No users share your identity-game choices yet.",
+    "commonChoices": "{count, plural, one {# choice in common} other {# choices in common}}"
+  },
   "retention": {
     "onThisDayTitle": "On This Day",
     "onThisDayEmpty": "You have no performances logged on this date in previous years yet.",
@@ -682,5 +687,17 @@
     "report": "Report",
     "reported": "Reported",
     "reportError": "The report could not be sent."
+  },
+  "metrics": {
+    "title": "Global metrics",
+    "loginRequired": "Sign in to continue.",
+    "login": "Sign in",
+    "forbidden": "Only administrators can view this page.",
+    "loadError": "Could not load the metrics.",
+    "signupsTitle": "New sign-ups per week",
+    "regionTitle": "Logged functions by region",
+    "topTitle": "Most active productions",
+    "empty": "No functions logged yet.",
+    "region": { "mx": "Mexico", "us": "United States", "intl": "International" }
   }
 }
