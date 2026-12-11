@@ -19,7 +19,9 @@ import {
   toPublicEntry,
   validateDiaryEntry,
 } from "@/lib/diary-validation";
+import { awardBadges } from "@/lib/badges";
 import { prisma } from "@/lib/prisma";
+import { recordActivity } from "@/lib/streak";
 
 function intParam(sp: URLSearchParams, key: string, def: number, min: number, max: number) {
   const raw = sp.get(key);
@@ -78,7 +80,11 @@ export async function POST(request: Request) {
         private_note: data.private_note,
       },
     });
-    return Response.json(toPublicEntry(entry), { status: 201 });
+    await recordActivity(user);
+    const newBadges = await awardBadges(user);
+    const body: Record<string, unknown> = toPublicEntry(entry);
+    body.new_badges = newBadges;
+    return Response.json(body, { status: 201 });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);

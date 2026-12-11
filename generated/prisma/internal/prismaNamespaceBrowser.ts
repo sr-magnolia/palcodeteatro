@@ -65,7 +65,16 @@ export const ModelName = {
   DiaryEntry: 'DiaryEntry',
   Review: 'Review',
   ReviewCategory: 'ReviewCategory',
-  ReviewLike: 'ReviewLike'
+  ReviewLike: 'ReviewLike',
+  DailyQuestion: 'DailyQuestion',
+  DailyAnswer: 'DailyAnswer',
+  Streak: 'Streak',
+  IdentityGame: 'IdentityGame',
+  ThousandTimesHistory: 'ThousandTimesHistory',
+  KillSpareRound: 'KillSpareRound',
+  KillSpareVote: 'KillSpareVote',
+  Badge: 'Badge',
+  UserBadge: 'UserBadge'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -271,12 +280,113 @@ export const ReviewLikeScalarFieldEnum = {
 export type ReviewLikeScalarFieldEnum = (typeof ReviewLikeScalarFieldEnum)[keyof typeof ReviewLikeScalarFieldEnum]
 
 
+export const DailyQuestionScalarFieldEnum = {
+  id: 'id',
+  question_es: 'question_es',
+  question_en: 'question_en',
+  play_date: 'play_date',
+  options: 'options'
+} as const
+
+export type DailyQuestionScalarFieldEnum = (typeof DailyQuestionScalarFieldEnum)[keyof typeof DailyQuestionScalarFieldEnum]
+
+
+export const DailyAnswerScalarFieldEnum = {
+  user_id: 'user_id',
+  question_id: 'question_id',
+  answer: 'answer',
+  created_at: 'created_at'
+} as const
+
+export type DailyAnswerScalarFieldEnum = (typeof DailyAnswerScalarFieldEnum)[keyof typeof DailyAnswerScalarFieldEnum]
+
+
+export const StreakScalarFieldEnum = {
+  user_id: 'user_id',
+  current_streak: 'current_streak',
+  last_activity_week: 'last_activity_week'
+} as const
+
+export type StreakScalarFieldEnum = (typeof StreakScalarFieldEnum)[keyof typeof StreakScalarFieldEnum]
+
+
+export const IdentityGameScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  dream_role_production_id: 'dream_role_production_id',
+  dream_role_character: 'dream_role_character',
+  thousand_times_production_id: 'thousand_times_production_id',
+  thousand_times_updated_at: 'thousand_times_updated_at',
+  would_live_in_production_id: 'would_live_in_production_id',
+  would_live_protagonist: 'would_live_protagonist',
+  updated_at: 'updated_at'
+} as const
+
+export type IdentityGameScalarFieldEnum = (typeof IdentityGameScalarFieldEnum)[keyof typeof IdentityGameScalarFieldEnum]
+
+
+export const ThousandTimesHistoryScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  production_id: 'production_id',
+  chosen_at: 'chosen_at'
+} as const
+
+export type ThousandTimesHistoryScalarFieldEnum = (typeof ThousandTimesHistoryScalarFieldEnum)[keyof typeof ThousandTimesHistoryScalarFieldEnum]
+
+
+export const KillSpareRoundScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  played_at: 'played_at',
+  production_ids: 'production_ids'
+} as const
+
+export type KillSpareRoundScalarFieldEnum = (typeof KillSpareRoundScalarFieldEnum)[keyof typeof KillSpareRoundScalarFieldEnum]
+
+
+export const KillSpareVoteScalarFieldEnum = {
+  round_id: 'round_id',
+  production_id: 'production_id',
+  vote: 'vote'
+} as const
+
+export type KillSpareVoteScalarFieldEnum = (typeof KillSpareVoteScalarFieldEnum)[keyof typeof KillSpareVoteScalarFieldEnum]
+
+
+export const BadgeScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  name_es: 'name_es',
+  name_en: 'name_en',
+  icon: 'icon'
+} as const
+
+export type BadgeScalarFieldEnum = (typeof BadgeScalarFieldEnum)[keyof typeof BadgeScalarFieldEnum]
+
+
+export const UserBadgeScalarFieldEnum = {
+  user_id: 'user_id',
+  badge_id: 'badge_id',
+  earned_at: 'earned_at'
+} as const
+
+export type UserBadgeScalarFieldEnum = (typeof UserBadgeScalarFieldEnum)[keyof typeof UserBadgeScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -293,4 +403,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

@@ -16,6 +16,7 @@ import { HttpError, errorResponse, readJsonObject, rejectUnknownKeys } from "@/l
 import { assertDiaryReferencesExist, validateDiaryEntry } from "@/lib/diary-validation";
 import { HISTORY_MAX_ENTRIES } from "@/lib/onboarding-constants";
 import { prisma } from "@/lib/prisma";
+import { recordActivity } from "@/lib/streak";
 
 const ENTRY_FIELDS = [
   "production_id",
@@ -74,6 +75,7 @@ export async function POST(request: Request) {
         })),
       });
     }
+    if (fresh.length > 0) await recordActivity(user);
     return Response.json(
       { created: fresh.length, skipped: entries.length - fresh.length },
       { status: 201 },

@@ -17,9 +17,11 @@ const NAV_LINKS: NavLink[] = [
   { href: "/", labelKey: "home" },
   { href: "/catalogo", labelKey: "catalog" },
   { href: "/cartelera", labelKey: "billboard" },
+  { href: "/de-viaje", labelKey: "traveling" },
   { href: "/diario", labelKey: "diary" },
   { href: "/listas", labelKey: "lists" },
   { href: "/feed", labelKey: "feed" },
+  { href: "/identidad", labelKey: "identity" },
 ];
 
 // ---------------------------------------------------------------------------

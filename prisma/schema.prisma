@@ -83,6 +83,11 @@ model Production {
   diary_entries DiaryEntry[]
   reviews       Review[]
   list_items    ListItem[]
+  dream_role_games       IdentityGame[] @relation("DreamRole")
+  thousand_times_games   IdentityGame[] @relation("ThousandTimes")
+  would_live_in_games    IdentityGame[] @relation("WouldLiveIn")
+  thousand_times_history ThousandTimesHistory[]
+  kill_spare_votes       KillSpareVote[]
 
   @@map("productions")
 }
@@ -177,6 +182,12 @@ model User {
   following      Follow[]   @relation("Follower")
   followers      Follow[]   @relation("Followee")
   lists          List[]
+  daily_answers  DailyAnswer[]
+  streak         Streak?
+  identity_game  IdentityGame?
+  thousand_times_history ThousandTimesHistory[]
+  kill_spare_rounds KillSpareRound[]
+  badges         UserBadge[]
 
   @@map("users")
 }
@@ -306,4 +317,140 @@ model ReviewLike {
   @@id([user_sub, review_id])
   @@index([review_id])
   @@map("review_likes")
+}
+
+// Daily retention (Requirement 6). One question per `play_date`; `options` is a
+// JSON array of { key, label_es, label_en } answerable with a single tap.
+model DailyQuestion {
+  id          Int      @id @default(autoincrement())
+  question_es String
+  question_en String
+  play_date   DateTime @unique @db.Date
+  options     Json
+
+  answers DailyAnswer[]
+
+  @@map("daily_questions")
+}
+
+model DailyAnswer {
+  user_id     Int
+  question_id Int
+  // Key of the chosen option.
+  answer      String
+  created_at  DateTime @default(now())
+
+  user     User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  question DailyQuestion @relation(fields: [question_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, question_id])
+  @@index([question_id, answer])
+  @@map("daily_answers")
+}
+
+// Weekly streak: consecutive ISO weeks (Monday-based, UTC) with at least one action.
+// `last_activity_week` is the Monday of the last week with activity.
+model Streak {
+  user_id            Int      @id
+  current_streak     Int      @default(0)
+  last_activity_week DateTime @db.Date
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("streaks")
+}
+
+// Identity games (Requirement 7). One row per user holding the current answer of
+// each choice game; thousand_times changes are also logged in thousand_times_history.
+model IdentityGame {
+  id                           Int       @id @default(autoincrement())
+  user_id                      Int       @unique
+  dream_role_production_id     Int?
+  dream_role_character         String?
+  thousand_times_production_id Int?
+  thousand_times_updated_at    DateTime?
+  would_live_in_production_id  Int?
+  would_live_protagonist       Boolean?
+  updated_at                   DateTime  @updatedAt
+
+  user                User        @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  dream_role          Production? @relation("DreamRole", fields: [dream_role_production_id], references: [id], onDelete: SetNull)
+  thousand_times      Production? @relation("ThousandTimes", fields: [thousand_times_production_id], references: [id], onDelete: SetNull)
+  would_live_in       Production? @relation("WouldLiveIn", fields: [would_live_in_production_id], references: [id], onDelete: SetNull)
+
+  @@index([dream_role_production_id])
+  @@index([thousand_times_production_id])
+  @@index([would_live_in_production_id])
+  @@map("identity_games")
+}
+
+model ThousandTimesHistory {
+  id            Int      @id @default(autoincrement())
+  user_id       Int
+  production_id Int
+  chosen_at     DateTime @default(now())
+
+  user       User       @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  production Production @relation(fields: [production_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id, chosen_at])
+  @@index([production_id])
+  @@map("thousand_times_history")
+}
+
+enum KillSpareVoteType {
+  kill
+  spare
+}
+
+model KillSpareRound {
+  id        Int      @id @default(autoincrement())
+  user_id   Int
+  played_at DateTime @default(now())
+  // The 4 productions offered in this round (fixed when the round is generated).
+  production_ids Int[] @default([])
+
+  user  User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  votes KillSpareVote[]
+
+  @@index([user_id, played_at])
+  @@map("kill_spare_rounds")
+}
+
+model KillSpareVote {
+  round_id      Int
+  production_id Int
+  vote          KillSpareVoteType
+
+  round      KillSpareRound @relation(fields: [round_id], references: [id], onDelete: Cascade)
+  production Production     @relation(fields: [production_id], references: [id], onDelete: Cascade)
+
+  @@id([round_id, production_id])
+  @@index([production_id, vote])
+  @@map("kill_spare_votes")
+}
+
+model Badge {
+  id      Int    @id @default(autoincrement())
+  slug    String @unique
+  name_es String
+  name_en String
+  icon    String
+
+  users UserBadge[]
+
+  @@map("badges")
+}
+
+model UserBadge {
+  user_id   Int
+  badge_id  Int
+  earned_at DateTime @default(now())
+
+  user  User  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badge_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, badge_id])
+  @@index([badge_id])
+  @@map("user_badges")
 }
