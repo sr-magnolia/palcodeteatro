@@ -413,6 +413,7 @@ export const ModelName = {
   Review: 'Review',
   ReviewCategory: 'ReviewCategory',
   ReviewLike: 'ReviewLike',
+  ReviewReport: 'ReviewReport',
   DailyQuestion: 'DailyQuestion',
   DailyAnswer: 'DailyAnswer',
   Streak: 'Streak',
@@ -440,7 +441,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition" | "engagementDynamic" | "dynamicCompletion"
+    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "reviewReport" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition" | "engagementDynamic" | "dynamicCompletion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1628,6 +1629,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ReviewReport: {
+      payload: Prisma.$ReviewReportPayload<ExtArgs>
+      fields: Prisma.ReviewReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReviewReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReviewReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload>
+        }
+        findFirst: {
+          args: Prisma.ReviewReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReviewReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload>
+        }
+        findMany: {
+          args: Prisma.ReviewReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload>[]
+        }
+        create: {
+          args: Prisma.ReviewReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload>
+        }
+        createMany: {
+          args: Prisma.ReviewReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReviewReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload>[]
+        }
+        delete: {
+          args: Prisma.ReviewReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload>
+        }
+        update: {
+          args: Prisma.ReviewReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReviewReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReviewReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReviewReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReviewReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewReportPayload>
+        }
+        aggregate: {
+          args: Prisma.ReviewReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReviewReport>
+        }
+        groupBy: {
+          args: Prisma.ReviewReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReviewReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReviewReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReviewReportCountAggregateOutputType> | number
+        }
+      }
+    }
     DailyQuestion: {
       payload: Prisma.$DailyQuestionPayload<ExtArgs>
       fields: Prisma.DailyQuestionFieldRefs
@@ -2730,6 +2805,7 @@ export const ReviewScalarFieldEnum = {
   review_text: 'review_text',
   review_language: 'review_language',
   has_spoiler: 'has_spoiler',
+  is_hidden: 'is_hidden',
   template_role: 'template_role',
   region_tag: 'region_tag',
   created_at: 'created_at'
@@ -2755,6 +2831,18 @@ export const ReviewLikeScalarFieldEnum = {
 } as const
 
 export type ReviewLikeScalarFieldEnum = (typeof ReviewLikeScalarFieldEnum)[keyof typeof ReviewLikeScalarFieldEnum]
+
+
+export const ReviewReportScalarFieldEnum = {
+  id: 'id',
+  review_id: 'review_id',
+  reporter_sub: 'reporter_sub',
+  reason: 'reason',
+  created_at: 'created_at',
+  resolved_at: 'resolved_at'
+} as const
+
+export type ReviewReportScalarFieldEnum = (typeof ReviewReportScalarFieldEnum)[keyof typeof ReviewReportScalarFieldEnum]
 
 
 export const DailyQuestionScalarFieldEnum = {
@@ -3361,6 +3449,7 @@ export type GlobalOmitConfig = {
   review?: Prisma.ReviewOmit
   reviewCategory?: Prisma.ReviewCategoryOmit
   reviewLike?: Prisma.ReviewLikeOmit
+  reviewReport?: Prisma.ReviewReportOmit
   dailyQuestion?: Prisma.DailyQuestionOmit
   dailyAnswer?: Prisma.DailyAnswerOmit
   streak?: Prisma.StreakOmit

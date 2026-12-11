@@ -67,6 +67,7 @@ export const ModelName = {
   Review: 'Review',
   ReviewCategory: 'ReviewCategory',
   ReviewLike: 'ReviewLike',
+  ReviewReport: 'ReviewReport',
   DailyQuestion: 'DailyQuestion',
   DailyAnswer: 'DailyAnswer',
   Streak: 'Streak',
@@ -272,6 +273,7 @@ export const ReviewScalarFieldEnum = {
   review_text: 'review_text',
   review_language: 'review_language',
   has_spoiler: 'has_spoiler',
+  is_hidden: 'is_hidden',
   template_role: 'template_role',
   region_tag: 'region_tag',
   created_at: 'created_at'
@@ -297,6 +299,18 @@ export const ReviewLikeScalarFieldEnum = {
 } as const
 
 export type ReviewLikeScalarFieldEnum = (typeof ReviewLikeScalarFieldEnum)[keyof typeof ReviewLikeScalarFieldEnum]
+
+
+export const ReviewReportScalarFieldEnum = {
+  id: 'id',
+  review_id: 'review_id',
+  reporter_sub: 'reporter_sub',
+  reason: 'reason',
+  created_at: 'created_at',
+  resolved_at: 'resolved_at'
+} as const
+
+export type ReviewReportScalarFieldEnum = (typeof ReviewReportScalarFieldEnum)[keyof typeof ReviewReportScalarFieldEnum]
 
 
 export const DailyQuestionScalarFieldEnum = {

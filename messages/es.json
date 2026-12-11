@@ -658,5 +658,29 @@
     "field_is_alternative_venue": "Espacio alternativo",
     "field_verified": "Verificada",
     "field_role": "Rol"
+  },
+  "moderation": {
+    "title": "Moderación de contenido",
+    "loginRequired": "Inicia sesión para continuar.",
+    "login": "Iniciar sesión",
+    "forbidden": "Solo los administradores pueden ver esta página.",
+    "loadError": "No se pudieron cargar las reseñas reportadas.",
+    "actionError": "No se pudo completar la acción. Inténtalo de nuevo.",
+    "filter": "Mostrar",
+    "statusOpen": "Con reportes abiertos",
+    "statusResolved": "Resueltas",
+    "empty": "No hay reseñas reportadas.",
+    "reports": "{count, plural, one {# reporte} other {# reportes}}",
+    "spoiler": "Spoiler",
+    "hidden": "Oculta",
+    "hide": "Ocultar",
+    "unhide": "Volver a mostrar",
+    "markSpoiler": "Marcar como spoiler",
+    "dismiss": "Descartar reportes",
+    "delete": "Eliminar",
+    "confirmDelete": "¿Eliminar esta reseña definitivamente? Esta acción no se puede deshacer.",
+    "report": "Reportar",
+    "reported": "Reportada",
+    "reportError": "No se pudo enviar el reporte."
   }
 }

@@ -91,7 +91,7 @@ export async function getTopFans(productionIds: number[], limit = 10): Promise<T
 export async function getReviewWall(productionIds: number[], limit = 30) {
   if (productionIds.length === 0) return [];
   const rows = await prisma.review.findMany({
-    where: { production_id: { in: productionIds } },
+    where: { production_id: { in: productionIds }, is_hidden: false },
     orderBy: [{ created_at: "desc" }, { id: "desc" }],
     take: limit,
     select: {

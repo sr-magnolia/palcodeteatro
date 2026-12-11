@@ -109,7 +109,7 @@ export async function getFeed(
       },
     }),
     prisma.review.findMany({
-      where: { user_sub: { in: [...bySub.keys()] }, created_at: createdAt },
+      where: { user_sub: { in: [...bySub.keys()] }, is_hidden: false, created_at: createdAt },
       orderBy: order,
       take,
       select: {

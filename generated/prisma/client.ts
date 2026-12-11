@@ -122,6 +122,11 @@ export type ReviewCategory = Prisma.ReviewCategoryModel
  */
 export type ReviewLike = Prisma.ReviewLikeModel
 /**
+ * Model ReviewReport
+ * 
+ */
+export type ReviewReport = Prisma.ReviewReportModel
+/**
  * Model DailyQuestion
  * 
  */

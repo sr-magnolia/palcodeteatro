@@ -658,5 +658,29 @@
     "field_is_alternative_venue": "Alternative venue",
     "field_verified": "Verified",
     "field_role": "Role"
+  },
+  "moderation": {
+    "title": "Content moderation",
+    "loginRequired": "Sign in to continue.",
+    "login": "Sign in",
+    "forbidden": "Only administrators can view this page.",
+    "loadError": "Could not load the reported reviews.",
+    "actionError": "The action could not be completed. Please try again.",
+    "filter": "Show",
+    "statusOpen": "With open reports",
+    "statusResolved": "Resolved",
+    "empty": "There are no reported reviews.",
+    "reports": "{count, plural, one {# report} other {# reports}}",
+    "spoiler": "Spoiler",
+    "hidden": "Hidden",
+    "hide": "Hide",
+    "unhide": "Show again",
+    "markSpoiler": "Mark as spoiler",
+    "dismiss": "Dismiss reports",
+    "delete": "Delete",
+    "confirmDelete": "Permanently delete this review? This cannot be undone.",
+    "report": "Report",
+    "reported": "Reported",
+    "reportError": "The report could not be sent."
   }
 }

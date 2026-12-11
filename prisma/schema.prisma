@@ -312,6 +312,8 @@ model Review {
   review_text     String?        @db.Text
   review_language ReviewLanguage
   has_spoiler     Boolean        @default(false)
+  // Moderation: hidden reviews are excluded from public views but kept in the DB.
+  is_hidden       Boolean        @default(false)
   template_role   TemplateRole?
   region_tag      RegionTag
   created_at      DateTime       @default(now())
@@ -320,6 +322,7 @@ model Review {
   diary_entry DiaryEntry?      @relation(fields: [diary_entry_id], references: [id])
   categories  ReviewCategory[]
   likes       ReviewLike[]
+  reports     ReviewReport[]
 
   @@index([production_id, region_tag])
   @@index([user_sub])
@@ -350,6 +353,22 @@ model ReviewLike {
   @@id([user_sub, review_id])
   @@index([review_id])
   @@map("review_likes")
+}
+
+// User reports of a review, handled from /admin/moderacion.
+model ReviewReport {
+  id            Int       @id @default(autoincrement())
+  review_id     Int
+  reporter_sub  String
+  reason        String?   @db.VarChar(500)
+  created_at    DateTime  @default(now())
+  resolved_at   DateTime?
+
+  review Review @relation(fields: [review_id], references: [id], onDelete: Cascade)
+
+  @@unique([review_id, reporter_sub])
+  @@index([resolved_at])
+  @@map("review_reports")
 }
 
 // Daily retention (Requirement 6). One question per `play_date`; `options` is a

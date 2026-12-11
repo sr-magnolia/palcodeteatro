@@ -46,7 +46,7 @@ export async function getDashboardMetrics(productionId: number): Promise<Dashboa
       SELECT COUNT(DISTINCT user_sub)::int AS n
       FROM diary_entries WHERE production_id = ${productionId}`),
     prisma.review.findMany({
-      where: { production_id: productionId },
+      where: { production_id: productionId, is_hidden: false },
       select: { created_at: true },
     }),
     prisma.$queryRaw<{ city: string; spectators: number }[]>(Prisma.sql`

@@ -53,6 +53,7 @@ export async function GET(request: NextRequest) {
     const viewer = await getCurrentUser(request);
     const where = {
       production_id: productionId,
+      is_hidden: false,
       ...(language ? { review_language: language as ReviewLanguageValue } : {}),
     };
 

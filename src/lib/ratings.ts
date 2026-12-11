@@ -26,7 +26,7 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
 
 export async function getProductionRating(productionId: number): Promise<RatingSummary> {
   const agg = await prisma.review.aggregate({
-    where: { production_id: productionId, overall_score: { not: null } },
+    where: { production_id: productionId, is_hidden: false, overall_score: { not: null } },
     _avg: { overall_score: true },
     _count: { overall_score: true },
   });
@@ -36,7 +36,7 @@ export async function getProductionRating(productionId: number): Promise<RatingS
 
 export async function getProductionReviews(productionId: number): Promise<ReviewItem[]> {
   const rows = await prisma.review.findMany({
-    where: { production_id: productionId },
+    where: { production_id: productionId, is_hidden: false },
     orderBy: [{ created_at: "desc" }, { id: "desc" }],
     take: 50,
     select: {
@@ -63,6 +63,7 @@ async function playTotals(
   const groups = await prisma.review.groupBy({
     by: ["production_id"],
     where: {
+      is_hidden: false,
       overall_score: { not: null },
       ...(playIds ? { production: { play_id: { in: playIds } } } : {}),
     },
