@@ -405,6 +405,7 @@ export const ModelName = {
   ProductionPerson: 'ProductionPerson',
   User: 'User',
   UserRole: 'UserRole',
+  RoleRequest: 'RoleRequest',
   Follow: 'Follow',
   List: 'List',
   ListItem: 'ListItem',
@@ -436,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge"
+    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1029,6 +1030,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserRoleCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserRoleCountAggregateOutputType> | number
+        }
+      }
+    }
+    RoleRequest: {
+      payload: Prisma.$RoleRequestPayload<ExtArgs>
+      fields: Prisma.RoleRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RoleRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RoleRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.RoleRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RoleRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload>
+        }
+        findMany: {
+          args: Prisma.RoleRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload>[]
+        }
+        create: {
+          args: Prisma.RoleRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload>
+        }
+        createMany: {
+          args: Prisma.RoleRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RoleRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.RoleRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload>
+        }
+        update: {
+          args: Prisma.RoleRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.RoleRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RoleRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RoleRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.RoleRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoleRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.RoleRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRoleRequest>
+        }
+        groupBy: {
+          args: Prisma.RoleRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RoleRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RoleRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RoleRequestCountAggregateOutputType> | number
         }
       }
     }
@@ -2358,6 +2433,20 @@ export const UserRoleScalarFieldEnum = {
 export type UserRoleScalarFieldEnum = (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum]
 
 
+export const RoleRequestScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  role: 'role',
+  message: 'message',
+  status: 'status',
+  created_at: 'created_at',
+  reviewed_at: 'reviewed_at',
+  reviewed_by: 'reviewed_by'
+} as const
+
+export type RoleRequestScalarFieldEnum = (typeof RoleRequestScalarFieldEnum)[keyof typeof RoleRequestScalarFieldEnum]
+
+
 export const FollowScalarFieldEnum = {
   follower_id: 'follower_id',
   followee_id: 'followee_id',
@@ -2957,6 +3046,7 @@ export type GlobalOmitConfig = {
   productionPerson?: Prisma.ProductionPersonOmit
   user?: Prisma.UserOmit
   userRole?: Prisma.UserRoleOmit
+  roleRequest?: Prisma.RoleRequestOmit
   follow?: Prisma.FollowOmit
   list?: Prisma.ListOmit
   listItem?: Prisma.ListItemOmit

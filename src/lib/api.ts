@@ -5,7 +5,7 @@
 
 export class HttpError extends Error {
   constructor(
-    public readonly status: 400 | 404 | 409 | 422,
+    public readonly status: 400 | 404 | 409 | 422 | 502,
     message: string,
   ) {
     super(message);

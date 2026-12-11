@@ -188,6 +188,8 @@ model User {
   thousand_times_history ThousandTimesHistory[]
   kill_spare_rounds KillSpareRound[]
   badges         UserBadge[]
+  role_requests          RoleRequest[] @relation("RoleRequestUser")
+  reviewed_role_requests RoleRequest[] @relation("RoleRequestReviewer")
 
   @@map("users")
 }
@@ -204,6 +206,27 @@ model UserRole {
   @@id([user_id, role])
   @@index([role])
   @@map("user_roles")
+}
+
+// Role verification (Requirement 9.5): a user asks for the actor/producer role,
+// an admin approves or rejects it. Only `role` values actor | producer are accepted
+// by the API. At most one pending request per (user, role) is enforced in code.
+model RoleRequest {
+  id          Int               @id @default(autoincrement())
+  user_id     Int
+  role        UserRoleType
+  message     String?           @db.Text
+  status      ApprovalStatus    @default(pending)
+  created_at  DateTime          @default(now())
+  reviewed_at DateTime?
+  reviewed_by Int?
+
+  user     User  @relation("RoleRequestUser", fields: [user_id], references: [id], onDelete: Cascade)
+  reviewer User? @relation("RoleRequestReviewer", fields: [reviewed_by], references: [id], onDelete: SetNull)
+
+  @@index([status, created_at])
+  @@index([user_id])
+  @@map("role_requests")
 }
 
 model Follow {

@@ -58,6 +58,11 @@ export type User = Prisma.UserModel
  */
 export type UserRole = Prisma.UserRoleModel
 /**
+ * Model RoleRequest
+ * 
+ */
+export type RoleRequest = Prisma.RoleRequestModel
+/**
  * Model Follow
  * 
  */

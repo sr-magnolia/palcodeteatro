@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "tsx --test src/lib/streak-logic.test.ts src/lib/identity-logic.test.ts src/lib/kill-spare-logic.test.ts src/lib/badges-logic.test.ts src/lib/cards-logic.test.ts src/lib/wrapped-logic.test.ts",
+    "test": "tsx --test src/lib/streak-logic.test.ts src/lib/identity-logic.test.ts src/lib/kill-spare-logic.test.ts src/lib/badges-logic.test.ts src/lib/cards-logic.test.ts src/lib/wrapped-logic.test.ts src/lib/role-requests.test.ts",
     "lint": "eslint src --ext .ts,.tsx --max-warnings 0",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@aws-amplify/auth": "^6.21.2",
+    "@aws-sdk/client-cognito-identity-provider": "^3.1189.0",
     "@aws-sdk/client-s3": "^3.1189.0",
     "@fontsource/inter": "^5.3.1",
     "@prisma/adapter-pg": "^7.10.1",

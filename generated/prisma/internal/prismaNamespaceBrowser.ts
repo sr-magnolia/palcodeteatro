@@ -59,6 +59,7 @@ export const ModelName = {
   ProductionPerson: 'ProductionPerson',
   User: 'User',
   UserRole: 'UserRole',
+  RoleRequest: 'RoleRequest',
   Follow: 'Follow',
   List: 'List',
   ListItem: 'ListItem',
@@ -194,6 +195,20 @@ export const UserRoleScalarFieldEnum = {
 } as const
 
 export type UserRoleScalarFieldEnum = (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum]
+
+
+export const RoleRequestScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  role: 'role',
+  message: 'message',
+  status: 'status',
+  created_at: 'created_at',
+  reviewed_at: 'reviewed_at',
+  reviewed_by: 'reviewed_by'
+} as const
+
+export type RoleRequestScalarFieldEnum = (typeof RoleRequestScalarFieldEnum)[keyof typeof RoleRequestScalarFieldEnum]
 
 
 export const FollowScalarFieldEnum = {
