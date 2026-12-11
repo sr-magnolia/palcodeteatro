@@ -21,8 +21,6 @@ const cfnBucket = backend.storage.resources.cfnResources.cfnBucket;
 // Optional: set PRODUCTION_ORIGIN (for example https://example.com) once the domain is known.
 const productionOrigin = process.env.PRODUCTION_ORIGIN;
 
-// Keep user data when a branch is deleted (Requirement 11.8).
-cfnBucket.applyRemovalPolicy(RemovalPolicy.RETAIN);
 
 // SSE-S3, bucket-owner-enforced ownership and ACL blocking. Policy-based
 // public access stays allowed so the `cards/*` policy below can take effect;
