@@ -416,58 +416,81 @@ async function main() {
     },
   })
 
-  // ── Daily questions (one per day, starting today, UTC) ──────────────────
-  const opt = (key: string, label_es: string, label_en: string) => ({ key, label_es, label_en })
-  const dailyQuestions = [
-    {
-      question_es: '¿Qué prefieres ver esta noche?',
-      question_en: 'What would you rather see tonight?',
-      options: [
-        opt('musical', 'Un musical', 'A musical'),
-        opt('drama', 'Un drama', 'A drama'),
-        opt('comedy', 'Una comedia', 'A comedy'),
-      ],
-    },
-    {
-      question_es: '¿Dónde te gusta sentarte?',
-      question_en: 'Where do you like to sit?',
-      options: [
-        opt('front', 'Primeras filas', 'Front rows'),
-        opt('middle', 'Centro del patio', 'Middle of the stalls'),
-        opt('balcony', 'Balcón', 'Balcony'),
-      ],
-    },
-    {
-      question_es: '¿Clásico o contemporáneo?',
-      question_en: 'Classic or contemporary?',
-      options: [opt('classic', 'Clásico', 'Classic'), opt('contemporary', 'Contemporáneo', 'Contemporary')],
-    },
-    {
-      question_es: '¿Qué pesa más al elegir una obra?',
-      question_en: 'What matters most when choosing a play?',
-      options: [
-        opt('text', 'El texto', 'The text'),
-        opt('cast', 'El elenco', 'The cast'),
-        opt('staging', 'La puesta en escena', 'The staging'),
-      ],
-    },
-    {
-      question_es: '¿Aplaudes de pie con facilidad?',
-      question_en: 'Do you give standing ovations easily?',
-      options: [opt('yes', 'Sí', 'Yes'), opt('rarely', 'Rara vez', 'Rarely'), opt('never', 'Nunca', 'Never')],
-    },
-  ]
-  const now = new Date()
-  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
-  for (const [i, q] of dailyQuestions.entries()) {
-    const play_date = new Date(todayUtc + i * 24 * 60 * 60 * 1000)
-    await prisma.dailyQuestion.upsert({
-      where: { play_date },
-      update: {},
-      create: { ...q, play_date },
-    })
+  // ── Daily questions (one per day and language, starting today, UTC) ─────
+  // Spanish and English questions are independent content, not translations.
+  const opt = (key: string, label: string) => ({ key, label })
+  type SeedQuestion = { question: string; options: ReturnType<typeof opt>[]; correct_answer?: string }
+  const dailyQuestions: Record<'es' | 'en', SeedQuestion[]> = {
+    es: [
+      {
+        question:
+          '¿Qué actriz protagonizó el exitoso monólogo Prima Facie, ganador a Mejor Obra en los Premios del Público Cartelera de Teatro 2026?',
+        options: [
+          opt('arcelia_ramirez', 'Arcelia Ramírez'),
+          opt('regina_blandon', 'Regina Blandón'),
+          opt('fernanda_castillo', 'Fernanda Castillo'),
+        ],
+        correct_answer: 'regina_blandon',
+      },
+      {
+        question: '¿Qué prefieres ver esta noche?',
+        options: [opt('musical', 'Un musical'), opt('drama', 'Un drama'), opt('comedy', 'Una comedia')],
+      },
+      {
+        question: '¿Dónde te gusta sentarte?',
+        options: [opt('front', 'Primeras filas'), opt('middle', 'Centro del patio'), opt('balcony', 'Balcón')],
+      },
+      {
+        question: '¿Clásico o contemporáneo?',
+        options: [opt('classic', 'Clásico'), opt('contemporary', 'Contemporáneo')],
+      },
+      {
+        question: '¿Qué pesa más al elegir una obra?',
+        options: [opt('text', 'El texto'), opt('cast', 'El elenco'), opt('staging', 'La puesta en escena')],
+      },
+      {
+        question: '¿Aplaudes de pie con facilidad?',
+        options: [opt('yes', 'Sí'), opt('rarely', 'Rara vez'), opt('never', 'Nunca')],
+      },
+    ],
+    en: [
+      {
+        question: 'What would you rather see tonight?',
+        options: [opt('musical', 'A musical'), opt('drama', 'A drama'), opt('comedy', 'A comedy')],
+      },
+      {
+        question: 'Where do you like to sit?',
+        options: [opt('front', 'Front rows'), opt('middle', 'Middle of the stalls'), opt('balcony', 'Balcony')],
+      },
+      {
+        question: 'Classic or contemporary?',
+        options: [opt('classic', 'Classic'), opt('contemporary', 'Contemporary')],
+      },
+      {
+        question: 'What matters most when choosing a play?',
+        options: [opt('text', 'The text'), opt('cast', 'The cast'), opt('staging', 'The staging')],
+      },
+      {
+        question: 'Do you give standing ovations easily?',
+        options: [opt('yes', 'Yes'), opt('rarely', 'Rarely'), opt('never', 'Never')],
+      },
+    ],
   }
-
+  const now = new Date()
+  const fecha_creacion = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+  )
+  for (const language of ['es', 'en'] as const) {
+    for (const q of dailyQuestions[language]) {
+      const exists = await prisma.dailyQuestion.findFirst({
+        where: { language, question: q.question },
+        select: { id: true },
+      })
+      if (!exists) {
+        await prisma.dailyQuestion.create({ data: { ...q, fecha_creacion, language } })
+      }
+    }
+  }
   // ── Badges ────────────────────────────────────────────────────────────────
   const badges = [
     { slug: 'broadway-debut', name_es: 'Debut en Broadway', name_en: 'Broadway Debut', icon: '🎭' },

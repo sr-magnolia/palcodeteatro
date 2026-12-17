@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { AdminDailyQuestions } from "@/components/profile/AdminDailyQuestions";
 import { DailyQuestionCard } from "@/components/profile/DailyQuestionCard";
 import { OnThisDayCard, type OnThisDayEntry } from "@/components/profile/OnThisDayCard";
 import { StreakCounter, type StreakData } from "@/components/profile/StreakCounter";
@@ -12,6 +13,7 @@ type Data = {
   entries: OnThisDayEntry[];
   question: DailyQuestionPayload | null;
   streak: StreakData;
+  isAdmin: boolean;
 };
 
 function localDateParam(): string {
@@ -23,6 +25,7 @@ function localDateParam(): string {
 /** Daily-retention cards. Rendered only on the signed-in user's own profile. */
 export function RetentionSection({ username }: { username: string }) {
   const t = useTranslations("retention");
+  const locale = useLocale();
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState(false);
 
@@ -33,12 +36,15 @@ export function RetentionSection({ username }: { username: string }) {
       try {
         const me = await authFetch("/api/users/me");
         if (!me.ok) return;
-        const { username: mine } = (await me.json()) as { username: string };
+        const { username: mine, is_admin } = (await me.json()) as {
+          username: string;
+          is_admin?: boolean;
+        };
         if (mine !== username) return;
 
         const [otd, q, s] = await Promise.all([
           authFetch(`/api/diary/on-this-day?date=${localDateParam()}`),
-          authFetch("/api/daily-question"),
+          authFetch(`/api/daily-question?lang=${locale === "en" ? "en" : "es"}`),
           authFetch("/api/streak"),
         ]);
         if (!otd.ok || !s.ok || (!q.ok && q.status !== 404)) throw new Error("load");
@@ -46,6 +52,7 @@ export function RetentionSection({ username }: { username: string }) {
           entries: ((await otd.json()) as { data: OnThisDayEntry[] }).data,
           question: q.ok ? ((await q.json()) as DailyQuestionPayload) : null,
           streak: (await s.json()) as StreakData,
+          isAdmin: is_admin === true,
         };
         if (!cancelled) setData(next);
       } catch {
@@ -55,7 +62,7 @@ export function RetentionSection({ username }: { username: string }) {
     return () => {
       cancelled = true;
     };
-  }, [username]);
+  }, [username, locale]);
 
   if (error) {
     return (
@@ -74,6 +81,11 @@ export function RetentionSection({ username }: { username: string }) {
           question={data.question}
           onAnswered={(streak) => setData((d) => (d ? { ...d, streak } : d))}
         />
+      )}
+      {data.isAdmin && (
+        <div className="sm:col-span-2">
+          <AdminDailyQuestions />
+        </div>
       )}
       <div className="sm:col-span-2">
         <OnThisDayCard entries={data.entries} />

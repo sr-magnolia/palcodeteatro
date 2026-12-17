@@ -57,7 +57,8 @@ model Company {
 
   productions Production[]
   dynamics    EngagementDynamic[]
-    followers   CompanyFollow[]
+  followers   CompanyFollow[]
+
   @@map("companies")
 }
 
@@ -364,12 +365,12 @@ model ReviewLike {
 
 // User reports of a review, handled from /admin/moderacion.
 model ReviewReport {
-  id            Int       @id @default(autoincrement())
-  review_id     Int
-  reporter_sub  String
-  reason        String?   @db.VarChar(500)
-  created_at    DateTime  @default(now())
-  resolved_at   DateTime?
+  id           Int       @id @default(autoincrement())
+  review_id    Int
+  reporter_sub String
+  reason       String?   @db.VarChar(500)
+  created_at   DateTime  @default(now())
+  resolved_at  DateTime?
 
   review Review @relation(fields: [review_id], references: [id], onDelete: Cascade)
 
@@ -378,17 +379,23 @@ model ReviewReport {
   @@map("review_reports")
 }
 
-// Daily retention (Requirement 6). One question per `play_date`; `options` is a
-// JSON array of { key, label_es, label_en } answerable with a single tap.
+// Daily retention (Requirement 6). Each day the app picks one question per `language`\n// at random from this pool (src/lib/daily.ts);
+// `options` is a JSON array of { key, label } answerable with a single tap.
 model DailyQuestion {
-  id          Int      @id @default(autoincrement())
-  question_es String
-  question_en String
-  play_date   DateTime @unique @db.Date
-  options     Json
+  id             Int      @id @default(autoincrement())
+  // 'es' or 'en'. Each language has its own, independent pool of questions.
+  language       String   @default("es")
+  question       String
+  // Date the question was created.
+  fecha_creacion DateTime @db.Date
+  // JSON array of { key, label }.
+  options        Json
+  // Key of the correct option (trivia questions). Null for opinion questions.
+  correct_answer String?
 
   answers DailyAnswer[]
 
+  @@index([language])
   @@map("daily_questions")
 }
 

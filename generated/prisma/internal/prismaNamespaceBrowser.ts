@@ -319,10 +319,11 @@ export type ReviewReportScalarFieldEnum = (typeof ReviewReportScalarFieldEnum)[k
 
 export const DailyQuestionScalarFieldEnum = {
   id: 'id',
-  question_es: 'question_es',
-  question_en: 'question_en',
-  play_date: 'play_date',
-  options: 'options'
+  language: 'language',
+  question: 'question',
+  fecha_creacion: 'fecha_creacion',
+  options: 'options',
+  correct_answer: 'correct_answer'
 } as const
 
 export type DailyQuestionScalarFieldEnum = (typeof DailyQuestionScalarFieldEnum)[keyof typeof DailyQuestionScalarFieldEnum]

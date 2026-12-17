@@ -40,8 +40,9 @@ function fail(err: unknown) {
 
 export async function GET(request: Request) {
   try {
-    const user = await ensureUser(await requireAuth(request));
-    return Response.json(toResponseBody(user));
+    const authUser = await requireAuth(request);
+    const user = await ensureUser(authUser);
+    return Response.json({ ...toResponseBody(user), is_admin: authUser.groups.includes("admin") });
   } catch (err) {
     return fail(err);
   }
