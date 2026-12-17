@@ -2,12 +2,12 @@
  * GET /api/auth/me
  *
  * Protected endpoint that demonstrates JWT verification using `lib/auth.ts`.
- * Returns the authenticated user's sub, email and Cognito groups extracted
- * from the validated Bearer token.
+ * Returns the authenticated user's id, email and roles (from `user_roles`)
+ * for the validated Bearer token.
  *
  * Usage:
  *   GET /api/auth/me
- *   Authorization: Bearer <Cognito ID token>
+ *   Authorization: Bearer <backend session JWT>
  *
  * Responses:
  *   200 { sub, email, username, groups }

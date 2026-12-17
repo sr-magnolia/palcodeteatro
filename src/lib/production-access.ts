@@ -7,7 +7,7 @@ import { HttpError } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
 
 /**
- * Allows `admin` and `producer` groups. The `producer` Cognito group is only
+ * Allows `admin` and `producer` groups. The `producer` role (user_roles) is only
  * granted after an admin verifies the role (task 29), so group membership is
  * the "verified producer" check. Others get 403.
  */

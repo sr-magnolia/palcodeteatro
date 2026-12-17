@@ -1,10 +1,12 @@
 import 'dotenv/config'
-import { PrismaPg } from '@prisma/adapter-pg'
-import { PrismaClient, PersonRole } from '../generated/prisma/client'
+import { PersonRole } from '../generated/prisma/client'
+import { prisma } from '../src/lib/prisma'
 
-const connectionString = process.env.DATABASE_URL as string
-const adapter = new PrismaPg({ connectionString })
-const prisma = new PrismaClient({ adapter })
+
+// Seeds the Amplify Gen 3 backend's database. Locally, with the stack running:
+//   AMPLIFY_BACKEND_URL=http://localhost:3001 npm run db:seed
+// (src/lib/prisma.ts reads the connection from the local stack; deployed, from AMPLIFY_BACKEND_BRANCH_ARN
+// and AMPLIFY_DATABASE_HOST/PORT/NAME).
 
 async function main() {
   console.log('🌱 Seeding database...')

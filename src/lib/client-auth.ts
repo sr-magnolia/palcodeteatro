@@ -1,10 +1,10 @@
-import { fetchAuthSession } from "aws-amplify/auth";
+import { backend } from "@/lib/backend-client";
 
-/** Cognito ID token of the signed-in user, or null (client-side only). */
+/** JWT of the signed-in user, or null (client-side only). Renewed by the SDK when it expires. */
 export async function getIdToken(): Promise<string | null> {
   try {
-    const session = await fetchAuthSession();
-    return session.tokens?.idToken?.toString() ?? null;
+    const { data } = await backend().auth.getSession();
+    return data.session?.access_token ?? null;
   } catch {
     return null;
   }

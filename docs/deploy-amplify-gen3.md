@@ -1,44 +1,75 @@
 # Deploy to AWS Amplify (Gen 3)
 
-Hosting moves to Amplify Gen 3. The Gen 2 backend (`amplify/`) stays and is deployed from GitHub Actions
-(`.github/workflows/deploy.yml`). Source: https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html
+Everything runs on Amplify Gen 3 in **us-west-2**, app `palcodeteatro`, environments `preview` and `production`:
 
-Repo files: `amplify.jsonc` (build settings), `scripts/amplify-build.sh` (service-side build),
-`.github/workflows/deploy.yml` (test, migrate, backend, app). `amplify.yml` is kept until cutover
-because the old Amplify Hosting app still uses it. Do not delete the old Hosting app: the Gen 2 backend
-stays linked to its app ID and branch.
+| Piece | Where it lives |
+|---|---|
+| Site (Next.js SSR) | `amplify.jsonc` `deploy`, built by `scripts/amplify-build.sh` |
+| Database (Postgres) | the environment's Gen 3 backend; schema in `migrations/`, applied by every deploy |
+| Sign-in (email + password) | the same backend; settings in `amplify.jsonc` `backend.auth` |
+| Roles (spectator, actor, producer, admin) | table `user_roles`; every signed-in user is a spectator |
+| Files (production photos, share cards) | S3 bucket per environment, connected as an integration |
 
-## Region
-The app runs in **us-west-2**. Set the GitHub variable `AWS_REGION=us-west-2`, run every `aws amplifygen3` and `ampx` command with `--region us-west-2` (or `AWS_REGION=us-west-2`), and deploy the Gen 2 backend in that region: its CloudFormation stack must exist there, or `ampx generate outputs` fails with `StackDoesNotExistError`. `scripts/amplify-build.sh` defaults `AWS_REGION` to us-west-2. Auth is a new Cognito user pool created by the Gen 2 backend in that region; no legacy pool is referenced.
-## One-time setup (run by you)
+There is no Gen 2 backend, no Cognito user pool and no `DATABASE_URL`.
 
-1. AWS CLI v2 up to date (`aws amplifygen3 help` works); `aws login` or `aws sso login`.
-2. Export current Hosting settings (app ID in `<hosting-app-id>`):
-   ```bash
-   aws amplify get-app --app-id <hosting-app-id> > amplify-hosting-app.json
-   aws amplify list-branches --app-id <hosting-app-id> > amplify-hosting-branches.json
-   aws amplify list-domain-associations --app-id <hosting-app-id> > amplify-hosting-domains.json
-   ```
-3. Create the app (writes `amplify.jsonc`; if it differs from the committed one, keep the committed `deploy` block):
-   ```bash
-   aws amplifygen3 create --name palcodeteatro --git .
-   ```
-4. Set variables per environment (`production` and `preview`). Backend link:
-   ```bash
-   aws amplifygen3 var set AMPLIFY_APP_ID <gen2-app-id> --env production
-   aws amplifygen3 var set AMPLIFY_BRANCH main --env production
-   ```
-   Runtime variables (same names as the old console): `DATABASE_URL --secret`, `DATABASE_POOL_MAX`,
-   `S3_CARDS_PUBLIC_URL`, any `APP_*`. Cognito and S3 values are generated from the backend outputs.
-5. Grant the environment's IAM role read access to the backend deployment (needed by `ampx generate outputs`).
-6. GitHub: create environments `production` and `preview`. Variables: `AWS_DEPLOY_ROLE_ARN`, `AWS_REGION`,
-   `AMPLIFY_APP_ID`, `AMPLIFY_BRANCH`, `RUN_MIGRATIONS`, `PRODUCTION_ORIGIN` (optional). Secrets: `DATABASE_URL`
-   (and optionally `DIRECT_URL`). The deploy role needs `AmplifyBackendDeployFullAccess` plus
-   permission for `aws amplifygen3 deploy`, and a GitHub OIDC trust.
-7. Deploy `preview` (workflow_dispatch), verify, then push to `main` for `production`.
-8. Move the custom domain (`aws amplifygen3 domain add`). Expect a short outage.
+## How the code connects
 
-## Differences from Amplify Hosting
+- **Browser sign-in:** `src/lib/backend-client.ts` (`createClient` with `AMPLIFY_BACKEND_URL` and
+  `AMPLIFY_BACKEND_PUBLISHABLE_KEY`, inlined at build by `next.config.ts`). `src/lib/client-auth.ts`
+  sends the session JWT as `Authorization: Bearer` to the API routes.
+- **API routes:** `src/lib/auth.ts` verifies that JWT against `<AMPLIFY_BACKEND_URL>/auth/jwks` and reads
+  the user's roles from `user_roles`. The JWT `sub` is stored in `users.cognito_sub` (legacy column name).
+- **Database:** `src/lib/prisma.ts` connects Prisma through `@aws-amplifygen3/db-js` (short-lived token,
+  no password). This is the admin role, which RLS does not filter; the browser never uses the Data API,
+  so the tables have RLS on and no grants (`migrations/20260101000000_server_only_access.sql`).
+- **S3:** `src/lib/storage.ts` and `src/lib/cards.ts` read `BUCKET_NAME` / `BUCKET_REGION` from the
+  integration. `productions/*` is private (pre-signed URLs); `cards/*` is public-read by bucket policy.
 
-- Build runs on Node 24. Variables `AWS_APP_ID` and `AWS_BRANCH` do not exist; use `AMPLIFY_APP_ID` / `AMPLIFY_BRANCH`.
-- Tests, migrations and the backend deploy run in CI, not in the Amplify build.
+## AWS resources
+
+| Resource | preview | production |
+|---|---|---|
+| S3 bucket | `palcodeteatro-media-preview-411156015027` | `palcodeteatro-media-production-411156015027` |
+| Integration | `palco_media_preview` | `palco_media_production` |
+
+Each bucket: SSE-S3, `BucketOwnerEnforced`, public ACLs blocked, a policy that allows public `GET` on
+`cards/*` only and denies non-TLS requests, and CORS `GET`/`HEAD`.
+
+## Deploy
+
+```bash
+aws amplifygen3 deploy --env preview      # default; check it before production
+aws amplifygen3 deploy --env production
+```
+
+The GitHub workflow (`.github/workflows/deploy.yml`) runs the tests, then the same deploy.
+
+## Schema changes
+
+Add a new file, never edit an applied one:
+
+```bash
+aws amplifygen3 local migration create --description "add something"   # writes migrations/<timestamp>_add_something.sql
+```
+
+Keep `prisma/schema.prisma` in step (it generates the client); Prisma can write the SQL with
+`prisma migrate diff`, but never run `prisma migrate dev` or `prisma db push`.
+
+## Granting the first admin
+
+Roles are rows in `user_roles`. After the person signs up and opens the site once (which creates their
+`users` row), run against the environment:
+
+```bash
+aws amplifygen3 db query --env production \
+  "insert into user_roles (user_id, role, verified_at) select id, 'admin', now() from users where email = '<email>' on conflict (user_id, role) do update set verified_at = now()"
+```
+
+`db query` runs psql in Docker (or pass `--psql <path>` to a psql 16+). In `preview`, each git branch has
+its own database: add `--branch-arn` (the command lists them). Later approvals of actor and producer go
+through the admin screen (`/api/admin/verify-role`).
+
+## Local development
+
+`aws amplifygen3 local run` (needs Docker) starts the backend, applies `migrations/` and starts `next dev`
+with the backend variables. For S3, `aws amplifygen3 var download .env.local -e preview`.

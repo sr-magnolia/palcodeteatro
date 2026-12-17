@@ -1,35 +1,27 @@
 "use client";
 
 /**
- * Registro page — email + password sign-up via Amazon Cognito / Amplify v6.
+ * Registro page — email + password sign-up against the Amplify Gen 3 backend.
  *
  * Flow:
- * 1. User fills in email, password, confirm-password → `signUp()` is called.
- * 2. Cognito sends a verification code to the email.
- * 3. The page shows a code-entry form → `confirmSignUp()` is called.
- * 4. On success, the user is redirected to `/onboarding/idioma`.
- *
- * Post-confirmation group assignment:
- * -------------------------------------------------
- * New users must be added to the `spectator` Cognito group automatically.
- * This should be done via a **Post Confirmation Lambda trigger** in the
- * Cognito User Pool that calls `AdminAddUserToGroup` with group = "spectator".
- * See `docs/cognito-setup.md` for the setup instructions.
- * -------------------------------------------------
+ * 1. User fills in name, optional username, email and password → `signUp.email()`.
+ *    With email verification off (the backend default) this signs the user in.
+ * 2. The profile fields are saved through PATCH /api/users/me, which also creates
+ *    the `users` row. Every signed-in user is a `spectator` (src/lib/auth.ts).
+ * 3. The user is redirected to `/onboarding/idioma`.
  */
 
 import { Suspense, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { signUp, confirmSignUp } from "@aws-amplify/auth";
+import { backend } from "@/lib/backend-client";
+import { authFetch } from "@/lib/client-auth";
 import {
-  buildSignUpAttributes,
   normalizeUsername,
   validateName,
 } from "@/lib/user-profile-logic";
 
-type Step = "register" | "confirm";
 
 type RegisterForm = {
   firstName: string;
@@ -71,9 +63,7 @@ function RegistroForm() {
   const searchParams = useSearchParams();
 
   const initialEmail = searchParams.get("email") ?? "";
-  const startAtConfirm = searchParams.get("confirm") === "1";
 
-  const [step, setStep] = useState<Step>(startAtConfirm ? "confirm" : "register");
   const [form, setForm] = useState<RegisterForm>({
     firstName: "",
     lastName: "",
@@ -82,8 +72,6 @@ function RegistroForm() {
     password: "",
     confirmPassword: "",
   });
-  const [pendingEmail, setPendingEmail] = useState<string>(initialEmail);
-  const [code, setCode] = useState<string>("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string>("");
   const [usernameCheck, setUsernameCheck] = useState<UsernameCheck>("idle");
@@ -148,89 +136,42 @@ function RegistroForm() {
       return;
     }
 
-    try {
-      const { nextStep } = await signUp({
-        username: form.email,
-        password: form.password,
-        options: {
-          userAttributes: buildSignUpAttributes({
-            email: form.email,
-            firstName: form.firstName,
-            lastName: form.lastName,
-            username: form.username,
-          }),
-          autoSignIn: true,
-        },
-      });
-
-      if (nextStep.signUpStep === "CONFIRM_SIGN_UP") {
-        setPendingEmail(form.email);
-        setStep("confirm");
-        setStatus("idle");
-      } else if (nextStep.signUpStep === "COMPLETE_AUTO_SIGN_IN") {
-        router.push("/onboarding/idioma");
-      }
-    } catch (err: unknown) {
+    const { error } = await backend().auth.signUp.email({
+      email: form.email.trim(),
+      password: form.password,
+      name: `${form.firstName.trim()} ${form.lastName.trim()}`,
+    });
+    if (error) {
       setStatus("error");
-      if (err instanceof Error) {
-        if (err.name === "UsernameExistsException") {
-          setErrorMsg("Ya existe una cuenta con este correo. ¿Quieres iniciar sesión?");
-        } else if (err.name === "InvalidPasswordException") {
-          setErrorMsg(
-            "La contraseña no cumple los requisitos de seguridad (mínimo 8 caracteres, letras y números).",
-          );
-        } else {
-          setErrorMsg(err.message);
-        }
+      if (error.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
+        setErrorMsg("Ya existe una cuenta con este correo. ¿Quieres iniciar sesión?");
+      } else if (error.code === "PASSWORD_TOO_SHORT") {
+        setErrorMsg("La contraseña debe tener al menos 8 caracteres.");
+      } else if (error.status === 0) {
+        setErrorMsg("No se pudo conectar con el servidor. Inténtalo de nuevo.");
       } else {
-        setErrorMsg("Error desconocido. Inténtalo de nuevo.");
+        setErrorMsg(error.message || "Error desconocido. Inténtalo de nuevo.");
       }
+      return;
     }
-  }
-
-  async function handleConfirm(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setStatus("loading");
-    setErrorMsg("");
-
+    // Save the profile fields (creates the users row). A failure here is not fatal:
+    // the user can complete them later from the profile page.
+    const profile: Record<string, string> = {
+      first_name: form.firstName.trim(),
+      last_name: form.lastName.trim(),
+    };
+    const username = normalizeUsername(form.username);
+    if (username) profile.username = username;
     try {
-      const { isSignUpComplete, nextStep } = await confirmSignUp({
-        username: pendingEmail,
-        confirmationCode: code,
-      });
-
-      if (isSignUpComplete) {
-        router.push("/onboarding/idioma");
-        return;
-      }
-
-      if (nextStep.signUpStep === "COMPLETE_AUTO_SIGN_IN") {
-        router.push("/onboarding/idioma");
-        return;
-      }
-
-      setErrorMsg("Paso inesperado en la confirmación. Contacta soporte.");
-      setStatus("error");
-    } catch (err: unknown) {
-      setStatus("error");
-      if (err instanceof Error) {
-        if (err.name === "CodeMismatchException") {
-          setErrorMsg("Código incorrecto. Verifica tu correo y vuelve a intentarlo.");
-        } else if (err.name === "ExpiredCodeException") {
-          setErrorMsg("El código ha expirado. Solicita uno nuevo.");
-        } else {
-          setErrorMsg(err.message);
-        }
-      } else {
-        setErrorMsg("Error desconocido. Inténtalo de nuevo.");
-      }
+      await authFetch("/api/users/me", { method: "PATCH", body: JSON.stringify(profile) });
+    } catch {
+      // ignore: see above
     }
+    window.dispatchEvent(new Event("palco:auth-changed"));
+    router.push("/onboarding/idioma");
   }
-
   return (
     <div className="w-full max-w-sm rounded-lg border border-gray-800 bg-palco-dark-2 p-8 shadow-xl">
-      {step === "register" ? (
-        <>
           <h2 className="mb-6 text-center font-serif text-2xl font-bold text-white">
             Crear cuenta
           </h2>
@@ -367,61 +308,6 @@ function RegistroForm() {
               Inicia sesión
             </Link>
           </p>
-        </>
-      ) : (
-        <>
-          <h2 className="mb-2 text-center font-serif text-2xl font-bold text-white">
-            Verifica tu correo
-          </h2>
-          <p className="mb-6 text-center text-sm text-gray-400">
-            Enviamos un código de 6 dígitos a{" "}
-            <span className="text-palco-gold">{pendingEmail}</span>.
-          </p>
-
-          <form onSubmit={handleConfirm} noValidate className="flex flex-col gap-4">
-            <div>
-              <label htmlFor="code" className="mb-1 block text-sm text-gray-300">
-                Código de verificación
-              </label>
-              <input
-                id="code"
-                name="code"
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
-                required
-                value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                placeholder="123456"
-                className="w-full rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-center text-xl tracking-widest text-white placeholder-gray-500 focus:border-palco-gold focus:outline-none focus:ring-1 focus:ring-palco-gold"
-              />
-            </div>
-
-            {status === "error" && (
-              <p role="alert" className="rounded-md bg-palco-crimson/20 px-3 py-2 text-sm text-red-300">
-                {errorMsg}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={status === "loading" || code.length !== 6}
-              className="mt-2 rounded-md bg-palco-gold px-4 py-2.5 font-semibold text-palco-dark transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {status === "loading" ? "Verificando…" : "Verificar cuenta"}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => { setStep("register"); setStatus("idle"); setErrorMsg(""); }}
-              className="text-sm text-gray-400 hover:text-gray-200"
-            >
-              ← Cambiar correo
-            </button>
-          </form>
-        </>
-      )}
     </div>
   );
 }

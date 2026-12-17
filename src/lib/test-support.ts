@@ -3,25 +3,30 @@
  * - `installFakePrisma` puts a fake client on `globalThis.prisma`, which
  *   `src/lib/prisma.ts` reuses instead of building a real PrismaClient.
  * - `setupTestAuth` generates an RS256 key pair, serves its JWKS through a
- *   stubbed `fetch`, and mints Cognito-like ID tokens that the real
- *   `requireAuth` / `requireRole` accept.
+ *   stubbed `fetch` at `<AMPLIFY_BACKEND_URL>/auth/jwks`, and mints backend-like
+ *   JWTs that the real `requireAuth` / `requireRole` accept. The `groups` given
+ *   to `mintToken` become that user's verified `user_roles` rows in the fake
+ *   client (unless the test provides its own `userRole.findMany`).
  *
  * Call both BEFORE dynamically importing a route module.
  */
-
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
 
-const POOL_ID = "us-east-1_TESTPOOL";
-const ISSUER = `https://cognito-idp.us-east-1.amazonaws.com/${POOL_ID}`;
-const JWKS_URL = `${ISSUER}/.well-known/jwks.json`;
+const BACKEND_URL = "https://test.backend.amplify.app";
+const JWKS_URL = `${BACKEND_URL}/auth/jwks`;
+
+/** Verified roles per user id, filled by `mintToken`. */
+const testRoles = new Map<string, string[]>();
 
 export function installFakePrisma(fake: Record<string, unknown>) {
+  const userRole = (fake.userRole ??= {}) as Record<string, unknown>;
+  userRole.findMany ??= async (args: { where?: { user?: { cognito_sub?: string } } }) =>
+    (testRoles.get(args.where?.user?.cognito_sub ?? "") ?? []).map((role) => ({ role }));
   (globalThis as unknown as { prisma: unknown }).prisma = fake;
 }
 
 export async function setupTestAuth() {
-  process.env.COGNITO_USER_POOL_ID = POOL_ID;
-  process.env.COGNITO_REGION = "us-east-1";
+  process.env.AMPLIFY_BACKEND_URL = BACKEND_URL;
 
   const { publicKey, privateKey } = await generateKeyPair("RS256");
   const jwk = { ...(await exportJWK(publicKey)), kid: "test-key", alg: "RS256", use: "sig" };
@@ -39,14 +44,11 @@ export async function setupTestAuth() {
   }) as typeof fetch;
 
   async function mintToken(opts: { sub?: string; groups?: string[] } = {}): Promise<string> {
-    return new SignJWT({
-      email: "tester@example.com",
-      "cognito:username": "tester",
-      "cognito:groups": opts.groups ?? [],
-    })
+    const sub = opts.sub ?? "sub-test-1";
+    testRoles.set(sub, opts.groups ?? []);
+    return new SignJWT({ email: "tester@example.com", name: "tester" })
       .setProtectedHeader({ alg: "RS256", kid: "test-key" })
-      .setSubject(opts.sub ?? "sub-test-1")
-      .setIssuer(ISSUER)
+      .setSubject(sub)
       .setIssuedAt()
       .setExpirationTime("5m")
       .sign(privateKey);

@@ -2,24 +2,19 @@
 # Fails the build when a required environment variable is unset or empty.
 # Usage: bash scripts/check-required-env.sh [VAR_NAME ...]
 # With no arguments, checks the default list below.
-
+#   AMPLIFY_BACKEND_*: set by every deployment of an app with a backend.
+#   BUCKET_*: set by the S3 integration connected to the environment.
 DEFAULT_VARS=(
-  NEXT_PUBLIC_COGNITO_USER_POOL_ID
-  NEXT_PUBLIC_COGNITO_CLIENT_ID
-  COGNITO_REGION
-  COGNITO_USER_POOL_ID
-  S3_MEDIA_BUCKET
-  S3_MEDIA_REGION
-  S3_CARDS_BUCKET
-  S3_CARDS_REGION
+  AMPLIFY_BACKEND_URL
+  AMPLIFY_BACKEND_PUBLISHABLE_KEY
+  BUCKET_NAME
+  BUCKET_REGION
 )
-
 if [ "$#" -gt 0 ]; then
   VARS=("$@")
 else
   VARS=("${DEFAULT_VARS[@]}")
 fi
-
 missing=0
 for name in "${VARS[@]}"; do
   if [ -z "${!name:-}" ]; then
@@ -27,5 +22,4 @@ for name in "${VARS[@]}"; do
     missing=1
   fi
 done
-
 exit "$missing"

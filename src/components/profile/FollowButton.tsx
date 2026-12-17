@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { fetchAuthSession } from "aws-amplify/auth";
+import { getIdToken } from "@/lib/client-auth";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
@@ -13,14 +13,7 @@ type State =
   | { kind: "self" }
   | { kind: "ready"; following: boolean };
 
-async function getToken(): Promise<string | null> {
-  try {
-    const session = await fetchAuthSession();
-    return session.tokens?.idToken?.toString() ?? null;
-  } catch {
-    return null;
-  }
-}
+const getToken = getIdToken;
 
 export function FollowButton({ username }: { username: string }) {
   const t = useTranslations("profile");

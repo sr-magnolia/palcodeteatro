@@ -2,19 +2,16 @@
  * POST /api/admin/verify-role
  *   Admin only. Body: { request_id, decision: "approve" | "reject" }.
  *
- *   approve: adds the requester to the Cognito group of the role, then (in one
- *            transaction) upserts `user_roles` (verified_at / verified_by) and marks
- *            the request approved. The Cognito call goes first: if it fails the
- *            request stays pending (502) and the approval can be retried.
+ *   approve: in one transaction, upserts `user_roles` (verified_at / verified_by)
+ *            and marks the request approved.
  *   reject:  marks the request rejected.
  *
- *   409 if the request was already resolved. The user's new group appears in
- *   their JWT after the next token refresh (the client forces one).
+ *   409 if the request was already resolved. The new role applies on the user's
+ *   next request (src/lib/auth.ts reads roles from `user_roles`).
  */
 
 import { authErrorResponse, requireRole } from "@/lib/auth";
 import { HttpError, errorResponse, readJsonObject } from "@/lib/api";
-import { addUserToGroup } from "@/lib/cognito-admin";
 import { prisma } from "@/lib/prisma";
 import { toRoleRequestDto, validateDecision } from "@/lib/role-requests";
 import { ensureUser } from "@/lib/users";
@@ -34,12 +31,6 @@ export async function POST(request: Request) {
     const now = new Date();
 
     if (decision === "approve") {
-      try {
-        await addUserToGroup(req.user.cognito_sub, req.role);
-      } catch (err) {
-        console.error("Cognito AdminAddUserToGroup failed", err);
-        throw new HttpError(502, "Could not assign the Cognito group. Try again.");
-      }
       const [updated] = await prisma.$transaction([
         prisma.roleRequest.update({
           where: { id: req.id },

@@ -1,7 +1,7 @@
 /**
  * Integration tests for the critical API Routes (diary, reviews,
  * games/kill-spare, admin/moderate). Real route handlers and real auth code
- * run; only Prisma (fake on globalThis) and the Cognito JWKS fetch are stubbed.
+ * run; only Prisma (fake on globalThis) and the backend JWKS fetch are stubbed.
  *
  * Auth contract (src/lib/auth.ts), verified below:
  *   - no token / invalid token          -> 401

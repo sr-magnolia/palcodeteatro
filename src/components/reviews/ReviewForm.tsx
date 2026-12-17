@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { fetchAuthSession } from "aws-amplify/auth";
+import { getIdToken } from "@/lib/client-auth";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { StarRating } from "@/components/ui/StarRating";
@@ -111,8 +111,7 @@ export function ReviewForm({
 
     setSubmitting(true);
     try {
-      const session = await fetchAuthSession();
-      const token = session.tokens?.idToken?.toString();
+      const token = await getIdToken();
       if (!token) {
         setError(t("errorAuth"));
         return;

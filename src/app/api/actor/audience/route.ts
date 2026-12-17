@@ -1,6 +1,6 @@
 /**
  * GET /api/actor/audience
- *   Verified actors only (Cognito group "actor"). Returns the audience of the
+ *   Verified actors only (role "actor" in user_roles). Returns the audience of the
  *   productions the actor is credited in, counting only spectators who enabled
  *   `allow_actor_tracking` (filtered in SQL):
  *   { productions: [{ ..., unique_spectators, cities: [...] }],

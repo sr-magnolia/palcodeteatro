@@ -3,7 +3,7 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
-import { AmplifyProvider } from "@/components/AmplifyProvider";
+import { BackendProvider } from "@/components/BackendProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
@@ -29,13 +29,13 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider>
-      <AmplifyProvider>
+      <BackendProvider>
         <div className="flex min-h-screen flex-col bg-palco-dark text-white">
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
         </div>
-      </AmplifyProvider>
+      </BackendProvider>
     </NextIntlClientProvider>
   );
 }

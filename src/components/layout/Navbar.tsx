@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { fetchAuthSession, signOut } from "aws-amplify/auth";
-import { Hub } from "aws-amplify/utils";
+import { backend } from "@/lib/backend-client";
+import { getIdToken } from "@/lib/client-auth";
 import { Link, useRouter } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
@@ -139,8 +139,7 @@ function useAuthState(): AuthState {
 
     async function load() {
       try {
-        const session = await fetchAuthSession();
-        const token = session.tokens?.idToken?.toString();
+        const token = await getIdToken();
         if (!token) throw new Error("anonymous");
         const res = await fetch("/api/users/me", {
           headers: { Authorization: `Bearer ${token}` },
@@ -156,25 +155,24 @@ function useAuthState(): AuthState {
     }
 
     void load();
-    const stop = Hub.listen("auth", ({ payload }) => {
-      if (payload.event === "signedIn") void load();
-      if (payload.event === "signedOut") setState({ kind: "anonymous" });
-    });
+    // Login and registro dispatch this after a successful sign-in.
+    function onAuthChanged() {
+      void load();
+    }
+    window.addEventListener("palco:auth-changed", onAuthChanged);
     function onProfileUpdated(event: Event) {
       const detail = (event as CustomEvent<{ username?: string; displayName?: string | null }>)
         .detail;
       if (!detail || typeof detail.username !== "string") return;
       const { username, displayName } = detail;
       setState((prev) =>
-        prev.kind === "user"
-          ? { kind: "user", username, displayName: displayName ?? null }
-          : prev,
+        prev.kind === "user" ? { kind: "user", username, displayName: displayName ?? null } : prev
       );
     }
     window.addEventListener("palco:profile-updated", onProfileUpdated);
     return () => {
       cancelled = true;
-      stop();
+      window.removeEventListener("palco:auth-changed", onAuthChanged);
       window.removeEventListener("palco:profile-updated", onProfileUpdated);
     };
   }, []);
@@ -195,7 +193,8 @@ export function Navbar() {
   async function handleSignOut() {
     setMenuOpen(false);
     try {
-      await signOut();
+      await backend().auth.signOut();
+      window.dispatchEvent(new Event("palco:auth-changed"));
     } finally {
       router.push("/");
       router.refresh();
@@ -203,8 +202,7 @@ export function Navbar() {
   }
 
   const profileHref = auth.kind === "user" ? `/perfil/${auth.username}` : "/login";
-  const profileName =
-    auth.kind === "user" ? (auth.displayName ?? auth.username) : t("profile");
+  const profileName = auth.kind === "user" ? (auth.displayName ?? auth.username) : t("profile");
 
   return (
     <header className="sticky top-0 z-50 border-b border-palco-border bg-palco-dark/95 backdrop-blur-sm">
@@ -304,11 +302,7 @@ export function Navbar() {
             onClick={() => setMenuOpen((v) => !v)}
             className="rounded-md p-2 text-gray-400 hover:bg-palco-surface-2 hover:text-white md:hidden"
           >
-            {menuOpen ? (
-              <XIcon className="h-5 w-5" />
-            ) : (
-              <MenuIcon className="h-5 w-5" />
-            )}
+            {menuOpen ? <XIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
           </button>
         </div>
       </nav>
