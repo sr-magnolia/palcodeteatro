@@ -9,7 +9,7 @@ because the old Amplify Hosting app still uses it. Do not delete the old Hosting
 stays linked to its app ID and branch.
 
 ## Region
-The app runs in **us-west-2**. Set the GitHub variable `AWS_REGION=us-west-2`, run every `aws amplifygen3` and `ampx` command with `--region us-west-2` (or `AWS_REGION=us-west-2`), and deploy the Gen 2 backend in that region: its CloudFormation stack must exist there, or `ampx generate outputs` fails with `StackDoesNotExistError`. `scripts/amplify-build.sh` defaults `AWS_REGION` to us-west-2. `COGNITO_REGION` and the `LEGACY_*` IDs must match the region of the Legacy_User_Pool, which stays where it is unless you recreate it.
+The app runs in **us-west-2**. Set the GitHub variable `AWS_REGION=us-west-2`, run every `aws amplifygen3` and `ampx` command with `--region us-west-2` (or `AWS_REGION=us-west-2`), and deploy the Gen 2 backend in that region: its CloudFormation stack must exist there, or `ampx generate outputs` fails with `StackDoesNotExistError`. `scripts/amplify-build.sh` defaults `AWS_REGION` to us-west-2. Auth is a new Cognito user pool created by the Gen 2 backend in that region; no legacy pool is referenced.
 ## One-time setup (run by you)
 
 1. AWS CLI v2 up to date (`aws amplifygen3 help` works); `aws login` or `aws sso login`.
@@ -32,8 +32,7 @@ The app runs in **us-west-2**. Set the GitHub variable `AWS_REGION=us-west-2`, r
    `S3_CARDS_PUBLIC_URL`, any `APP_*`. Cognito and S3 values are generated from the backend outputs.
 5. Grant the environment's IAM role read access to the backend deployment (needed by `ampx generate outputs`).
 6. GitHub: create environments `production` and `preview`. Variables: `AWS_DEPLOY_ROLE_ARN`, `AWS_REGION`,
-   `AMPLIFY_APP_ID`, `AMPLIFY_BRANCH`, `RUN_MIGRATIONS`, `COGNITO_REGION`, `PALCO_AWS_ACCOUNT_ID`,
-   `PRODUCTION_ORIGIN`, and all `LEGACY_*` listed in `docs/deploy-amplify.md`. Secrets: `DATABASE_URL`
+   `AMPLIFY_APP_ID`, `AMPLIFY_BRANCH`, `RUN_MIGRATIONS`, `PRODUCTION_ORIGIN` (optional). Secrets: `DATABASE_URL`
    (and optionally `DIRECT_URL`). The deploy role needs `AmplifyBackendDeployFullAccess` plus
    permission for `aws amplifygen3 deploy`, and a GitHub OIDC trust.
 7. Deploy `preview` (workflow_dispatch), verify, then push to `main` for `production`.
@@ -43,4 +42,3 @@ The app runs in **us-west-2**. Set the GitHub variable `AWS_REGION=us-west-2`, r
 
 - Build runs on Node 24. Variables `AWS_APP_ID` and `AWS_BRANCH` do not exist; use `AMPLIFY_APP_ID` / `AMPLIFY_BRANCH`.
 - Tests, migrations and the backend deploy run in CI, not in the Amplify build.
-- The backend build still reads `AWS_ACCOUNT_ID`. The workflow sets it from the GitHub variable `PALCO_AWS_ACCOUNT_ID`, because GitHub does not allow variable names starting with `GITHUB_` and the `AWS_` prefix is easy to collide with.

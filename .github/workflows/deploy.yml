@@ -28,18 +28,6 @@ jobs:
     environment: ${{ github.event_name == 'push' && 'production' || inputs.environment }}
     env:
       AMPLIFYGEN3_ENV: ${{ github.event_name == 'push' && 'production' || inputs.environment }}
-      # Gen 2 backend build-time variables (see docs/deploy-amplify.md).
-      LEGACY_USER_POOL_ID: ${{ vars.LEGACY_USER_POOL_ID }}
-      LEGACY_USER_POOL_CLIENT_ID: ${{ vars.LEGACY_USER_POOL_CLIENT_ID }}
-      LEGACY_IDENTITY_POOL_ID: ${{ vars.LEGACY_IDENTITY_POOL_ID }}
-      LEGACY_AUTH_ROLE_ARN: ${{ vars.LEGACY_AUTH_ROLE_ARN }}
-      LEGACY_UNAUTH_ROLE_ARN: ${{ vars.LEGACY_UNAUTH_ROLE_ARN }}
-      LEGACY_SPECTATOR_GROUP_ROLE_ARN: ${{ vars.LEGACY_SPECTATOR_GROUP_ROLE_ARN }}
-      LEGACY_ACTOR_GROUP_ROLE_ARN: ${{ vars.LEGACY_ACTOR_GROUP_ROLE_ARN }}
-      LEGACY_PRODUCER_GROUP_ROLE_ARN: ${{ vars.LEGACY_PRODUCER_GROUP_ROLE_ARN }}
-      LEGACY_ADMIN_GROUP_ROLE_ARN: ${{ vars.LEGACY_ADMIN_GROUP_ROLE_ARN }}
-      COGNITO_REGION: ${{ vars.COGNITO_REGION }}
-      AWS_ACCOUNT_ID: ${{ vars.PALCO_AWS_ACCOUNT_ID }}
       PRODUCTION_ORIGIN: ${{ vars.PRODUCTION_ORIGIN }}
     steps:
       - uses: actions/checkout@v4
