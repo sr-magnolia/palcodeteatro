@@ -10,10 +10,17 @@ set -euo pipefail
 
 # The Gen 2 backend lives in us-west-2; the AWS SDK/CLI and ampx read these.
 export AWS_REGION="${AWS_REGION:-us-west-2}"
-export AWS_DEFAULT_REGION="$AWS_REGION"
 # Regenerate the Prisma client (output: generated/prisma).
 npx prisma generate --config prisma7.config.ts
 
+# Fail with a clear message when the Gen 2 backend stack is missing (ampx only prints its help text).
+# Skipped when the CLI is missing or the role cannot list stacks.
+if command -v aws >/dev/null 2>&1 && STACKS="$(aws cloudformation list-stacks --region "$AWS_REGION" --query "StackSummaries[?starts_with(StackName,'amplify-${AMPLIFY_APP_ID}-') && StackStatus!='DELETE_COMPLETE'].StackName" --output text 2>/dev/null)"; then
+  if [ -z "$STACKS" ]; then
+    echo "Gen 2 backend not found for app $AMPLIFY_APP_ID in $AWS_REGION. Run: npx ampx pipeline-deploy --app-id $AMPLIFY_APP_ID --branch $AMPLIFY_BRANCH (or the deploy workflow)." >&2
+    exit 1
+  fi
+fi
 # Turn the Gen 2 backend outputs into the app's environment variables.
 npx ampx generate outputs --app-id "$AMPLIFY_APP_ID" --branch "$AMPLIFY_BRANCH"
 node scripts/write-env-from-outputs.mjs .env.production

@@ -24,21 +24,12 @@ These are read only while the backend is built or deployed. The running applicat
 
 | Variable | Notes |
 | --- | --- |
-| `LEGACY_USER_POOL_ID` | ID of the existing Legacy_User_Pool |
-| `LEGACY_USER_POOL_CLIENT_ID` | App client of that pool |
-| `LEGACY_IDENTITY_POOL_ID` | Identity pool created by `scripts/migration/bootstrap-identity-pool.sh` |
-| `LEGACY_AUTH_ROLE_ARN`, `LEGACY_UNAUTH_ROLE_ARN` | Identity pool authenticated and unauthenticated roles |
-| `LEGACY_SPECTATOR_GROUP_ROLE_ARN`, `LEGACY_ACTOR_GROUP_ROLE_ARN`, `LEGACY_PRODUCER_GROUP_ROLE_ARN`, `LEGACY_ADMIN_GROUP_ROLE_ARN` | One role per Cognito group |
-| `COGNITO_REGION` | See above |
-| `AWS_ACCOUNT_ID` | Account that owns the user pool. Used with `COGNITO_REGION` and `LEGACY_USER_POOL_ID` to build the user pool ARN. |
 | `PRODUCTION_ORIGIN` | Production domain (for example `https://example.com`) allowed by the S3 CORS rules for `GET` and `HEAD`. `http://localhost:3000` is always allowed. |
 
 The build fails with an error naming the variable if any of these is missing.
 
-> **Reserved prefix.** Amplify reserves the `AWS_` prefix for its own variables, so the console may refuse to save `AWS_ACCOUNT_ID`. If it does, choose a different name (for example `PALCO_AWS_ACCOUNT_ID`), set that in the console, and change the `requireEnv('AWS_ACCOUNT_ID')` call in `amplify/backend.ts` and the entry in `.env.example` to match.
 
 ### Per-branch handling
-- The `LEGACY_*` variables, `COGNITO_REGION` and `AWS_ACCOUNT_ID` are identical on every branch, because every branch references the same Legacy_User_Pool and identity pool roles. Set them once for **All branches**.
 - `PRODUCTION_ORIGIN` can be overridden per branch if a branch has its own domain.
 - Each branch gets its own S3 bucket, created by the `backend` phase. Its name and region are not set by hand. The `backend` phase writes them (together with the pool and client IDs) into `.env.production` from `amplify_outputs.json`.
 
