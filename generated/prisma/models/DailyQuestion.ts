@@ -36,24 +36,27 @@ export type DailyQuestionSumAggregateOutputType = {
 
 export type DailyQuestionMinAggregateOutputType = {
   id: number | null
-  question_es: string | null
-  question_en: string | null
-  play_date: Date | null
+  language: string | null
+  question: string | null
+  fecha_creacion: Date | null
+  correct_answer: string | null
 }
 
 export type DailyQuestionMaxAggregateOutputType = {
   id: number | null
-  question_es: string | null
-  question_en: string | null
-  play_date: Date | null
+  language: string | null
+  question: string | null
+  fecha_creacion: Date | null
+  correct_answer: string | null
 }
 
 export type DailyQuestionCountAggregateOutputType = {
   id: number
-  question_es: number
-  question_en: number
-  play_date: number
+  language: number
+  question: number
+  fecha_creacion: number
   options: number
+  correct_answer: number
   _all: number
 }
 
@@ -68,24 +71,27 @@ export type DailyQuestionSumAggregateInputType = {
 
 export type DailyQuestionMinAggregateInputType = {
   id?: true
-  question_es?: true
-  question_en?: true
-  play_date?: true
+  language?: true
+  question?: true
+  fecha_creacion?: true
+  correct_answer?: true
 }
 
 export type DailyQuestionMaxAggregateInputType = {
   id?: true
-  question_es?: true
-  question_en?: true
-  play_date?: true
+  language?: true
+  question?: true
+  fecha_creacion?: true
+  correct_answer?: true
 }
 
 export type DailyQuestionCountAggregateInputType = {
   id?: true
-  question_es?: true
-  question_en?: true
-  play_date?: true
+  language?: true
+  question?: true
+  fecha_creacion?: true
   options?: true
+  correct_answer?: true
   _all?: true
 }
 
@@ -177,10 +183,11 @@ export type DailyQuestionGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 
 export type DailyQuestionGroupByOutputType = {
   id: number
-  question_es: string
-  question_en: string
-  play_date: Date
+  language: string
+  question: string
+  fecha_creacion: Date
   options: runtime.JsonValue
+  correct_answer: string | null
   _count: DailyQuestionCountAggregateOutputType | null
   _avg: DailyQuestionAvgAggregateOutputType | null
   _sum: DailyQuestionSumAggregateOutputType | null
@@ -208,40 +215,44 @@ export type DailyQuestionWhereInput = {
   OR?: Prisma.DailyQuestionWhereInput[]
   NOT?: Prisma.DailyQuestionWhereInput | Prisma.DailyQuestionWhereInput[]
   id?: Prisma.IntFilter<"DailyQuestion"> | number
-  question_es?: Prisma.StringFilter<"DailyQuestion"> | string
-  question_en?: Prisma.StringFilter<"DailyQuestion"> | string
-  play_date?: Prisma.DateTimeFilter<"DailyQuestion"> | Date | string
+  language?: Prisma.StringFilter<"DailyQuestion"> | string
+  question?: Prisma.StringFilter<"DailyQuestion"> | string
+  fecha_creacion?: Prisma.DateTimeFilter<"DailyQuestion"> | Date | string
   options?: Prisma.JsonFilter<"DailyQuestion">
+  correct_answer?: Prisma.StringNullableFilter<"DailyQuestion"> | string | null
   answers?: Prisma.DailyAnswerListRelationFilter
 }
 
 export type DailyQuestionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  question_es?: Prisma.SortOrder
-  question_en?: Prisma.SortOrder
-  play_date?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  question?: Prisma.SortOrder
+  fecha_creacion?: Prisma.SortOrder
   options?: Prisma.SortOrder
+  correct_answer?: Prisma.SortOrderInput | Prisma.SortOrder
   answers?: Prisma.DailyAnswerOrderByRelationAggregateInput
 }
 
 export type DailyQuestionWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  play_date?: Date | string
   AND?: Prisma.DailyQuestionWhereInput | Prisma.DailyQuestionWhereInput[]
   OR?: Prisma.DailyQuestionWhereInput[]
   NOT?: Prisma.DailyQuestionWhereInput | Prisma.DailyQuestionWhereInput[]
-  question_es?: Prisma.StringFilter<"DailyQuestion"> | string
-  question_en?: Prisma.StringFilter<"DailyQuestion"> | string
+  language?: Prisma.StringFilter<"DailyQuestion"> | string
+  question?: Prisma.StringFilter<"DailyQuestion"> | string
+  fecha_creacion?: Prisma.DateTimeFilter<"DailyQuestion"> | Date | string
   options?: Prisma.JsonFilter<"DailyQuestion">
+  correct_answer?: Prisma.StringNullableFilter<"DailyQuestion"> | string | null
   answers?: Prisma.DailyAnswerListRelationFilter
-}, "id" | "play_date">
+}, "id">
 
 export type DailyQuestionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  question_es?: Prisma.SortOrder
-  question_en?: Prisma.SortOrder
-  play_date?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  question?: Prisma.SortOrder
+  fecha_creacion?: Prisma.SortOrder
   options?: Prisma.SortOrder
+  correct_answer?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DailyQuestionCountOrderByAggregateInput
   _avg?: Prisma.DailyQuestionAvgOrderByAggregateInput
   _max?: Prisma.DailyQuestionMaxOrderByAggregateInput
@@ -254,75 +265,84 @@ export type DailyQuestionScalarWhereWithAggregatesInput = {
   OR?: Prisma.DailyQuestionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.DailyQuestionScalarWhereWithAggregatesInput | Prisma.DailyQuestionScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"DailyQuestion"> | number
-  question_es?: Prisma.StringWithAggregatesFilter<"DailyQuestion"> | string
-  question_en?: Prisma.StringWithAggregatesFilter<"DailyQuestion"> | string
-  play_date?: Prisma.DateTimeWithAggregatesFilter<"DailyQuestion"> | Date | string
+  language?: Prisma.StringWithAggregatesFilter<"DailyQuestion"> | string
+  question?: Prisma.StringWithAggregatesFilter<"DailyQuestion"> | string
+  fecha_creacion?: Prisma.DateTimeWithAggregatesFilter<"DailyQuestion"> | Date | string
   options?: Prisma.JsonWithAggregatesFilter<"DailyQuestion">
+  correct_answer?: Prisma.StringNullableWithAggregatesFilter<"DailyQuestion"> | string | null
 }
 
 export type DailyQuestionCreateInput = {
-  question_es: string
-  question_en: string
-  play_date: Date | string
+  language?: string
+  question: string
+  fecha_creacion: Date | string
   options: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: string | null
   answers?: Prisma.DailyAnswerCreateNestedManyWithoutQuestionInput
 }
 
 export type DailyQuestionUncheckedCreateInput = {
   id?: number
-  question_es: string
-  question_en: string
-  play_date: Date | string
+  language?: string
+  question: string
+  fecha_creacion: Date | string
   options: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: string | null
   answers?: Prisma.DailyAnswerUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type DailyQuestionUpdateInput = {
-  question_es?: Prisma.StringFieldUpdateOperationsInput | string
-  question_en?: Prisma.StringFieldUpdateOperationsInput | string
-  play_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  question?: Prisma.StringFieldUpdateOperationsInput | string
+  fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   answers?: Prisma.DailyAnswerUpdateManyWithoutQuestionNestedInput
 }
 
 export type DailyQuestionUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  question_es?: Prisma.StringFieldUpdateOperationsInput | string
-  question_en?: Prisma.StringFieldUpdateOperationsInput | string
-  play_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  question?: Prisma.StringFieldUpdateOperationsInput | string
+  fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   answers?: Prisma.DailyAnswerUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type DailyQuestionCreateManyInput = {
   id?: number
-  question_es: string
-  question_en: string
-  play_date: Date | string
+  language?: string
+  question: string
+  fecha_creacion: Date | string
   options: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: string | null
 }
 
 export type DailyQuestionUpdateManyMutationInput = {
-  question_es?: Prisma.StringFieldUpdateOperationsInput | string
-  question_en?: Prisma.StringFieldUpdateOperationsInput | string
-  play_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  question?: Prisma.StringFieldUpdateOperationsInput | string
+  fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DailyQuestionUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  question_es?: Prisma.StringFieldUpdateOperationsInput | string
-  question_en?: Prisma.StringFieldUpdateOperationsInput | string
-  play_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  question?: Prisma.StringFieldUpdateOperationsInput | string
+  fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DailyQuestionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  question_es?: Prisma.SortOrder
-  question_en?: Prisma.SortOrder
-  play_date?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  question?: Prisma.SortOrder
+  fecha_creacion?: Prisma.SortOrder
   options?: Prisma.SortOrder
+  correct_answer?: Prisma.SortOrder
 }
 
 export type DailyQuestionAvgOrderByAggregateInput = {
@@ -331,16 +351,18 @@ export type DailyQuestionAvgOrderByAggregateInput = {
 
 export type DailyQuestionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  question_es?: Prisma.SortOrder
-  question_en?: Prisma.SortOrder
-  play_date?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  question?: Prisma.SortOrder
+  fecha_creacion?: Prisma.SortOrder
+  correct_answer?: Prisma.SortOrder
 }
 
 export type DailyQuestionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  question_es?: Prisma.SortOrder
-  question_en?: Prisma.SortOrder
-  play_date?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  question?: Prisma.SortOrder
+  fecha_creacion?: Prisma.SortOrder
+  correct_answer?: Prisma.SortOrder
 }
 
 export type DailyQuestionSumOrderByAggregateInput = {
@@ -367,18 +389,20 @@ export type DailyQuestionUpdateOneRequiredWithoutAnswersNestedInput = {
 }
 
 export type DailyQuestionCreateWithoutAnswersInput = {
-  question_es: string
-  question_en: string
-  play_date: Date | string
+  language?: string
+  question: string
+  fecha_creacion: Date | string
   options: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: string | null
 }
 
 export type DailyQuestionUncheckedCreateWithoutAnswersInput = {
   id?: number
-  question_es: string
-  question_en: string
-  play_date: Date | string
+  language?: string
+  question: string
+  fecha_creacion: Date | string
   options: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: string | null
 }
 
 export type DailyQuestionCreateOrConnectWithoutAnswersInput = {
@@ -398,18 +422,20 @@ export type DailyQuestionUpdateToOneWithWhereWithoutAnswersInput = {
 }
 
 export type DailyQuestionUpdateWithoutAnswersInput = {
-  question_es?: Prisma.StringFieldUpdateOperationsInput | string
-  question_en?: Prisma.StringFieldUpdateOperationsInput | string
-  play_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  question?: Prisma.StringFieldUpdateOperationsInput | string
+  fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DailyQuestionUncheckedUpdateWithoutAnswersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  question_es?: Prisma.StringFieldUpdateOperationsInput | string
-  question_en?: Prisma.StringFieldUpdateOperationsInput | string
-  play_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  question?: Prisma.StringFieldUpdateOperationsInput | string
+  fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -445,39 +471,43 @@ export type DailyQuestionCountOutputTypeCountAnswersArgs<ExtArgs extends runtime
 
 export type DailyQuestionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  question_es?: boolean
-  question_en?: boolean
-  play_date?: boolean
+  language?: boolean
+  question?: boolean
+  fecha_creacion?: boolean
   options?: boolean
+  correct_answer?: boolean
   answers?: boolean | Prisma.DailyQuestion$answersArgs<ExtArgs>
   _count?: boolean | Prisma.DailyQuestionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["dailyQuestion"]>
 
 export type DailyQuestionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  question_es?: boolean
-  question_en?: boolean
-  play_date?: boolean
+  language?: boolean
+  question?: boolean
+  fecha_creacion?: boolean
   options?: boolean
+  correct_answer?: boolean
 }, ExtArgs["result"]["dailyQuestion"]>
 
 export type DailyQuestionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  question_es?: boolean
-  question_en?: boolean
-  play_date?: boolean
+  language?: boolean
+  question?: boolean
+  fecha_creacion?: boolean
   options?: boolean
+  correct_answer?: boolean
 }, ExtArgs["result"]["dailyQuestion"]>
 
 export type DailyQuestionSelectScalar = {
   id?: boolean
-  question_es?: boolean
-  question_en?: boolean
-  play_date?: boolean
+  language?: boolean
+  question?: boolean
+  fecha_creacion?: boolean
   options?: boolean
+  correct_answer?: boolean
 }
 
-export type DailyQuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "question_es" | "question_en" | "play_date" | "options", ExtArgs["result"]["dailyQuestion"]>
+export type DailyQuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "language" | "question" | "fecha_creacion" | "options" | "correct_answer", ExtArgs["result"]["dailyQuestion"]>
 export type DailyQuestionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   answers?: boolean | Prisma.DailyQuestion$answersArgs<ExtArgs>
   _count?: boolean | Prisma.DailyQuestionCountOutputTypeDefaultArgs<ExtArgs>
@@ -492,10 +522,11 @@ export type $DailyQuestionPayload<ExtArgs extends runtime.Types.Extensions.Inter
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    question_es: string
-    question_en: string
-    play_date: Date
+    language: string
+    question: string
+    fecha_creacion: Date
     options: runtime.JsonValue
+    correct_answer: string | null
   }, ExtArgs["result"]["dailyQuestion"]>
   composites: {}
 }
@@ -921,10 +952,11 @@ export interface Prisma__DailyQuestionClient<T, Null = never, ExtArgs extends ru
  */
 export interface DailyQuestionFieldRefs {
   readonly id: Prisma.FieldRef<"DailyQuestion", 'Int'>
-  readonly question_es: Prisma.FieldRef<"DailyQuestion", 'String'>
-  readonly question_en: Prisma.FieldRef<"DailyQuestion", 'String'>
-  readonly play_date: Prisma.FieldRef<"DailyQuestion", 'DateTime'>
+  readonly language: Prisma.FieldRef<"DailyQuestion", 'String'>
+  readonly question: Prisma.FieldRef<"DailyQuestion", 'String'>
+  readonly fecha_creacion: Prisma.FieldRef<"DailyQuestion", 'DateTime'>
   readonly options: Prisma.FieldRef<"DailyQuestion", 'Json'>
+  readonly correct_answer: Prisma.FieldRef<"DailyQuestion", 'String'>
 }
     
 
