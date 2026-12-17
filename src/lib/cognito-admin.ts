@@ -16,7 +16,7 @@ let _client: CognitoIdentityProviderClient | null = null;
 function getClient(): CognitoIdentityProviderClient {
   if (!_client) {
     _client = new CognitoIdentityProviderClient({
-      region: process.env.COGNITO_REGION ?? process.env.NEXT_PUBLIC_COGNITO_REGION ?? "us-east-1",
+      region: process.env.COGNITO_REGION ?? process.env.NEXT_PUBLIC_COGNITO_REGION ?? "us-west-2",
     });
   }
   return _client;
