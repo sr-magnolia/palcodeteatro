@@ -196,6 +196,7 @@ model User {
   followed_companies     CompanyFollow[]
   lists                  List[]
   daily_answers          DailyAnswer[]
+  daily_questions        DailyQuestion[]
   streak                 Streak?
   identity_game          IdentityGame?
   thousand_times_history ThousandTimesHistory[]
@@ -387,15 +388,20 @@ model DailyQuestion {
   language       String   @default("es")
   question       String
   // Date the question was created.
-  fecha_creacion DateTime @db.Date
+  date_creation  DateTime @db.Date
+  // users.id of the admin/producer who uploaded it; only they may edit it.
+  // Null for questions created before authorship was recorded (seed data).
+  created_by     Int?
   // JSON array of { key, label }.
   options        Json
   // Key of the correct option (trivia questions). Null for opinion questions.
   correct_answer String?
 
+  author  User?         @relation(fields: [created_by], references: [id], onDelete: SetNull)
   answers DailyAnswer[]
 
   @@index([language])
+  @@index([created_by])
   @@map("daily_questions")
 }
 

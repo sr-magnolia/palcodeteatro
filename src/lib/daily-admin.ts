@@ -114,26 +114,50 @@ export type AdminDailyQuestionDto = {
   question: string;
   options: QuestionOption[];
   correct_answer: string | null;
-  fecha_creacion: string;
+  date_creation: string;
   answer_count: number;
+  /** True when the viewer uploaded this question (only the author may edit it). */
+  can_edit: boolean;
 };
 
-export function toAdminQuestionDto(row: {
-  id: number;
-  language: string;
-  question: string;
-  options: unknown;
-  correct_answer: string | null;
-  fecha_creacion: Date;
-  _count: { answers: number };
-}): AdminDailyQuestionDto {
+/** Columns read by the admin/producer daily-question endpoints. */
+export const ADMIN_QUESTION_SELECT = {
+  id: true,
+  language: true,
+  question: true,
+  options: true,
+  correct_answer: true,
+  date_creation: true,
+  created_by: true,
+  _count: { select: { answers: true } },
+} as const;
+
+/** Only the user who uploaded a question may edit it; nobody owns a question with no author. */
+export function isQuestionAuthor(question: { created_by: number | null }, userId: number): boolean {
+  return question.created_by !== null && question.created_by === userId;
+}
+
+export function toAdminQuestionDto(
+  row: {
+    id: number;
+    language: string;
+    question: string;
+    options: unknown;
+    correct_answer: string | null;
+    date_creation: Date;
+    created_by: number | null;
+    _count: { answers: number };
+  },
+  viewerId: number,
+): AdminDailyQuestionDto {
   return {
     id: row.id,
     language: row.language === "en" ? "en" : "es",
     question: row.question,
     options: parseOptions(row.options),
     correct_answer: row.correct_answer,
-    fecha_creacion: row.fecha_creacion.toISOString().slice(0, 10),
+    date_creation: row.date_creation.toISOString().slice(0, 10),
     answer_count: row._count.answers,
+    can_edit: isQuestionAuthor(row, viewerId),
   };
 }

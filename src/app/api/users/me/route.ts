@@ -42,7 +42,11 @@ export async function GET(request: Request) {
   try {
     const authUser = await requireAuth(request);
     const user = await ensureUser(authUser);
-    return Response.json({ ...toResponseBody(user), is_admin: authUser.groups.includes("admin") });
+    return Response.json({
+      ...toResponseBody(user),
+      is_admin: authUser.groups.includes("admin"),
+      is_producer: authUser.groups.includes("producer"),
+    });
   } catch (err) {
     return fail(err);
   }

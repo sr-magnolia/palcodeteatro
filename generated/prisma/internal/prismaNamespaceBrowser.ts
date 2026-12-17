@@ -321,7 +321,8 @@ export const DailyQuestionScalarFieldEnum = {
   id: 'id',
   language: 'language',
   question: 'question',
-  fecha_creacion: 'fecha_creacion',
+  date_creation: 'date_creation',
+  created_by: 'created_by',
   options: 'options',
   correct_answer: 'correct_answer'
 } as const

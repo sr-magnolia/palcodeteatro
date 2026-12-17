@@ -16,7 +16,7 @@ export function parseLanguage(value: string | null): QuestionLanguage {
 export type DailyQuestionPayload = {
   id: number;
   /** Date the question was created (YYYY-MM-DD). */
-  fecha_creacion: string;
+  date_creation: string;
   language: QuestionLanguage;
   question: string;
   /** Aggregated, community-visible results (also shown before answering). */
@@ -109,7 +109,7 @@ export async function buildQuestionPayload(
   const total = [...counts.values()].reduce((a, b) => a + b, 0);
   return {
     id: question.id,
-    fecha_creacion: question.fecha_creacion.toISOString().slice(0, 10),
+    date_creation: question.date_creation.toISOString().slice(0, 10),
     language: question.language === "en" ? "en" : "es",
     question: question.question,
     options: parseOptions(question.options).map((o) => {
