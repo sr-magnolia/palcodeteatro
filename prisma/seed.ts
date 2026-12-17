@@ -477,7 +477,7 @@ async function main() {
     ],
   }
   const now = new Date()
-  const fecha_creacion = new Date(
+  const date_creation = new Date(
     Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
   )
   for (const language of ['es', 'en'] as const) {
@@ -487,7 +487,7 @@ async function main() {
         select: { id: true },
       })
       if (!exists) {
-        await prisma.dailyQuestion.create({ data: { ...q, fecha_creacion, language } })
+        await prisma.dailyQuestion.create({ data: { ...q, date_creation, language } })
       }
     }
   }

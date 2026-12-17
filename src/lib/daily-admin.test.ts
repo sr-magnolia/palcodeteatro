@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { HttpError } from "./api";
-import { validateDailyQuestionEdit, validateNewDailyQuestion } from "./daily-admin";
+import {
+  isQuestionAuthor,
+  toAdminQuestionDto,
+  validateDailyQuestionEdit,
+  validateNewDailyQuestion,
+} from "./daily-admin";
 
 const lbl = (label: string, key?: string | null) => ({ label, ...(key !== undefined && { key }) });
 
@@ -74,4 +79,28 @@ test("validateDailyQuestionEdit rejects foreign or duplicate keys and a language
   edit({ question: "q", options: [lbl("x", "zzz"), lbl("y", "a")] });
   edit({ question: "q", options: [lbl("x", "a"), lbl("y", "a")] });
   edit({ question: "q", options: [lbl("x", "a"), lbl("y", "b")], language: "en" });
+});
+
+test("only the user who uploaded a question can edit it", () => {
+  assert.equal(isQuestionAuthor({ created_by: 7 }, 7), true);
+  assert.equal(isQuestionAuthor({ created_by: 7 }, 8), false);
+  // Questions with no recorded author (seed data) are not editable by anyone.
+  assert.equal(isQuestionAuthor({ created_by: null }, 7), false);
+});
+
+test("toAdminQuestionDto exposes date_creation and can_edit for the viewer", () => {
+  const row = {
+    id: 1,
+    language: "es",
+    question: "¿?",
+    options: [{ key: "a", label: "A" }, { key: "b", label: "B" }],
+    correct_answer: null,
+    date_creation: new Date(Date.UTC(2026, 0, 6)),
+    created_by: 7,
+    _count: { answers: 3 },
+  };
+  const mine = toAdminQuestionDto(row, 7);
+  assert.equal(mine.date_creation, "2026-01-06");
+  assert.equal(mine.can_edit, true);
+  assert.equal(toAdminQuestionDto(row, 8).can_edit, false);
 });

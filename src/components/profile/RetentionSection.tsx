@@ -13,7 +13,8 @@ type Data = {
   entries: OnThisDayEntry[];
   question: DailyQuestionPayload | null;
   streak: StreakData;
-  isAdmin: boolean;
+  /** Admins and verified producers can upload daily questions. */
+  canManageQuestions: boolean;
 };
 
 function localDateParam(): string {
@@ -36,9 +37,10 @@ export function RetentionSection({ username }: { username: string }) {
       try {
         const me = await authFetch("/api/users/me");
         if (!me.ok) return;
-        const { username: mine, is_admin } = (await me.json()) as {
+        const { username: mine, is_admin, is_producer } = (await me.json()) as {
           username: string;
           is_admin?: boolean;
+          is_producer?: boolean;
         };
         if (mine !== username) return;
 
@@ -52,7 +54,7 @@ export function RetentionSection({ username }: { username: string }) {
           entries: ((await otd.json()) as { data: OnThisDayEntry[] }).data,
           question: q.ok ? ((await q.json()) as DailyQuestionPayload) : null,
           streak: (await s.json()) as StreakData,
-          isAdmin: is_admin === true,
+          canManageQuestions: is_admin === true || is_producer === true,
         };
         if (!cancelled) setData(next);
       } catch {
@@ -82,7 +84,7 @@ export function RetentionSection({ username }: { username: string }) {
           onAnswered={(streak) => setData((d) => (d ? { ...d, streak } : d))}
         />
       )}
-      {data.isAdmin && (
+      {data.canManageQuestions && (
         <div className="sm:col-span-2">
           <AdminDailyQuestions />
         </div>

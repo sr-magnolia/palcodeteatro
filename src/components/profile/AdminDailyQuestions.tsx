@@ -22,8 +22,9 @@ const EMPTY_OPTIONS: OptionDraft[] = [
 ];
 
 /**
- * Admin tools for the daily-question pool: lists every question and lets the
- * admin add or edit one. Rendered only for admins on their own profile.
+ * Daily-question pool tools: lists every question and lets the user add one or
+ * edit the ones they uploaded. Rendered for admins and verified producers on
+ * their own profile.
  */
 export function AdminDailyQuestions() {
   const t = useTranslations("adminDailyQuestion");
@@ -232,13 +233,15 @@ export function AdminDailyQuestions() {
                 <p className="text-sm text-white">{q.question}</p>
                 <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-gray-500">
                   <Badge variant="outline">{q.language.toUpperCase()}</Badge>
-                  <span>{q.fecha_creacion}</span>
+                  <span>{q.date_creation}</span>
                   <span>{t("answers", { count: q.answer_count })}</span>
                 </p>
               </div>
-              <Button type="button" variant="secondary" size="sm" onClick={() => startEdit(q)}>
-                {t("edit")}
-              </Button>
+              {q.can_edit && (
+                <Button type="button" variant="secondary" size="sm" onClick={() => startEdit(q)}>
+                  {t("edit")}
+                </Button>
+              )}
             </li>
           ))}
         </ul>
