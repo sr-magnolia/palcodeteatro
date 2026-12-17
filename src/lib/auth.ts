@@ -37,7 +37,7 @@ export class AuthError extends Error {
 // ---------------------------------------------------------------------------
 
 function getJwksUrl(): URL {
-  const region = process.env.COGNITO_REGION ?? process.env.NEXT_PUBLIC_COGNITO_REGION ?? "us-east-1";
+  const region = process.env.COGNITO_REGION ?? process.env.NEXT_PUBLIC_COGNITO_REGION ?? "us-west-2";
   const userPoolId =
     process.env.COGNITO_USER_POOL_ID ?? process.env.NEXT_PUBLIC_COGNITO_USER_POOL_ID;
 
@@ -84,7 +84,7 @@ function extractBearerToken(request: Request): string | null {
 async function verifyToken(token: string): Promise<CognitoUser | null> {
   try {
     const issuer = `https://cognito-idp.${
-      process.env.COGNITO_REGION ?? process.env.NEXT_PUBLIC_COGNITO_REGION ?? "us-east-1"
+      process.env.COGNITO_REGION ?? process.env.NEXT_PUBLIC_COGNITO_REGION ?? "us-west-2"
     }.amazonaws.com/${
       process.env.COGNITO_USER_POOL_ID ?? process.env.NEXT_PUBLIC_COGNITO_USER_POOL_ID
     }`;

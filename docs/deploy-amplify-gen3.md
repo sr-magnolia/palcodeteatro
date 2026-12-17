@@ -8,6 +8,8 @@ Repo files: `amplify.jsonc` (build settings), `scripts/amplify-build.sh` (servic
 because the old Amplify Hosting app still uses it. Do not delete the old Hosting app: the Gen 2 backend
 stays linked to its app ID and branch.
 
+## Region
+The app runs in **us-west-2**. Set the GitHub variable `AWS_REGION=us-west-2`, run every `aws amplifygen3` and `ampx` command with `--region us-west-2` (or `AWS_REGION=us-west-2`), and deploy the Gen 2 backend in that region: its CloudFormation stack must exist there, or `ampx generate outputs` fails with `StackDoesNotExistError`. `scripts/amplify-build.sh` defaults `AWS_REGION` to us-west-2. `COGNITO_REGION` and the `LEGACY_*` IDs must match the region of the Legacy_User_Pool, which stays where it is unless you recreate it.
 ## One-time setup (run by you)
 
 1. AWS CLI v2 up to date (`aws amplifygen3 help` works); `aws login` or `aws sso login`.

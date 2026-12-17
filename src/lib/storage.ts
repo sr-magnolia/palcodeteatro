@@ -26,7 +26,7 @@ let client: S3Client | null = null;
 function mediaConfig() {
   const bucket = process.env.S3_MEDIA_BUCKET;
   if (!bucket) throw new Error("Missing S3_MEDIA_BUCKET.");
-  const region = process.env.S3_MEDIA_REGION ?? process.env.AWS_REGION ?? "us-east-1";
+  const region = process.env.S3_MEDIA_REGION ?? process.env.AWS_REGION ?? "us-west-2";
   return { bucket, region };
 }
 
@@ -94,7 +94,7 @@ export async function presignedMediaUrl(
 export function publicCardUrl(key: string): string {
   const bucket = process.env.S3_CARDS_BUCKET;
   if (!bucket) throw new Error("Missing S3_CARDS_BUCKET.");
-  const region = process.env.S3_CARDS_REGION ?? process.env.AWS_REGION ?? "us-east-1";
+  const region = process.env.S3_CARDS_REGION ?? process.env.AWS_REGION ?? "us-west-2";
   const base =
     process.env.S3_CARDS_PUBLIC_URL?.replace(/\/+$/, "") ??
     `https://${bucket}.s3.${region}.amazonaws.com`;

@@ -8,6 +8,9 @@ set -euo pipefail
 : "${AMPLIFY_APP_ID:?AMPLIFY_APP_ID is not set (aws amplifygen3 var set AMPLIFY_APP_ID <id> --env <env>)}"
 : "${AMPLIFY_BRANCH:?AMPLIFY_BRANCH is not set (aws amplifygen3 var set AMPLIFY_BRANCH <branch> --env <env>)}"
 
+# The Gen 2 backend lives in us-west-2; the AWS SDK/CLI and ampx read these.
+export AWS_REGION="${AWS_REGION:-us-west-2}"
+export AWS_DEFAULT_REGION="$AWS_REGION"
 # Regenerate the Prisma client (output: generated/prisma).
 npx prisma generate --config prisma7.config.ts
 
