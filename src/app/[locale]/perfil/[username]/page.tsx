@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
 import { StarRating } from "@/components/ui/StarRating";
+import { DailyQuestionsLink } from "@/components/profile/DailyQuestionsLink";
 import { EditProfileLink } from "@/components/profile/EditProfileLink";
 import { FollowButton } from "@/components/profile/FollowButton";
 import { Passport } from "@/components/passport/Passport";
@@ -73,6 +74,7 @@ export default async function ProfilePage({
         <div className="flex flex-col items-end gap-2">
           <FollowButton username={profile.user.username} />
           <EditProfileLink username={profile.user.username} />
+          <DailyQuestionsLink username={profile.user.username} />
         </div>
       </header>
 

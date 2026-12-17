@@ -5,8 +5,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Pagination } from "@/components/ui/Pagination";
 import { authFetch } from "@/lib/client-auth";
 import type { AdminDailyQuestionDto } from "@/lib/daily-admin";
+import { DEFAULT_QUESTION_PAGE_SIZE, QUESTION_PAGE_SIZES, totalPagesFor } from "@/lib/pagination";
 
 const MIN_OPTIONS = 2;
 const MAX_OPTIONS = 6;
@@ -22,15 +24,18 @@ const EMPTY_OPTIONS: OptionDraft[] = [
 ];
 
 /**
- * Daily-question pool tools: lists every question and lets the user add one or
- * edit the ones they uploaded. Rendered for admins and verified producers on
- * their own profile.
+ * Daily-question pool tools: lists the questions one page at a time and lets the
+ * user add one or edit the ones they uploaded. Rendered on /perfil/preguntas-del-dia
+ * for admins and verified producers.
  */
 export function AdminDailyQuestions() {
   const t = useTranslations("adminDailyQuestion");
   const locale = useLocale();
   const [items, setItems] = useState<AdminDailyQuestionDto[] | null>(null);
-  const [loadError, setLoadError] = useState(false);
+  const [loadError, setLoadError] = useState<"none" | "forbidden" | "failed">("none");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<number>(DEFAULT_QUESTION_PAGE_SIZE);
+  const [total, setTotal] = useState(0);
 
   // Form state. `editingId === null` means a new question.
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -43,14 +48,26 @@ export function AdminDailyQuestions() {
 
   const load = useCallback(async () => {
     try {
-      const res = await authFetch("/api/admin/daily-question");
+      const res = await authFetch(`/api/admin/daily-question?page=${page}&pageSize=${pageSize}`);
+      if (res.status === 401 || res.status === 403) {
+        setLoadError("forbidden");
+        return;
+      }
       if (!res.ok) throw new Error("load");
-      setItems(((await res.json()) as { data: AdminDailyQuestionDto[] }).data);
-      setLoadError(false);
+      const body = (await res.json()) as { data: AdminDailyQuestionDto[]; total: number };
+      // The page no longer exists (e.g. a bigger page size was chosen): go to the last one.
+      const lastPage = totalPagesFor(body.total, pageSize);
+      if (page > lastPage) {
+        setPage(lastPage);
+        return;
+      }
+      setItems(body.data);
+      setTotal(body.total);
+      setLoadError("none");
     } catch {
-      setLoadError(true);
+      setLoadError("failed");
     }
-  }, []);
+  }, [page, pageSize]);
 
   useEffect(() => {
     void load();
@@ -216,14 +233,14 @@ export function AdminDailyQuestions() {
       </form>
 
       <h4 className="mt-6 text-sm font-medium text-white">{t("existing")}</h4>
-      {loadError && (
+      {loadError !== "none" && (
         <p role="alert" className="mt-2 text-xs text-red-400">
-          {t("loadError")}
+          {loadError === "forbidden" ? t("noAccess") : t("loadError")}
         </p>
       )}
       {items && items.length === 0 && <p className="mt-2 text-sm text-gray-400">{t("empty")}</p>}
       {items && items.length > 0 && (
-        <ul className="mt-2 max-h-96 space-y-2 overflow-y-auto">
+        <ul className="mt-2 space-y-2">
           {items.map((q) => (
             <li
               key={q.id}
@@ -245,6 +262,19 @@ export function AdminDailyQuestions() {
             </li>
           ))}
         </ul>
+      )}
+      {items && total > 0 && (
+        <Pagination
+          page={page}
+          pageSize={pageSize}
+          total={total}
+          pageSizeOptions={QUESTION_PAGE_SIZES}
+          onPageChange={setPage}
+          onPageSizeChange={(n) => {
+            setPageSize(n);
+            setPage(1);
+          }}
+        />
       )}
     </Card>
   );

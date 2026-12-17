@@ -1,9 +1,10 @@
 /**
- * GET /api/admin/daily-question?language=es|en
- *   Admins and verified producers. Every question in the pool (optionally one
- *   language), newest first, with how many answers each has and whether the
- *   caller may edit it (`can_edit`: only the user who uploaded it).
- *   Response: { data: AdminDailyQuestionDto[] }.
+ * GET /api/admin/daily-question?language=es|en&page=1&pageSize=10|20|50
+ *   Admins and verified producers. The questions in the pool (optionally one
+ *   language), newest first, one page at a time, with how many answers each
+ *   has and whether the caller may edit it (`can_edit`: only the user who
+ *   uploaded it).
+ *   Response: { data: AdminDailyQuestionDto[], page, pageSize, total }.
  *
  * POST /api/admin/daily-question
  *   Admins and verified producers. Body: { language: "es"|"en", question,
@@ -16,6 +17,7 @@ import { authErrorResponse } from "@/lib/auth";
 import { HttpError, errorResponse, readJsonObject } from "@/lib/api";
 import {
   ADMIN_QUESTION_SELECT,
+  parseQuestionPagination,
   toAdminQuestionDto,
   validateNewDailyQuestion,
 } from "@/lib/daily-admin";
@@ -31,16 +33,25 @@ export async function GET(request: NextRequest) {
     if (language !== null && language !== "es" && language !== "en") {
       throw new HttpError(400, `"language" must be one of: es, en.`);
     }
-    const [user, rows] = await Promise.all([
+    const { page, pageSize } = parseQuestionPagination(request.nextUrl.searchParams);
+    const where = language ? { language } : {};
+    const [user, total, rows] = await Promise.all([
       ensureUser(caller),
+      prisma.dailyQuestion.count({ where }),
       prisma.dailyQuestion.findMany({
-        where: language ? { language } : {},
+        where,
         orderBy: [{ date_creation: "desc" }, { id: "desc" }],
-        take: 500,
+        skip: (page - 1) * pageSize,
+        take: pageSize,
         select: ADMIN_QUESTION_SELECT,
       }),
     ]);
-    return Response.json({ data: rows.map((r) => toAdminQuestionDto(r, user.id)) });
+    return Response.json({
+      data: rows.map((r) => toAdminQuestionDto(r, user.id)),
+      page,
+      pageSize,
+      total,
+    });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);
