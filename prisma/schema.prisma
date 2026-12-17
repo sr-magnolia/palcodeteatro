@@ -42,6 +42,8 @@ model Theater {
   city                 String
   country              String
   is_alternative_venue Boolean @default(false)
+  created_by_sub       String?
+  updated_by_sub       String?
 
   productions   Production[]
   diary_entries DiaryEntry[]

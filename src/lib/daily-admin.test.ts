@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { HttpError } from "./api";
 import {
   isQuestionAuthor,
+  parseQuestionPagination,
   toAdminQuestionDto,
   validateDailyQuestionEdit,
   validateNewDailyQuestion,
@@ -103,4 +104,17 @@ test("toAdminQuestionDto exposes date_creation and can_edit for the viewer", () 
   assert.equal(mine.date_creation, "2026-01-06");
   assert.equal(mine.can_edit, true);
   assert.equal(toAdminQuestionDto(row, 8).can_edit, false);
+});
+test("parseQuestionPagination defaults to page 1 with 10 items", () => {
+  assert.deepEqual(parseQuestionPagination(new URLSearchParams()), { page: 1, pageSize: 10 });
+  assert.deepEqual(parseQuestionPagination(new URLSearchParams("page=3&pageSize=20")), {
+    page: 3,
+    pageSize: 20,
+  });
+});
+
+test("parseQuestionPagination rejects bad values", () => {
+  for (const qs of ["page=0", "page=x", "pageSize=15", "pageSize=500"]) {
+    assert.throws(() => parseQuestionPagination(new URLSearchParams(qs)), HttpError, qs);
+  }
 });

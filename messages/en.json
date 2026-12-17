@@ -499,8 +499,18 @@
     "unfollow": "Unfollow company",
     "followError": "Could not update the company follow."
   },
+  "pagination": {
+    "label": "Pagination",
+    "perPage": "Per page",
+    "showing": "Showing {from}–{to} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "goToPage": "Go to page {page}"
+  },
   "adminDailyQuestion": {
     "title": "Daily questions",
+    "link": "Daily questions",
+    "noAccess": "Only admins and verified producers can manage the daily questions.",
     "language": "Language",
     "question": "Question",
     "options": "Options",

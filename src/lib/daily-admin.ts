@@ -2,6 +2,7 @@
  * Validation for admin-managed daily questions (/api/admin/daily-question).
  */
 import { HttpError, rejectUnknownKeys, str } from "@/lib/api";
+import { DEFAULT_QUESTION_PAGE_SIZE, QUESTION_PAGE_SIZES } from "@/lib/pagination";
 import { parseOptions, type QuestionLanguage, type QuestionOption } from "@/lib/daily";
 
 export const MIN_OPTIONS = 2;
@@ -106,6 +107,26 @@ export function validateDailyQuestionEdit(
 ): QuestionContent {
   rejectUnknownKeys(body, ["question", "options", "correct_index"]);
   return parseContent(body, existingKeys);
+}
+
+function intParam(sp: URLSearchParams, key: string, def: number, min: number, max: number) {
+  const raw = sp.get(key);
+  if (raw === null || raw === "") return def;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < min || n > max) {
+    throw new HttpError(400, `"${key}" must be an integer between ${min} and ${max}.`);
+  }
+  return n;
+}
+
+/** Query params `page` (from 1) and `pageSize` (10, 20 or 50) of the question list. */
+export function parseQuestionPagination(sp: URLSearchParams): { page: number; pageSize: number } {
+  const page = intParam(sp, "page", 1, 1, 100000);
+  const pageSize = intParam(sp, "pageSize", DEFAULT_QUESTION_PAGE_SIZE, 1, 100);
+  if (!(QUESTION_PAGE_SIZES as readonly number[]).includes(pageSize)) {
+    throw new HttpError(400, `"pageSize" must be one of: ${QUESTION_PAGE_SIZES.join(", ")}.`);
+  }
+  return { page, pageSize };
 }
 
 export type AdminDailyQuestionDto = {

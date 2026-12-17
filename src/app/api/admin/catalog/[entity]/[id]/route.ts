@@ -13,11 +13,11 @@ type Ctx = { params: Promise<{ entity: string; id: string }> };
 
 export async function PUT(request: Request, ctx: Ctx) {
   try {
-    await requireRole(request, "admin");
+    const user = await requireRole(request, "admin");
     const { entity: rawEntity, id: rawId } = await ctx.params;
     const entity = parseEntity(rawEntity);
     const id = parseId(rawId);
-    return Response.json(await updateEntity(entity, id, await readJsonObject(request)));
+    return Response.json(await updateEntity(entity, id, await readJsonObject(request), user.sub));
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);

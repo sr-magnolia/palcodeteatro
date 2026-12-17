@@ -499,8 +499,18 @@
     "unfollow": "Dejar de seguir compañía",
     "followError": "No se pudo actualizar el seguimiento de la compañía."
   },
+  "pagination": {
+    "label": "Paginación",
+    "perPage": "Por página",
+    "showing": "Mostrando {from}–{to} de {total}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "goToPage": "Ir a la página {page}"
+  },
   "adminDailyQuestion": {
     "title": "Preguntas del día",
+    "link": "Preguntas del día",
+    "noAccess": "Solo administradores y productores verificados pueden gestionar las preguntas del día.",
     "language": "Idioma",
     "question": "Pregunta",
     "options": "Opciones",

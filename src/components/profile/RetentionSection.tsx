@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { AdminDailyQuestions } from "@/components/profile/AdminDailyQuestions";
 import { DailyQuestionCard } from "@/components/profile/DailyQuestionCard";
 import { OnThisDayCard, type OnThisDayEntry } from "@/components/profile/OnThisDayCard";
 import { StreakCounter, type StreakData } from "@/components/profile/StreakCounter";
@@ -13,8 +12,6 @@ type Data = {
   entries: OnThisDayEntry[];
   question: DailyQuestionPayload | null;
   streak: StreakData;
-  /** Admins and verified producers can upload daily questions. */
-  canManageQuestions: boolean;
 };
 
 function localDateParam(): string {
@@ -37,11 +34,7 @@ export function RetentionSection({ username }: { username: string }) {
       try {
         const me = await authFetch("/api/users/me");
         if (!me.ok) return;
-        const { username: mine, is_admin, is_producer } = (await me.json()) as {
-          username: string;
-          is_admin?: boolean;
-          is_producer?: boolean;
-        };
+        const { username: mine } = (await me.json()) as { username: string };
         if (mine !== username) return;
 
         const [otd, q, s] = await Promise.all([
@@ -54,7 +47,6 @@ export function RetentionSection({ username }: { username: string }) {
           entries: ((await otd.json()) as { data: OnThisDayEntry[] }).data,
           question: q.ok ? ((await q.json()) as DailyQuestionPayload) : null,
           streak: (await s.json()) as StreakData,
-          canManageQuestions: is_admin === true || is_producer === true,
         };
         if (!cancelled) setData(next);
       } catch {
@@ -83,11 +75,6 @@ export function RetentionSection({ username }: { username: string }) {
           question={data.question}
           onAnswered={(streak) => setData((d) => (d ? { ...d, streak } : d))}
         />
-      )}
-      {data.canManageQuestions && (
-        <div className="sm:col-span-2">
-          <AdminDailyQuestions />
-        </div>
       )}
       <div className="sm:col-span-2">
         <OnThisDayCard entries={data.entries} />

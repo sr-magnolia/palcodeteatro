@@ -119,7 +119,9 @@ export const TheaterScalarFieldEnum = {
   name: 'name',
   city: 'city',
   country: 'country',
-  is_alternative_venue: 'is_alternative_venue'
+  is_alternative_venue: 'is_alternative_venue',
+  created_by_sub: 'created_by_sub',
+  updated_by_sub: 'updated_by_sub'
 } as const
 
 export type TheaterScalarFieldEnum = (typeof TheaterScalarFieldEnum)[keyof typeof TheaterScalarFieldEnum]

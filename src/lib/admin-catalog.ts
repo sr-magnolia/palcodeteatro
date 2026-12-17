@@ -84,7 +84,13 @@ export async function listEntity(entity: CatalogEntity, { q, status, page, pageS
       const where: Prisma.TheaterWhereInput = q ? { OR: [contains("name"), contains("city")] } : {};
       const [total, data] = await Promise.all([
         prisma.theater.count({ where }),
-        prisma.theater.findMany({ where, orderBy: { id: "desc" }, skip, take }),
+        prisma.theater.findMany({
+          where,
+          orderBy: { id: "desc" },
+          skip,
+          take,
+          omit: { created_by_sub: false, updated_by_sub: false },
+        }),
       ]);
       return { data, total };
     }
@@ -110,7 +116,7 @@ export async function listEntity(entity: CatalogEntity, { q, status, page, pageS
 export async function createEntity(
   entity: CatalogEntity,
   body: Record<string, unknown>,
-  adminSub: string,
+  actorSub: string,
 ) {
   switch (entity) {
     case "plays":
@@ -129,12 +135,14 @@ export async function createEntity(
           start_date: data.start_date,
           end_date: data.end_date,
           approval_status: approval_status ?? "approved",
-          created_by_sub: adminSub,
+          created_by_sub: actorSub,
         },
       });
     }
     case "theaters":
-      return prisma.theater.create({ data: validateTheater(body, false) as Prisma.TheaterCreateInput });
+      return prisma.theater.create({
+        data: { ...(validateTheater(body, false) as Prisma.TheaterCreateInput), created_by_sub: actorSub },
+      });
     case "companies":
       return prisma.company.create({ data: validateCompany(body, false) as Prisma.CompanyCreateInput });
     case "persons":
@@ -146,7 +154,12 @@ function notFound(entity: CatalogEntity): never {
   throw new HttpError(404, `${entity} record not found.`);
 }
 
-export async function updateEntity(entity: CatalogEntity, id: number, body: Record<string, unknown>) {
+export async function updateEntity(
+  entity: CatalogEntity,
+  id: number,
+  body: Record<string, unknown>,
+  actorSub: string,
+) {
   switch (entity) {
     case "plays": {
       const data = validatePlay(body, true);
@@ -171,7 +184,7 @@ export async function updateEntity(entity: CatalogEntity, id: number, body: Reco
     case "theaters": {
       const data = validateTheater(body, true);
       if (!(await prisma.theater.findUnique({ where: { id }, select: { id: true } }))) notFound(entity);
-      return prisma.theater.update({ where: { id }, data });
+      return prisma.theater.update({ where: { id }, data: { ...data, updated_by_sub: actorSub } });
     }
     case "companies": {
       const data = validateCompany(body, true);
