@@ -47,6 +47,10 @@ export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
     adapter: lazyAdapter(),
+    // Audit columns are internal: hidden from every query (including
+    // `theater: true` includes in public routes) unless a query sets
+    // `omit: { created_by_sub: false, updated_by_sub: false }`.
+    omit: { theater: { created_by_sub: true, updated_by_sub: true } },
     log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
   })
 
