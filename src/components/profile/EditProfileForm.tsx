@@ -2,12 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { fetchAuthSession, updateUserAttributes } from "aws-amplify/auth";
 import { Button } from "@/components/ui/Button";
 import { useRouter } from "@/i18n/navigation";
 import { authFetch, getIdToken } from "@/lib/client-auth";
 import {
-  buildCognitoProfileAttributes,
   hasProfileChanges,
   normalizeUsername,
   profileToFormValues,
@@ -167,13 +165,6 @@ export function EditProfileForm() {
       const data: unknown = await res.json();
       if (!isMeResponse(data)) throw new Error("bad payload");
 
-      let synced = true;
-      try {
-        await updateUserAttributes({ userAttributes: buildCognitoProfileAttributes(data) });
-        await fetchAuthSession({ forceRefresh: true });
-      } catch {
-        synced = false;
-      }
 
       window.dispatchEvent(
         new CustomEvent("palco:profile-updated", {
@@ -186,7 +177,7 @@ export function EditProfileForm() {
       setInitial(values);
       setCurrent(values);
       setAvailability("idle");
-      setFeedback(synced ? "saved" : "syncFailed");
+      setFeedback("saved");
       if (usernameChanged) router.push(`/perfil/${data.username}`);
     } catch {
       setFeedback("error");

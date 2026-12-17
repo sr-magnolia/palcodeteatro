@@ -1,7 +1,7 @@
 /**
  * S3 storage helpers (AWS SDK v3).
  *
- * - Production photos: private objects in S3_MEDIA_BUCKET, read through
+ * - Production photos: private objects in BUCKET_NAME, read through
  *   short-lived pre-signed URLs.
  * - Generated share cards: public objects under `cards/` (see `uploadCard`
  *   in ./cards.ts); `publicCardUrl` builds their URL.
@@ -24,9 +24,9 @@ export const PRESIGN_TTL_SECONDS = 15 * 60;
 let client: S3Client | null = null;
 
 function mediaConfig() {
-  const bucket = process.env.S3_MEDIA_BUCKET;
-  if (!bucket) throw new Error("Missing S3_MEDIA_BUCKET.");
-  const region = process.env.S3_MEDIA_REGION ?? process.env.AWS_REGION ?? "us-west-2";
+  const bucket = process.env.BUCKET_NAME;
+  if (!bucket) throw new Error("Missing BUCKET_NAME.");
+  const region = process.env.BUCKET_REGION ?? process.env.AWS_REGION ?? "us-west-2";
   return { bucket, region };
 }
 
@@ -83,7 +83,7 @@ export async function presignedMediaUrl(
   key: string,
   expiresIn = PRESIGN_TTL_SECONDS,
 ): Promise<string | null> {
-  if (!process.env.S3_MEDIA_BUCKET) return null;
+  if (!process.env.BUCKET_NAME) return null;
   const { bucket, region } = mediaConfig();
   return getSignedUrl(s3(region), new GetObjectCommand({ Bucket: bucket, Key: key }), {
     expiresIn,
@@ -92,9 +92,9 @@ export async function presignedMediaUrl(
 
 /** Public URL of a generated card (bucket policy exposes only the `cards/` prefix). */
 export function publicCardUrl(key: string): string {
-  const bucket = process.env.S3_CARDS_BUCKET;
-  if (!bucket) throw new Error("Missing S3_CARDS_BUCKET.");
-  const region = process.env.S3_CARDS_REGION ?? process.env.AWS_REGION ?? "us-west-2";
+  const bucket = process.env.BUCKET_NAME;
+  if (!bucket) throw new Error("Missing BUCKET_NAME.");
+  const region = process.env.BUCKET_REGION ?? process.env.AWS_REGION ?? "us-west-2";
   const base =
     process.env.S3_CARDS_PUBLIC_URL?.replace(/\/+$/, "") ??
     `https://${bucket}.s3.${region}.amazonaws.com`;

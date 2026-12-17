@@ -1,7 +1,7 @@
-name: Deploy backend and application
+name: Deploy application
 
-# Order matters: test, (optional) migrate, deploy the Gen 2 backend, then deploy the
-# app to Amplify (Gen 3), whose build reads the backend outputs.
+# Order: test, then deploy to Amplify (Gen 3). The deploy also applies the database
+# migrations in migrations/ to the environment's backend.
 on:
   push:
     branches: [main]
@@ -28,7 +28,6 @@ jobs:
     environment: ${{ github.event_name == 'push' && 'production' || inputs.environment }}
     env:
       AMPLIFYGEN3_ENV: ${{ github.event_name == 'push' && 'production' || inputs.environment }}
-      PRODUCTION_ORIGIN: ${{ vars.PRODUCTION_ORIGIN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -48,14 +47,6 @@ jobs:
 
       - run: npm test
 
-      - name: Apply database migrations
-        if: ${{ vars.RUN_MIGRATIONS == 'true' && env.AMPLIFYGEN3_ENV == 'production' }}
-        env:
-          DATABASE_URL: ${{ secrets.DIRECT_URL || secrets.DATABASE_URL }}
-        run: npx prisma migrate deploy --config prisma7.config.ts
-
-      - name: Deploy Gen 2 backend
-        run: npx ampx pipeline-deploy --app-id "${{ vars.AMPLIFY_APP_ID }}" --branch "${{ vars.AMPLIFY_BRANCH }}"
 
       - name: Deploy application
         run: aws amplifygen3 deploy --env "$AMPLIFYGEN3_ENV"

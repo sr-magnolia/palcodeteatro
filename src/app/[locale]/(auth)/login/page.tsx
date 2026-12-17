@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * Login page — email + password authentication via Amazon Cognito / Amplify v6.
+ * Login page — email + password sign-in against the Amplify Gen 3 backend.
  */
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn } from "@aws-amplify/auth";
+import { backend } from "@/lib/backend-client";
 
 type FormState = {
   email: string;
@@ -31,49 +31,24 @@ export default function LoginPage() {
     setStatus("loading");
     setErrorMsg("");
 
-    try {
-      const { isSignedIn, nextStep } = await signIn({
-        username: form.email,
-        password: form.password,
-      });
-
-      if (isSignedIn) {
-        router.push("/");
-        return;
-      }
-
-      if (nextStep.signInStep === "CONFIRM_SIGN_UP") {
-        router.push(`/registro?email=${encodeURIComponent(form.email)}&confirm=1`);
-        return;
-      }
-
-      setErrorMsg("Se requiere un paso adicional. Por favor, contacta soporte.");
-      setStatus("error");
-    } catch (err: unknown) {
-      setStatus("error");
-      if (err instanceof Error) {
-        if (err.name === "UserAlreadyAuthenticatedException") {
-          // A session is already active: nothing to sign in, go home.
-          router.push("/");
-          return;
-        }
-        if (
-          err.name === "NotAuthorizedException" ||
-          err.name === "UserNotFoundException"
-        ) {
-          setErrorMsg("Correo electrónico o contraseña incorrectos.");
-        } else if (err.name === "UserNotConfirmedException") {
-          router.push(`/registro?email=${encodeURIComponent(form.email)}&confirm=1`);
-          return;
-        } else {
-          setErrorMsg(err.message);
-        }
-      } else {
-        setErrorMsg("Error desconocido. Inténtalo de nuevo.");
-      }
+    const { error } = await backend().auth.signIn.email({
+      email: form.email.trim(),
+      password: form.password,
+    });
+    if (!error) {
+      window.dispatchEvent(new Event("palco:auth-changed"));
+      router.push("/");
+      return;
+    }
+    setStatus("error");
+    if (error.code === "INVALID_EMAIL_OR_PASSWORD") {
+      setErrorMsg("Correo electrónico o contraseña incorrectos.");
+    } else if (error.status === 0) {
+      setErrorMsg("No se pudo conectar con el servidor. Inténtalo de nuevo.");
+    } else {
+      setErrorMsg(error.message || "Error desconocido. Inténtalo de nuevo.");
     }
   }
-
   return (
     <div className="w-full max-w-sm rounded-lg border border-gray-800 bg-palco-dark-2 p-8 shadow-xl">
       <div className="mb-6 text-center">

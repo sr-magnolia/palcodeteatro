@@ -2,7 +2,7 @@
  * Server-side rendering of shareable cards: Satori (tree → SVG), resvg
  * (SVG → PNG), `qrcode` for the profile QR and S3 for storage.
  *
- * Env: S3_CARDS_BUCKET (required), S3_CARDS_REGION or AWS_REGION (default us-west-2),
+ * Env: BUCKET_NAME (required), BUCKET_REGION or AWS_REGION (default us-west-2),
  * S3_CARDS_PUBLIC_URL (optional base URL, e.g. a CloudFront domain).
  */
 
@@ -76,9 +76,9 @@ export async function renderCardPng(input: RenderInput): Promise<Buffer> {
 let s3: S3Client | null = null;
 
 function config() {
-  const bucket = process.env.S3_CARDS_BUCKET;
-  if (!bucket) throw new Error("Missing S3_CARDS_BUCKET.");
-  const region = process.env.S3_CARDS_REGION ?? process.env.AWS_REGION ?? "us-west-2";
+  const bucket = process.env.BUCKET_NAME;
+  if (!bucket) throw new Error("Missing BUCKET_NAME.");
+  const region = process.env.BUCKET_REGION ?? process.env.AWS_REGION ?? "us-west-2";
   return { bucket, region };
 }
 

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { fetchAuthSession } from "aws-amplify/auth";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -33,11 +32,6 @@ export function RoleRequestForm() {
       if (!res.ok) throw new Error(String(res.status));
       const data = (await res.json()) as { data: RoleRequestDto[] };
       setState({ kind: "ready", requests: data.data });
-      // An approved role lives in the Cognito group claim of the ID token:
-      // force a refresh so the new role works without signing out and in again.
-      if (data.data.some((r) => r.status === "approved")) {
-        await fetchAuthSession({ forceRefresh: true });
-      }
     } catch {
       setState({ kind: "error" });
     }

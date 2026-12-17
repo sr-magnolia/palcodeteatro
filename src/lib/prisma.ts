@@ -1,28 +1,52 @@
-import 'dotenv/config'
 import { PrismaPg } from '@prisma/adapter-pg'
+import { createDatabaseConnector } from '@aws-amplifygen3/db-js'
 import { PrismaClient } from '../../generated/prisma/client'
 
-// Prisma 7 uses the pg driver through the adapter, so pooling is configured
-// here (not via connection_limit in the URL, which only applied to the old
-// Rust engine). Each serverless instance keeps a small pool; the shared pooling
-// across instances is done by RDS Proxy / pgBouncer (see docs/aurora-setup.md).
-const connectionString = process.env.DATABASE_URL as string
+// The database is the Amplify Gen 3 backend's Postgres. `@aws-amplifygen3/db-js`
+// finds it from the variables each deployment sets (AMPLIFY_BACKEND_BRANCH_ARN,
+// AMPLIFY_DATABASE_HOST/PORT/NAME) or, under `aws amplifygen3 local run`, from
+// AMPLIFY_BACKEND_URL. Its password is a short-lived token, so there is no
+// connection URL: the pool config is resolved when Prisma first connects.
+// This connection is the admin role, which row level security does not filter,
+// so every route checks the caller itself (src/lib/auth.ts).
+type Factory = ConstructorParameters<typeof PrismaClient>[0] extends infer O
+  ? O extends { adapter: infer A }
+    ? A
+    : never
+  : never
 
-const adapter = new PrismaPg({
-  connectionString,
-  max: Number(process.env.DATABASE_POOL_MAX ?? 5),
-  idleTimeoutMillis: 10_000,
-  connectionTimeoutMillis: 5_000,
-})
+function lazyAdapter(): Factory {
+  let inner: Promise<PrismaPg> | null = null
+  const get = () =>
+    (inner ??= createDatabaseConnector()
+      .pgConfig()
+      .then(
+        (config) =>
+          new PrismaPg({
+            ...config,
+            max: Number(process.env.DATABASE_POOL_MAX ?? config.max),
+          }),
+      )
+      .catch((err) => {
+        inner = null // retry on the next query instead of caching the failure
+        throw err
+      }))
+  return {
+    provider: 'postgres',
+    adapterName: '@prisma/adapter-pg',
+    connect: async () => (await get()).connect(),
+    connectToShadowDb: async () => (await get()).connectToShadowDb(),
+  } as unknown as Factory
+}
 
 // Singleton: reused across hot reloads in dev and across warm invocations in
-// serverless, so one instance never opens more than max connections.
+// serverless, so one instance never opens more than `max` connections.
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 
 export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
-    adapter,
+    adapter: lazyAdapter(),
     log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
   })
 

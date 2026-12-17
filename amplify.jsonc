@@ -1,11 +1,24 @@
 {
-  // AWS Amplify (Gen 3) build settings. `aws amplifygen3 create` can regenerate the
-  // name/deploy block; keep the commands below. The Gen 2 backend is deployed by CI
-  // (.github/workflows/deploy.yml), not here. See docs/deploy-amplify-gen3.md.
+  // AWS Amplify (Gen 3). The site, its Postgres database and sign-in all live here.
+  // Schema: migrations/ (applied by every deploy). S3: one bucket per environment,
+  // connected as an integration (BUCKET_NAME / BUCKET_REGION). See docs/deploy-amplify-gen3.md.
   "name": "palcodeteatro",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
   "deploy": {
     "install": "npm ci",
     "build": "bash scripts/amplify-build.sh",
     "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Palco",
+      "emailAndPassword": {
+        "enabled": true,
+        "minPasswordLength": 8
+      }
+    }
   }
 }

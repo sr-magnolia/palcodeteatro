@@ -11,7 +11,7 @@ Una red social para amantes del teatro, inspirada en Letterboxd. Los usuarios pu
 | Frontend | Next.js + TypeScript, Tailwind CSS | Amplify Hosting (CDN global) |
 | Backend | Next.js API Routes (serverless) | AWS Lambda vía Amplify |
 | Base de datos | PostgreSQL + Prisma ORM | Amplify PostgreSQL (Aurora Serverless v2) |
-| Autenticación | Amazon Cognito (usuario/email + OAuth) | Amplify Auth |
+| Autenticación | Amplify Gen 3 (email + contraseña) | `@aws-amplifygen3/backend-client-js` |
 | Almacenamiento de archivos | AWS SDK v3 | Amplify Storage (S3) |
 | CI/CD | Git-push deploy | Amplify Hosting pipelines |
 
@@ -351,8 +351,8 @@ Control total de la plataforma. No es un rol combinable con los anteriores en pr
 ### Consideraciones técnicas de roles
 
 - Los roles se almacenan en una tabla `user_roles` con relación muchos-a-muchos, permitiendo combinaciones (espectador + actor)
-- Amazon Cognito gestiona los grupos de roles; las API Routes validan el grupo antes de exponer cada endpoint
-- La verificación de Actor y Productor es un flujo de dos pasos: solicitud del usuario → revisión y aprobación por admin → asignación del grupo en Cognito
+- Los roles viven en la tabla `user_roles`; las API Routes validan el rol antes de exponer cada endpoint
+- La verificación de Actor y Productor es un flujo de dos pasos: solicitud del usuario → revisión y aprobación por admin → registro del rol verificado en `user_roles`
 - El campo de privacidad **"Permitir que actores vean que los he visto"** es opt-in en la configuración del espectador; por defecto está desactivado
 
 ### Consideraciones técnicas de internacionalización (i18n)
