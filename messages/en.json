@@ -186,7 +186,16 @@
     "errorAuth": "Log in to post a review.",
     "errorSubmit": "The review could not be posted. Please try again.",
     "starsAria": "{score} out of 5 stars",
-    "clearScore": "Clear rating"
+    "clearScore": "Clear rating",
+    "anonymousAuthor": "User",
+    "saving": "Saving…",
+    "errorDuplicate": "You already reviewed this production. Reload the page to edit it.",
+    "editTitle": "Edit your review",
+    "by": "By",
+    "editedOn": "Edited on {date}",
+    "edited": "Edited",
+    "updated": "Review updated.",
+    "save": "Save changes"
   },
   "diary": {
     "newEntry": "Log a show",

@@ -46,8 +46,21 @@ const LANGUAGE_KEYS = { es: "languageEs", en: "languageEn" } as const;
 const FIELD =
   "w-full rounded-md border border-palco-border bg-palco-surface-2 px-3 py-2 text-sm text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-palco-gold";
 
+/** The caller's published review, when the form is used to edit it. */
+export type EditableReview = {
+  id: number;
+  overall_score: number | null;
+  review_text: string | null;
+  review_language: ReviewLanguageValue;
+  has_spoiler: boolean;
+  template_role: TemplateRole | null;
+  categories?: { category: ReviewCategoryValue; score: number | null }[];
+};
+
 interface ReviewFormProps {
   productionId: number;
+  /** If set, the form edits this review (PUT) instead of creating one. */
+  existing?: EditableReview | null;
   diaryEntryId?: number | null;
   /** Called after the review has been created. */
   onSubmitted?: (review: unknown) => void;
@@ -56,6 +69,7 @@ interface ReviewFormProps {
 
 export function ReviewForm({
   productionId,
+  existing,
   diaryEntryId,
   onSubmitted,
   className = "",
@@ -63,12 +77,18 @@ export function ReviewForm({
   const t = useTranslations("review");
   const locale = useLocale();
 
-  const [overall, setOverall] = useState(0);
-  const [categories, setCategories] = useState<CategoryState>({});
-  const [text, setText] = useState("");
-  const [hasSpoiler, setHasSpoiler] = useState(false);
-  const [language, setLanguage] = useState<ReviewLanguageValue>(locale === "en" ? "en" : "es");
-  const [role, setRole] = useState<TemplateRole | null>(null);
+  const isEdit = !!existing;
+  const [overall, setOverall] = useState(existing?.overall_score ?? 0);
+  const [categories, setCategories] = useState<CategoryState>(() =>
+    Object.fromEntries((existing?.categories ?? []).map((c) => [c.category, c.score]))
+  );
+  const [text, setText] = useState(existing?.review_text ?? "");
+  const [hasSpoiler, setHasSpoiler] = useState(existing?.has_spoiler ?? false);
+  const [language, setLanguage] = useState<ReviewLanguageValue>(
+    existing?.review_language ?? (locale === "en" ? "en" : "es")
+  );
+  const [role, setRole] = useState<TemplateRole | null>(existing?.template_role ?? null);
+  const [saved, setSaved] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -101,6 +121,7 @@ export function ReviewForm({
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    setSaved(false);
 
     const reviewText = isTemplateText(text) ? "" : text.trim();
     const hasCategoryScore = Object.values(categories).some((v) => typeof v === "number");
@@ -118,18 +139,25 @@ export function ReviewForm({
       }
 
       const payload: Record<string, unknown> = {
-        production_id: productionId,
         review_language: language,
         has_spoiler: hasSpoiler,
         template_role: role,
       };
-      if (diaryEntryId != null) payload.diary_entry_id = diaryEntryId;
-      if (overall > 0) payload.overall_score = overall;
-      if (Object.keys(categories).length > 0) payload.categories = categories;
-      if (reviewText !== "") payload.review_text = reviewText;
+      if (isEdit) {
+        // PUT is a partial update: send explicit nulls so cleared fields are cleared.
+        payload.overall_score = overall > 0 ? overall : null;
+        payload.categories = categories;
+        payload.review_text = reviewText !== "" ? reviewText : null;
+      } else {
+        payload.production_id = productionId;
+        if (diaryEntryId != null) payload.diary_entry_id = diaryEntryId;
+        if (overall > 0) payload.overall_score = overall;
+        if (Object.keys(categories).length > 0) payload.categories = categories;
+        if (reviewText !== "") payload.review_text = reviewText;
+      }
 
-      const res = await fetch("/api/reviews", {
-        method: "POST",
+      const res = await fetch(isEdit ? `/api/reviews/${existing.id}` : "/api/reviews", {
+        method: isEdit ? "PUT" : "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
@@ -140,12 +168,17 @@ export function ReviewForm({
         setError(t("errorAuth"));
         return;
       }
+      if (res.status === 409) {
+        setError(t("errorDuplicate"));
+        return;
+      }
       if (!res.ok) {
         setError(t("errorSubmit"));
         return;
       }
       const review: unknown = await res.json();
-      setDone(true);
+      if (isEdit) setSaved(true);
+      else setDone(true);
       onSubmitted?.(review);
     } catch {
       setError(t("errorSubmit"));
@@ -167,7 +200,7 @@ export function ReviewForm({
   return (
     <Card className={className}>
       <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-        <h2 className="font-serif text-lg font-semibold text-white">{t("formTitle")}</h2>
+        <h2 className="font-serif text-lg font-semibold text-white">{t(isEdit ? "editTitle" : "formTitle")}</h2>
 
         {/* Overall score */}
         <div className="space-y-2">
@@ -301,8 +334,19 @@ export function ReviewForm({
           </p>
         )}
 
+        {saved && (
+          <p role="status" className="text-sm text-palco-gold">
+            {t("updated")}
+          </p>
+        )}
         <Button type="submit" loading={submitting}>
-          {submitting ? t("submitting") : t("submit")}
+          {isEdit
+            ? submitting
+              ? t("saving")
+              : t("save")
+            : submitting
+              ? t("submitting")
+              : t("submit")}
         </Button>
       </form>
     </Card>

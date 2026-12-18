@@ -32,6 +32,8 @@ const categoryRows = [
   { category: "performance", score: 4 },
 ];
 
+// What the (user_sub, production_id) unique lookup returns; null = no review yet.
+let existingReview: { id: number } | null = null;
 let seenDiary: { production_id: number }[] = [];
 
 const fakePrisma = {
@@ -42,8 +44,14 @@ const fakePrisma = {
   review: {
     count: rec("review.count", 0),
     findMany: rec("review.findMany", []),
-    findUnique: async ({ where }: { where: { id: number } }) =>
-      where.id === 7 ? { id: 7 } : null,
+    findUnique: async ({
+      where,
+    }: {
+      where: { id?: number; user_sub_production_id?: { user_sub: string; production_id: number } };
+    }) => {
+      if (where.user_sub_production_id) return existingReview;
+      return where.id === 7 ? { id: 7, user_sub: "sub-test-1" } : null;
+    },
     update: rec("review.update", {}),
     delete: rec("review.delete", {}),
   },
@@ -68,14 +76,22 @@ const fakePrisma = {
   },
   killSpareVote: { groupBy: rec("killSpareVote.groupBy", []) },
   killSpareRound: { create: rec("killSpareRound.create", { id: 99 }) },
-  production: { findMany: async () => [] },
-  user: { findUnique: async () => ({ id: 1, username: "tester" }) },
+  production: { findMany: async () => [], findUnique: async () => ({ id: 1, country: "MX" }) },
+  user: {
+    findUnique: async () => ({ id: 1, username: "tester" }),
+    findMany: async () => [
+      { cognito_sub: "sub-test-1", username: "tester", display_name: "Tester" },
+    ],
+  },
   $transaction: async (fn: (tx: unknown) => Promise<unknown>) => fn(fakePrisma),
 };
 
 let mintToken: (o?: { sub?: string; groups?: string[] }) => Promise<string>;
 let diary: { GET: Handler; POST: Handler };
 let reviews: { GET: Handler; POST: Handler };
+let reviewById: {
+  PUT: (req: NextRequest, ctx: { params: Promise<{ id: string }> }) => Promise<Response>;
+};
 let killSpare: { GET: Handler; POST: Handler };
 let moderate: { GET: Handler; POST: Handler };
 
@@ -94,6 +110,7 @@ before(async () => {
   ({ mintToken } = await setupTestAuth());
   diary = (await import("@/app/api/diary/route")) as never;
   reviews = (await import("@/app/api/reviews/route")) as never;
+  reviewById = (await import("@/app/api/reviews/[id]/route")) as never;
   killSpare = (await import("@/app/api/games/kill-spare/route")) as never;
   moderate = (await import("@/app/api/admin/moderate/route")) as never;
 });
@@ -178,6 +195,37 @@ test("POST /api/reviews rejects an invalid body with 400", async () => {
   const token = await mintToken();
   const res = await reviews.POST(req("/api/reviews", { method: "POST", token, body: { foo: 1 } }));
   assert.equal(res.status, 400);
+});
+
+test("POST /api/reviews returns 409 when the user already reviewed the production", async () => {
+  existingReview = { id: 3 };
+  calls.length = 0;
+  const token = await mintToken();
+  const res = await reviews.POST(
+    req("/api/reviews", {
+      method: "POST",
+      token,
+      body: { production_id: 1, review_language: "es", overall_score: 4 },
+    }),
+  );
+  existingReview = null;
+  assert.equal(res.status, 409);
+  assert.equal(calls.filter((c) => c.name === "review.create").length, 0);
+});
+
+test("PUT /api/reviews/[id] marks the review as edited", async () => {
+  calls.length = 0;
+  const token = await mintToken();
+  const res = await reviewById.PUT(
+    req("/api/reviews/7", { method: "PUT", token, body: { review_text: "Cambié de opinión" } }),
+    { params: Promise.resolve({ id: "7" }) },
+  );
+  assert.equal(res.status, 200);
+  const update = calls.filter((c) => c.name === "review.update").at(-1)!.args as {
+    data: { review_text: string; edited_at: Date };
+  };
+  assert.equal(update.data.review_text, "Cambié de opinión");
+  assert.ok(update.data.edited_at instanceof Date);
 });
 
 // --- games/kill-spare -------------------------------------------------------

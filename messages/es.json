@@ -186,7 +186,16 @@
     "errorAuth": "Inicia sesión para publicar una reseña.",
     "errorSubmit": "No se pudo publicar la reseña. Inténtalo de nuevo.",
     "starsAria": "{score} de 5 estrellas",
-    "clearScore": "Quitar valoración"
+    "clearScore": "Quitar valoración",
+    "anonymousAuthor": "Usuario",
+    "saving": "Guardando…",
+    "errorDuplicate": "Ya publicaste una reseña de esta obra. Recarga la página para editarla.",
+    "editTitle": "Edita tu reseña",
+    "by": "Por",
+    "editedOn": "Editada el {date}",
+    "edited": "Editada",
+    "updated": "Reseña actualizada.",
+    "save": "Guardar cambios"
   },
   "diary": {
     "newEntry": "Registrar función",

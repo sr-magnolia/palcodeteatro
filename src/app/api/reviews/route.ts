@@ -12,6 +12,8 @@
  * review_language. Optional: overall_score (0.5-5), categories
  * ({ text: 4, sound: null, ... }; null = "no opino"), review_text,
  * has_spoiler, template_role, diary_entry_id.
+ * Only one review per user and production: a second one returns 409 (use PUT
+ * /api/reviews/[id] to edit the existing review).
  */
 
 import type { NextRequest } from "next/server";
@@ -19,6 +21,8 @@ import { authErrorResponse, getCurrentUser, requireAuth } from "@/lib/auth";
 import { HttpError, errorResponse, parseId, readJsonObject } from "@/lib/api";
 import {
   REVIEW_LANGUAGES,
+  assertNoExistingReview,
+  getAuthors,
   getCategoryAverages,
   regionTagOf,
   resolveReviewReferences,
@@ -73,7 +77,8 @@ export async function GET(request: NextRequest) {
       getCategoryAverages(where),
     ]);
 
-    const data = reviews.map((r) => toPublicReview(r, viewer?.sub));
+    const authors = await getAuthors(reviews.map((r) => r.user_sub));
+    const data = reviews.map((r) => toPublicReview(r, viewer?.sub, authors.get(r.user_sub)));
     return Response.json({ data, page, pageSize, total, category_averages: categoryAverages });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
@@ -91,6 +96,7 @@ export async function POST(request: Request) {
       fields.diary_entry_id
     );
 
+    await assertNoExistingReview(user.sub, production.id);
     const review = await prisma.review.create({
       data: {
         user_sub: user.sub,
@@ -107,8 +113,13 @@ export async function POST(request: Request) {
       include: { categories: { orderBy: { id: "asc" } }, _count: { select: { likes: true } } },
     });
     await recordActivity(user);
-    return Response.json(toPublicReview(review, user.sub), { status: 201 });
+    const author = (await getAuthors([user.sub])).get(user.sub) ?? null;
+    return Response.json(toPublicReview(review, user.sub, author), { status: 201 });
   } catch (err) {
+    // Two concurrent POSTs can pass the check above; the unique index catches the loser.
+    if ((err as { code?: string })?.code === "P2002") {
+      return errorResponse(new HttpError(409, "You have already reviewed this production."));
+    }
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);
   }

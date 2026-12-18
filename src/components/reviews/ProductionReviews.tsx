@@ -7,7 +7,8 @@ import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
 import { StarRating } from "@/components/ui/StarRating";
 import { RadarChart, type CategoryAverage } from "@/components/reviews/RadarChart";
-import { ReviewForm } from "@/components/reviews/ReviewForm";
+import { Link } from "@/i18n/navigation";
+import { ReviewForm, type EditableReview } from "@/components/reviews/ReviewForm";
 import { authFetch, getIdToken } from "@/lib/client-auth";
 import { formatDate } from "@/lib/format";
 import type { Review } from "@/lib/catalog";
@@ -60,6 +61,8 @@ export function ProductionReviews({ productionId }: { productionId: number }) {
   const [result, setResult] = useState<ReviewsResponse | null>(null);
   const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+  // undefined = still checking, null = the visitor has no review of this production.
+  const [mine, setMine] = useState<EditableReview | null | undefined>(undefined);
 
   const load = useCallback(
     async (signal: AbortSignal) => {
@@ -82,6 +85,25 @@ export function ProductionReviews({ productionId }: { productionId: number }) {
     void load(controller.signal);
     return () => controller.abort();
   }, [load, reloadKey]);
+
+  // Loaded once: the form keeps its own state after creating or saving a review.
+  useEffect(() => {
+    const controller = new AbortController();
+    (async () => {
+      try {
+        if (!(await getIdToken())) return setMine(null);
+        const res = await authFetch(
+          `/api/reviews/mine?productionId=${productionId}`,
+          { signal: controller.signal }
+        );
+        const body = res.ok ? ((await res.json()) as { data: EditableReview | null }) : null;
+        setMine(body?.data ?? null);
+      } catch {
+        if (!controller.signal.aborted) setMine(null);
+      }
+    })();
+    return () => controller.abort();
+  }, [productionId]);
 
   return (
     <section className="mt-10">
@@ -133,11 +155,30 @@ export function ProductionReviews({ productionId }: { productionId: number }) {
                       <Badge variant="outline">{r.review_language.toUpperCase()}</Badge>
                       <RegionTag region={r.region_tag} />
                       {r.has_spoiler && <Badge variant="warning">{tr("spoilerTag")}</Badge>}
-                      <span className="ml-auto text-xs text-gray-500">
-                        {formatDate(r.created_at, locale)}
-                      </span>
                       <ReportButton reviewId={r.id} />
                     </div>
+                    <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-gray-500">
+                      <span>{tr("by")}</span>
+                      {r.author?.username ? (
+                        <Link
+                          href={`/perfil/${r.author.username}`}
+                          className="font-medium text-gray-300 hover:text-white hover:underline"
+                        >
+                          {r.author.display_name}
+                        </Link>
+                      ) : (
+                        <span className="font-medium text-gray-300">
+                          {r.author?.display_name ?? tr("anonymousAuthor")}
+                        </span>
+                      )}
+                      <span aria-hidden>·</span>
+                      <time dateTime={r.created_at}>{formatDate(r.created_at, locale)}</time>
+                      {r.edited_at && (
+                        <Badge variant="outline" title={tr("editedOn", { date: formatDate(r.edited_at, locale) })}>
+                          {tr("edited")}
+                        </Badge>
+                      )}
+                    </p>
                     {r.review_text && (
                       <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-gray-300">
                         {r.review_text}
@@ -151,11 +192,14 @@ export function ProductionReviews({ productionId }: { productionId: number }) {
         </>
       )}
 
-      <ReviewForm
-        productionId={productionId}
-        className="mt-8"
-        onSubmitted={() => setReloadKey((k) => k + 1)}
-      />
+      {mine !== undefined && (
+        <ReviewForm
+          productionId={productionId}
+          existing={mine}
+          className="mt-8"
+          onSubmitted={() => setReloadKey((k) => k + 1)}
+        />
+      )}
     </section>
   );
 }

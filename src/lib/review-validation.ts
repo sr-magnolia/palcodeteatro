@@ -168,7 +168,11 @@ type ReviewRow = {
 };
 
 /** Strips the author sub, converts Decimal to number and flattens like data. */
-export function toPublicReview<T extends ReviewRow>(review: T, viewerSub?: string | null) {
+export function toPublicReview<T extends ReviewRow>(
+  review: T,
+  viewerSub?: string | null,
+  author?: ReviewAuthor | null
+) {
   const { likes, _count, ...rest } = review;
   return {
     ...rest,
@@ -182,5 +186,32 @@ export function toPublicReview<T extends ReviewRow>(review: T, viewerSub?: strin
     like_count: _count?.likes ?? 0,
     liked_by_me: viewerSub ? (likes?.length ?? 0) > 0 : false,
     is_mine: viewerSub ? review.user_sub === viewerSub : false,
+    author: author ?? null,
   };
+}
+
+export type ReviewAuthor = { username: string | null; display_name: string };
+
+/** Public author info (display name and handle) per Cognito sub; unknown subs are omitted. */
+export async function getAuthors(subs: string[]): Promise<Map<string, ReviewAuthor>> {
+  const unique = [...new Set(subs)];
+  if (unique.length === 0) return new Map();
+  const rows = await prisma.user.findMany({
+    where: { cognito_sub: { in: unique } },
+    select: { cognito_sub: true, username: true, display_name: true },
+  });
+  return new Map(
+    rows.map((u) => [u.cognito_sub, { username: u.username, display_name: u.display_name }])
+  );
+}
+
+/** Throws 409 if the user already reviewed the production (one review per user and production). */
+export async function assertNoExistingReview(userSub: string, productionId: number) {
+  const existing = await prisma.review.findUnique({
+    where: { user_sub_production_id: { user_sub: userSub, production_id: productionId } },
+    select: { id: true },
+  });
+  if (existing) {
+    throw new HttpError(409, "You have already reviewed this production. Edit your review instead.");
+  }
 }
