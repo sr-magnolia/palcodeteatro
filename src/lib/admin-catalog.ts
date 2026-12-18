@@ -26,9 +26,20 @@ export function parseEntity(value: string): CatalogEntity {
   return value as CatalogEntity;
 }
 
-export type ListOptions = { q?: string; status?: string; page: number; pageSize: number };
+export type ListOptions = {
+  q?: string;
+  status?: string;
+  /** Theaters only: case-insensitive "contains" filters. */
+  country?: string;
+  city?: string;
+  page: number;
+  pageSize: number;
+};
 
-export async function listEntity(entity: CatalogEntity, { q, status, page, pageSize }: ListOptions) {
+export async function listEntity(
+  entity: CatalogEntity,
+  { q, status, country, city, page, pageSize }: ListOptions,
+) {
   const skip = (page - 1) * pageSize;
   const take = pageSize;
   const contains = (field: string) => ({ [field]: { contains: q, mode: "insensitive" as const } });
@@ -81,7 +92,11 @@ export async function listEntity(entity: CatalogEntity, { q, status, page, pageS
       return { data, total };
     }
     case "theaters": {
-      const where: Prisma.TheaterWhereInput = q ? { OR: [contains("name"), contains("city")] } : {};
+      const and: Prisma.TheaterWhereInput[] = [];
+      if (q) and.push({ OR: [contains("name"), contains("city")] });
+      if (country) and.push({ country: { contains: country, mode: "insensitive" } });
+      if (city) and.push({ city: { contains: city, mode: "insensitive" } });
+      const where: Prisma.TheaterWhereInput = { AND: and };
       const [total, data] = await Promise.all([
         prisma.theater.count({ where }),
         prisma.theater.findMany({

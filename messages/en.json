@@ -694,6 +694,8 @@
     "loadError": "Could not load the data.",
     "tab_plays": "Plays",
     "tab_productions": "Productions",
+    "filterCountry": "Filter by country",
+    "filterCity": "Filter by city",
     "tab_theaters": "Theaters",
     "tab_companies": "Companies",
     "tab_persons": "People",

@@ -4,8 +4,12 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Pagination } from "@/components/ui/Pagination";
 import { Link } from "@/i18n/navigation";
 import { authFetch, getIdToken } from "@/lib/client-auth";
+import { totalPagesFor } from "@/lib/pagination";
+
+const PAGE_SIZES = [10, 20, 50] as const;
 
 export type Entity = "plays" | "productions" | "theaters" | "companies" | "persons";
 const ENTITIES: Entity[] = ["plays", "productions", "theaters", "companies", "persons"];
@@ -119,6 +123,11 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
   const [entity, setEntity] = useState<Entity>(initialEntity);
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
+  const [country, setCountry] = useState("");
+  const [city, setCity] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<number>(PAGE_SIZES[0]);
+  const [total, setTotal] = useState(0);
   const [rows, setRows] = useState<Row[]>([]);
   const [refs, setRefs] = useState<Refs>({});
   const [form, setForm] = useState<FormValues>(emptyForm(initialEntity));
@@ -128,22 +137,30 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
 
   const load = useCallback(async () => {
     if (!(await getIdToken())) return setAccess("anonymous");
-    const params = new URLSearchParams({ pageSize: "50" });
+    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
     if (q.trim()) params.set("q", q.trim());
     if (entity === "productions" && status) params.set("status", status);
+    if (entity === "theaters") {
+      if (country.trim()) params.set("country", country.trim());
+      if (city.trim()) params.set("city", city.trim());
+    }
     try {
       const res = await authFetch(`/api/admin/catalog/${entity}?${params}`);
       if (res.status === 401) return setAccess("anonymous");
       if (res.status === 403) return setAccess("forbidden");
       if (!res.ok) throw new Error(String(res.status));
-      const json = (await res.json()) as { data: Row[] };
+      const json = (await res.json()) as { data: Row[]; total: number };
+      // The page no longer exists (e.g. after a delete or a new filter): go to the last one.
+      const lastPage = totalPagesFor(json.total, pageSize);
+      if (page > lastPage) return setPage(lastPage);
       setRows(json.data);
+      setTotal(json.total);
       setAccess("ok");
     } catch {
       setMessage({ kind: "error", text: t("loadError") });
       setAccess("ok");
     }
-  }, [entity, q, status, t]);
+  }, [entity, q, status, country, city, page, pageSize, t]);
 
   // Reference lists (plays, companies, theaters) for the production form.
   const loadRefs = useCallback(async () => {
@@ -167,6 +184,9 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
     setEntity(next);
     setStatus("");
     setQ("");
+    setCountry("");
+    setCity("");
+    setPage(1);
     setEditingId(null);
     setForm(emptyForm(next));
     setMessage(null);
@@ -382,15 +402,47 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
         <input
           type="search"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setPage(1);
+          }}
           placeholder={t("search")}
           aria-label={t("search")}
           className={`${inputClass} max-w-xs`}
         />
+        {entity === "theaters" && (
+          <>
+            <input
+              type="search"
+              value={country}
+              onChange={(e) => {
+                setCountry(e.target.value);
+                setPage(1);
+              }}
+              placeholder={t("filterCountry")}
+              aria-label={t("filterCountry")}
+              className={`${inputClass} max-w-[12rem]`}
+            />
+            <input
+              type="search"
+              value={city}
+              onChange={(e) => {
+                setCity(e.target.value);
+                setPage(1);
+              }}
+              placeholder={t("filterCity")}
+              aria-label={t("filterCity")}
+              className={`${inputClass} max-w-[12rem]`}
+            />
+          </>
+        )}
         {entity === "productions" && (
           <select
             value={status}
-            onChange={(e) => setStatus(e.target.value)}
+            onChange={(e) => {
+              setStatus(e.target.value);
+              setPage(1);
+            }}
             aria-label={t("field_approval_status")}
             className={`${inputClass} max-w-[14rem]`}
           >
@@ -449,6 +501,19 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
             </li>
           ))}
         </ul>
+      )}
+      {total > 0 && (
+        <Pagination
+          page={page}
+          pageSize={pageSize}
+          total={total}
+          pageSizeOptions={PAGE_SIZES}
+          onPageChange={setPage}
+          onPageSizeChange={(n) => {
+            setPageSize(n);
+            setPage(1);
+          }}
+        />
       )}
     </div>
   );
