@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { Link } from "@/i18n/navigation";
 import { authFetch, getIdToken } from "@/lib/client-auth";
 
-type Entity = "plays" | "productions" | "theaters" | "companies" | "persons";
+export type Entity = "plays" | "productions" | "theaters" | "companies" | "persons";
 const ENTITIES: Entity[] = ["plays", "productions", "theaters", "companies", "persons"];
 
 type Row = Record<string, unknown> & { id: number };
@@ -49,6 +49,8 @@ const FIELDS: Record<Entity, Field[]> = {
   companies: [
     { key: "name", type: "text", required: true },
     { key: "country", type: "text", required: true },
+    { key: "focus", type: "text" },
+    { key: "base_city", type: "text" },
     { key: "verified", type: "checkbox" },
   ],
   persons: [
@@ -110,16 +112,16 @@ function rowLabel(entity: Entity, row: Row): string {
 type Access = "loading" | "anonymous" | "forbidden" | "ok";
 type Refs = Partial<Record<Entity, Row[]>>;
 
-export function AdminCatalog() {
+export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Entity }) {
   const t = useTranslations("adminCatalog");
   const tc = useTranslations("common");
   const [access, setAccess] = useState<Access>("loading");
-  const [entity, setEntity] = useState<Entity>("plays");
+  const [entity, setEntity] = useState<Entity>(initialEntity);
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
   const [rows, setRows] = useState<Row[]>([]);
   const [refs, setRefs] = useState<Refs>({});
-  const [form, setForm] = useState<FormValues>(emptyForm("plays"));
+  const [form, setForm] = useState<FormValues>(emptyForm(initialEntity));
   const [editingId, setEditingId] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);

@@ -671,6 +671,21 @@
     "status_paused": "Paused",
     "status_ended": "Ended"
   },
+  "adminDashboard": {
+    "title": "Admin dashboard",
+    "link": "Admin dashboard",
+    "loading": "Loading…",
+    "loginRequired": "Sign in to continue.",
+    "noAccess": "Only admins can see this dashboard.",
+    "dailyQuestions": { "title": "Daily questions", "description": "Create and edit the daily questions." },
+    "companies": { "title": "Companies", "description": "Edit companies, their focus and base city." },
+    "theaters": { "title": "Theaters", "description": "Edit theaters and venues." },
+    "catalog": { "title": "Catalog", "description": "Plays, productions and people." },
+    "roles": { "title": "Role requests", "description": "Approve or reject actor and producer roles." },
+    "moderation": { "title": "Moderation", "description": "Review content reports." },
+    "metrics": { "title": "Metrics", "description": "Platform-wide indicators." }
+  },
+
   "adminCatalog": {
     "title": "Catalog",
     "loginRequired": "Sign in to continue.",
@@ -724,6 +739,8 @@
     "field_approval_status": "Approval status",
     "field_name": "Name",
     "field_is_alternative_venue": "Alternative venue",
+    "field_focus": "Focus",
+    "field_base_city": "Base city",
     "field_verified": "Verified",
     "field_role": "Role"
   },

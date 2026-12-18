@@ -56,10 +56,13 @@ model Company {
   name     String
   country  String
   verified Boolean @default(false)
+  focus     String?
+  base_city String?
 
   productions Production[]
   dynamics    EngagementDynamic[]
   followers   CompanyFollow[]
+  members     CompanyMember[]
 
   @@map("companies")
 }
@@ -196,6 +199,7 @@ model User {
   following              Follow[]               @relation("Follower")
   followers              Follow[]               @relation("Followee")
   followed_companies     CompanyFollow[]
+  company_memberships    CompanyMember[]
   lists                  List[]
   daily_answers          DailyAnswer[]
   daily_questions        DailyQuestion[]
@@ -617,4 +621,19 @@ model CompanyFollow {
   @@id([user_id, company_id])
   @@index([company_id])
   @@map("company_follows")
+}
+
+// A producer belongs to a company when a row exists here (assigned by an admin).
+// Only members can update their company's data.
+model CompanyMember {
+  user_id    Int
+  company_id Int
+  created_at DateTime @default(now())
+
+  user    User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [company_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, company_id])
+  @@index([company_id])
+  @@map("company_members")
 }

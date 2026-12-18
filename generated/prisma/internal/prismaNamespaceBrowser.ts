@@ -80,7 +80,8 @@ export const ModelName = {
   ArtistRecognition: 'ArtistRecognition',
   EngagementDynamic: 'EngagementDynamic',
   DynamicCompletion: 'DynamicCompletion',
-  CompanyFollow: 'CompanyFollow'
+  CompanyFollow: 'CompanyFollow',
+  CompanyMember: 'CompanyMember'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -131,7 +132,9 @@ export const CompanyScalarFieldEnum = {
   id: 'id',
   name: 'name',
   country: 'country',
-  verified: 'verified'
+  verified: 'verified',
+  focus: 'focus',
+  base_city: 'base_city'
 } as const
 
 export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum]
@@ -461,6 +464,15 @@ export const CompanyFollowScalarFieldEnum = {
 } as const
 
 export type CompanyFollowScalarFieldEnum = (typeof CompanyFollowScalarFieldEnum)[keyof typeof CompanyFollowScalarFieldEnum]
+
+
+export const CompanyMemberScalarFieldEnum = {
+  user_id: 'user_id',
+  company_id: 'company_id',
+  created_at: 'created_at'
+} as const
+
+export type CompanyMemberScalarFieldEnum = (typeof CompanyMemberScalarFieldEnum)[keyof typeof CompanyMemberScalarFieldEnum]
 
 
 export const SortOrder = {

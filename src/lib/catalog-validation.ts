@@ -130,12 +130,14 @@ export function validateTheater(body: Record<string, unknown>, partial: boolean)
 }
 
 export function validateCompany(body: Record<string, unknown>, partial: boolean) {
-  rejectUnknownKeys(body, ["name", "country", "verified"]);
+  rejectUnknownKeys(body, ["name", "country", "verified", "focus", "base_city"]);
   const req = !partial;
   const data = definedOnly({
     name: str(body, "name", { required: req, max: 200 }) as string | undefined,
     country: str(body, "country", { required: req, max: 80 }) as string | undefined,
     verified: bool(body, "verified"),
+    focus: str(body, "focus", { max: 200, nullable: true }) as string | null | undefined,
+    base_city: str(body, "base_city", { max: 120, nullable: true }) as string | null | undefined,
   });
   requireSomething(data, partial);
   return data;

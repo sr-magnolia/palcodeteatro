@@ -671,6 +671,21 @@
     "status_paused": "Pausada",
     "status_ended": "Finalizada"
   },
+  "adminDashboard": {
+    "title": "Panel de administración",
+    "link": "Panel de administración",
+    "loading": "Cargando…",
+    "loginRequired": "Inicia sesión para continuar.",
+    "noAccess": "Solo los administradores pueden ver este panel.",
+    "dailyQuestions": { "title": "Preguntas del día", "description": "Crea y edita las preguntas diarias." },
+    "companies": { "title": "Compañías", "description": "Edita compañías, su enfoque y ciudad base." },
+    "theaters": { "title": "Teatros", "description": "Edita los teatros y espacios." },
+    "catalog": { "title": "Catálogo", "description": "Obras, producciones y personas." },
+    "roles": { "title": "Solicitudes de rol", "description": "Aprueba o rechaza roles de actor y productor." },
+    "moderation": { "title": "Moderación", "description": "Revisa reportes de contenido." },
+    "metrics": { "title": "Métricas", "description": "Indicadores globales de la plataforma." }
+  },
+
   "adminCatalog": {
     "title": "Catálogo",
     "loginRequired": "Inicia sesión para continuar.",
@@ -724,6 +739,8 @@
     "field_approval_status": "Estado de aprobación",
     "field_name": "Nombre",
     "field_is_alternative_venue": "Espacio alternativo",
+    "field_focus": "Enfoque",
+    "field_base_city": "Ciudad base",
     "field_verified": "Verificada",
     "field_role": "Rol"
   },

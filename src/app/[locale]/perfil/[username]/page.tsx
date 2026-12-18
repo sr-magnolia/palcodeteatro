@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
 import { StarRating } from "@/components/ui/StarRating";
+import { AdminDashboardLink } from "@/components/profile/AdminDashboardLink";
 import { DailyQuestionsLink } from "@/components/profile/DailyQuestionsLink";
 import { EditProfileLink } from "@/components/profile/EditProfileLink";
 import { FollowButton } from "@/components/profile/FollowButton";
@@ -75,6 +76,7 @@ export default async function ProfilePage({
           <FollowButton username={profile.user.username} />
           <EditProfileLink username={profile.user.username} />
           <DailyQuestionsLink username={profile.user.username} />
+          <AdminDashboardLink username={profile.user.username} />
         </div>
       </header>
 
