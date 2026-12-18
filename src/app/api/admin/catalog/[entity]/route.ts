@@ -1,10 +1,12 @@
 /**
  * Admin catalog collection endpoint. Admin only (401 / 403 otherwise).
  *
- * GET  /api/admin/catalog/[entity]?q=&status=&page=&pageSize=
+ * GET  /api/admin/catalog/[entity]?q=&status=&country=&city=&page=&pageSize=
  *   entity: plays | productions | theaters | companies | persons
  *   `status` (pending|approved|rejected) only applies to productions, so the
- *   admin can review producer submissions and edits.
+ *   admin can review producer submissions and edits. `country` (mx | us | uk, matches every spelling) and `city`
+ *   (city: partial, case-insensitive) only apply to theaters and companies
+ *   (for companies, `city` matches `base_city`).
  *   Response: { data, page, pageSize, total }
  * POST /api/admin/catalog/[entity]   Creates a record (201).
  */
@@ -30,7 +32,9 @@ export async function GET(request: NextRequest, ctx: Ctx) {
     }
     const q = sp.get("q")?.trim().slice(0, 120) || undefined;
     const status = sp.get("status") || undefined;
-    const { data, total } = await listEntity(entity, { q, status, page, pageSize });
+    const country = sp.get("country")?.trim().toLowerCase().slice(0, 80) || undefined;
+    const city = sp.get("city")?.trim().slice(0, 120) || undefined;
+    const { data, total } = await listEntity(entity, { q, status, country, city, page, pageSize });
     return Response.json({ data, page, pageSize, total });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);

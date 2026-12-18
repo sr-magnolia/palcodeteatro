@@ -15,7 +15,7 @@ const cand = (id: number, over: Partial<Candidate> = {}): Candidate => ({
   id,
   play_id: id,
   genre: "drama",
-  company_id: null,
+  company_ids: [],
   region: "mx",
   popularity: 0,
   ...over,
@@ -64,7 +64,7 @@ test("liked genre, company, region and affinity picks outrank popularity", () =>
   const ranked = rankCandidates(
     [
       cand(1, { popularity: 100, genre: "farsa", region: "us" }),
-      cand(2, { genre: "drama", company_id: 9, region: "mx" }),
+      cand(2, { genre: "drama", company_ids: [9], region: "mx" }),
     ],
     taste({ genreWeights: new Map([["drama", 2]]), companyIds: new Set([9]), region: "mx" }),
   );

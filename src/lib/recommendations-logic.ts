@@ -18,7 +18,7 @@ export type Candidate = {
   id: number;
   play_id: number;
   genre: string;
-  company_id: number | null;
+  company_ids: number[];
   region: Region;
   /** Diary entries + reviews of the production (tie-breaker and default ranking). */
   popularity: number;
@@ -66,7 +66,7 @@ export function scoreCandidate(c: Candidate, taste: TasteProfile): Scored {
     score += GENRE_POINTS * (weight / maxWeight);
     reasons.push("genre");
   }
-  if (c.company_id !== null && taste.companyIds.has(c.company_id)) {
+  if (c.company_ids.some((id) => taste.companyIds.has(id))) {
     score += COMPANY_POINTS;
     reasons.push("company");
   }

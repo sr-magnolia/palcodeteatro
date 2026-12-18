@@ -25,24 +25,26 @@ export async function requireProductionWriter(
   return { user, isAdmin };
 }
 
-/** Throws 400 if a referenced play/company/theater does not exist. */
+/** Throws 400 if a referenced play, company or theater does not exist. */
 export async function assertReferencesExist(data: {
   play_id?: number;
-  company_id?: number | null;
+  company_ids?: number[];
   theater_id?: number | null;
 }) {
-  const [play, company, theater] = await Promise.all([
+  const [play, companyCount, theater] = await Promise.all([
     data.play_id !== undefined
       ? prisma.play.findUnique({ where: { id: data.play_id }, select: { id: true } })
       : true,
-    data.company_id
-      ? prisma.company.findUnique({ where: { id: data.company_id }, select: { id: true } })
-      : true,
+    data.company_ids?.length
+      ? prisma.company.count({ where: { id: { in: data.company_ids } } })
+      : 0,
     data.theater_id
       ? prisma.theater.findUnique({ where: { id: data.theater_id }, select: { id: true } })
       : true,
   ]);
   if (!play) throw new HttpError(400, `"play_id" does not reference an existing play.`);
-  if (!company) throw new HttpError(400, `"company_id" does not reference an existing company.`);
+  if (data.company_ids?.length && companyCount !== data.company_ids.length) {
+    throw new HttpError(400, `"company_ids" must only reference existing companies.`);
+  }
   if (!theater) throw new HttpError(400, `"theater_id" does not reference an existing theater.`);
 }

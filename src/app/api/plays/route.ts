@@ -59,9 +59,13 @@ export async function GET(request: NextRequest) {
     if (city) productionWhere.city = { equals: city, mode: "insensitive" };
     if (language) productionWhere.language = { equals: language, mode: "insensitive" };
     if (company) {
-      productionWhere.company = /^\d{1,9}$/.test(company)
-        ? { id: Number(company) }
-        : { name: { contains: company, mode: "insensitive" } };
+      productionWhere.companies = {
+        some: {
+          company: /^\d{1,9}$/.test(company)
+            ? { id: Number(company) }
+            : { name: { contains: company, mode: "insensitive" } },
+        },
+      };
     }
 
     const where: Prisma.PlayWhereInput = {};

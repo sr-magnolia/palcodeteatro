@@ -1,6 +1,6 @@
 /**
  * GET /api/productions/[id]
- *   Production detail: play, company, theater, cast/crew, rating and reviews.
+ *   Production detail: play, companies, theater, cast/crew, rating and reviews.
  *   Unapproved productions are only visible to admins and to the producer who
  *   submitted them (404 for everyone else).
  *
@@ -14,6 +14,7 @@ import { AuthError, authErrorResponse, getCurrentUser } from "@/lib/auth";
 import { HttpError, errorResponse, parseId, readJsonObject } from "@/lib/api";
 import { validateProduction } from "@/lib/catalog-validation";
 import { assertReferencesExist, requireProductionWriter } from "@/lib/production-access";
+import { companiesInclude, flattenCompanies, replaceCompanyLinks } from "@/lib/production-companies";
 import { prisma } from "@/lib/prisma";
 import { presignedMediaUrl } from "@/lib/storage";
 import { getProductionRating, getProductionReviews } from "@/lib/ratings";
@@ -25,7 +26,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ id: string 
       where: { id },
       include: {
         play: true,
-        company: true,
+        ...companiesInclude,
         theater: true,
         persons: {
           include: { person: true },
@@ -47,7 +48,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ id: string 
       getProductionReviews(id),
     ]);
 
-    const { persons, ...rest } = production;
+    const { persons, ...rest } = flattenCompanies(production);
     let photo_url: string | null = null;
     if (production.photo_key) {
       try {
@@ -99,10 +100,12 @@ export async function PUT(request: Request, ctx: { params: Promise<{ id: string 
     }
     await assertReferencesExist(data);
 
+    const { company_ids, ...fields } = data;
     const production = await prisma.production.update({
       where: { id },
       data: {
-        ...data,
+        ...fields,
+        companies: replaceCompanyLinks(company_ids),
         approval_status: isAdmin ? approval_status : "pending",
       },
     });

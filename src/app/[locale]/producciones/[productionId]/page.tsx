@@ -73,10 +73,10 @@ export default async function ProductionPage({
           {production.city}, {production.country}
         </p>
         <dl className="mt-3 grid gap-x-8 gap-y-1 text-sm text-gray-400 sm:grid-cols-3">
-          {production.company && (
+          {production.companies.length > 0 && (
             <div>
               <dt className="inline text-gray-500">{t("company")}: </dt>
-              <dd className="inline">{production.company.name}</dd>
+              <dd className="inline">{production.companies.map((c) => c.name).join(", ")}</dd>
             </div>
           )}
           <div>
@@ -94,7 +94,9 @@ export default async function ProductionPage({
         </div>
         <div className="mt-4 flex flex-wrap items-start gap-3">
           <AddToListButton productionId={production.id} />
-          {production.company && <FollowCompanyButton companyId={production.company.id} />}
+          {production.companies.map((c) => (
+            <FollowCompanyButton key={c.id} companyId={c.id} name={c.name} />
+          ))}
         </div>
       </header>
 

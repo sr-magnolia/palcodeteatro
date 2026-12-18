@@ -211,7 +211,7 @@ async function main() {
     update: {},
     create: {
       play_id: hamiltonPlay.id,
-      company_id: ocesa.id,
+      companies: { create: [{ company_id: ocesa.id }] },
       country: 'MX',
       city: 'Ciudad de México',
       theater_id: teatroHidalgo.id,
@@ -226,7 +226,7 @@ async function main() {
     update: {},
     create: {
       play_id: hamiltonPlay.id,
-      company_id: broadwayProd.id,
+      companies: { create: [{ company_id: broadwayProd.id }] },
       country: 'US',
       city: 'New York',
       theater_id: shubert.id,
@@ -242,7 +242,7 @@ async function main() {
     update: {},
     create: {
       play_id: hamletPlay.id,
-      company_id: theatricallyMx.id,
+      companies: { create: [{ company_id: theatricallyMx.id }] },
       country: 'MX',
       city: 'Ciudad de México',
       theater_id: palacioBA.id,
@@ -257,7 +257,7 @@ async function main() {
     update: {},
     create: {
       play_id: hamletPlay.id,
-      company_id: westEndGroup.id,
+      companies: { create: [{ company_id: westEndGroup.id }] },
       country: 'GB',
       city: 'London',
       theater_id: donmar.id,
@@ -273,7 +273,7 @@ async function main() {
     update: {},
     create: {
       play_id: bodasPlay.id,
-      company_id: ocesa.id,
+      companies: { create: [{ company_id: ocesa.id }] },
       country: 'MX',
       city: 'Ciudad de México',
       theater_id: palacioBA.id,
@@ -288,7 +288,7 @@ async function main() {
     update: {},
     create: {
       play_id: bodasPlay.id,
-      company_id: westEndGroup.id,
+      companies: { create: [{ company_id: westEndGroup.id }] },
       country: 'GB',
       city: 'London',
       theater_id: hammersmith.id,
@@ -304,7 +304,7 @@ async function main() {
     update: {},
     create: {
       play_id: esperandoPlay.id,
-      company_id: broadwayProd.id,
+      companies: { create: [{ company_id: broadwayProd.id }] },
       country: 'US',
       city: 'New York',
       theater_id: shubert.id,
@@ -319,7 +319,7 @@ async function main() {
     update: {},
     create: {
       play_id: esperandoPlay.id,
-      company_id: westEndGroup.id,
+      companies: { create: [{ company_id: westEndGroup.id }] },
       country: 'GB',
       city: 'London',
       theater_id: donmar.id,
@@ -335,7 +335,7 @@ async function main() {
     update: {},
     create: {
       play_id: chicagoPlay.id,
-      company_id: theatricallyMx.id,
+      companies: { create: [{ company_id: theatricallyMx.id }] },
       country: 'MX',
       city: 'Ciudad de México',
       theater_id: teatroHidalgo.id,
@@ -350,7 +350,7 @@ async function main() {
     update: {},
     create: {
       play_id: chicagoPlay.id,
-      company_id: broadwayProd.id,
+      companies: { create: [{ company_id: broadwayProd.id }] },
       country: 'US',
       city: 'New York',
       theater_id: shubert.id,

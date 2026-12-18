@@ -38,7 +38,7 @@ export type ProductionSummary = {
   start_date: string | null;
   end_date: string | null;
   language: string;
-  company: Company | null;
+  companies: Company[];
   theater: Theater | null;
   rating: RatingSummary;
 };
@@ -112,6 +112,26 @@ export const REGION_COUNTRIES: Record<Exclude<Region, "intl">, readonly string[]
   mx: ["mx", "mex", "méxico", "mexico"],
   us: ["us", "usa", "united states", "estados unidos", "ee. uu.", "ee.uu."],
 };
+
+/** Countries offered by the admin country filter; `aliases` are all known spellings (lowercase). */
+export const FILTER_COUNTRIES = {
+  mx: REGION_COUNTRIES.mx,
+  us: REGION_COUNTRIES.us,
+  uk: ["gb", "uk", "united kingdom", "reino unido", "inglaterra", "england", "great britain"],
+} as const;
+export type FilterCountry = keyof typeof FILTER_COUNTRIES;
+/** Name stored for each country when it is picked from a list (matches the theaters seed). */
+export const CANONICAL_COUNTRY: Record<FilterCountry, string> = {
+  mx: "México",
+  us: "USA",
+  uk: "United Kingdom",
+};
+/** The listed country that a stored spelling ("MX", "mexico", "Reino Unido"...) refers to, if any. */
+export function filterCountryOf(value: string): FilterCountry | null {
+  const v = value.trim().toLowerCase();
+  return FILTER_COUNTRY_KEYS.find((k) => (FILTER_COUNTRIES[k] as readonly string[]).includes(v)) ?? null;
+}
+export const FILTER_COUNTRY_KEYS = Object.keys(FILTER_COUNTRIES) as FilterCountry[];
 
 /** Maps a production/play country to the region tag used by RegionTag. */
 export function regionOf(country: string): Region {

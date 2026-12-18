@@ -38,6 +38,11 @@ export type Company = Prisma.CompanyModel
  */
 export type Production = Prisma.ProductionModel
 /**
+ * Model ProductionCompany
+ * 
+ */
+export type ProductionCompany = Prisma.ProductionCompanyModel
+/**
  * Model Person
  * 
  */
@@ -167,3 +172,8 @@ export type DynamicCompletion = Prisma.DynamicCompletionModel
  * A user following a theater company (Requirement 6.4: active-season count).
  */
 export type CompanyFollow = Prisma.CompanyFollowModel
+/**
+ * Model CompanyMember
+ * 
+ */
+export type CompanyMember = Prisma.CompanyMemberModel

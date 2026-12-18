@@ -164,7 +164,7 @@ export async function getRecommendations(
       where: { user_sub: user.cognito_sub },
       select: {
         production_id: true,
-        production: { select: { play_id: true, company_id: true } },
+        production: { select: { play_id: true, companies: { select: { company_id: true } } } },
       },
     }),
     prisma.review.findMany({
@@ -176,7 +176,12 @@ export async function getRecommendations(
       select: {
         overall_score: true,
         production: {
-          select: { id: true, play_id: true, company_id: true, play: { select: { genre: true } } },
+          select: {
+            id: true,
+            play_id: true,
+            companies: { select: { company_id: true } },
+            play: { select: { genre: true } },
+          },
         },
       },
     }),
@@ -211,7 +216,7 @@ export async function getRecommendations(
       select: {
         id: true,
         play_id: true,
-        company_id: true,
+        companies: { select: { company_id: true } },
         city: true,
         country: true,
         play: { select: { title_es: true, title_en: true, genre: true } },
@@ -244,7 +249,7 @@ export async function getRecommendations(
     id: p.id,
     play_id: p.play_id,
     genre: p.play.genre,
-    company_id: p.company_id,
+    company_ids: p.companies.map((l) => l.company_id),
     region: regionOf(p.country),
     popularity: popularity.get(p.id) ?? 0,
   }));
@@ -271,9 +276,7 @@ export async function getRecommendations(
     const taste: TasteProfile = {
       genreWeights,
       companyIds: new Set(
-        [...diary.map((d) => d.production.company_id), ...ratings.map((r) => r.production.company_id)].filter(
-          (id): id is number => id !== null,
-        ),
+        [...diary, ...ratings].flatMap((e) => e.production.companies.map((l) => l.company_id)),
       ),
       region,
       seenProductionIds,

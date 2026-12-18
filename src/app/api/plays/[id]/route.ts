@@ -6,6 +6,7 @@
 import { authErrorResponse, requireRole } from "@/lib/auth";
 import { HttpError, errorResponse, parseId, readJsonObject } from "@/lib/api";
 import { validatePlay } from "@/lib/catalog-validation";
+import { companiesInclude, flattenCompanies } from "@/lib/production-companies";
 import { prisma } from "@/lib/prisma";
 import { getPlayRatings, getProductionRating } from "@/lib/ratings";
 
@@ -18,7 +19,7 @@ export async function GET(_request: Request, ctx: { params: Promise<{ id: string
         productions: {
           where: { approval_status: "approved" },
           orderBy: [{ start_date: "desc" }, { id: "desc" }],
-          include: { company: true, theater: true },
+          include: { ...companiesInclude, theater: true },
         },
       },
     });
@@ -33,7 +34,7 @@ export async function GET(_request: Request, ctx: { params: Promise<{ id: string
       ...play,
       rating,
       productions: play.productions.map(({ created_by_sub: _owner, ...p }, i) => ({
-        ...p,
+        ...flattenCompanies(p),
         rating: productionRatings[i],
       })),
     });

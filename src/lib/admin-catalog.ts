@@ -12,7 +12,9 @@ import {
   validateProduction,
   validateTheater,
 } from "@/lib/catalog-validation";
+import { FILTER_COUNTRIES, FILTER_COUNTRY_KEYS, type FilterCountry } from "@/lib/catalog";
 import { assertReferencesExist } from "@/lib/production-access";
+import { createCompanyLinks, flattenCompanies, replaceCompanyLinks } from "@/lib/production-companies";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "../../generated/prisma/client";
 
@@ -26,9 +28,32 @@ export function parseEntity(value: string): CatalogEntity {
   return value as CatalogEntity;
 }
 
-export type ListOptions = { q?: string; status?: string; page: number; pageSize: number };
+/** Country filter: matches any known spelling of the chosen country (e.g. "mexico" = "México"). */
+function countryWhere(country: string) {
+  if (!(FILTER_COUNTRY_KEYS as string[]).includes(country)) {
+    throw new HttpError(400, `"country" must be one of: ${FILTER_COUNTRY_KEYS.join(", ")}.`);
+  }
+  return {
+    OR: FILTER_COUNTRIES[country as FilterCountry].map((c) => ({
+      country: { equals: c, mode: "insensitive" as const },
+    })),
+  };
+}
 
-export async function listEntity(entity: CatalogEntity, { q, status, page, pageSize }: ListOptions) {
+export type ListOptions = {
+  q?: string;
+  status?: string;
+  /** Theaters and companies. `country` is one of mx | us | uk; `city` is a case-insensitive "contains" (companies match `base_city`). */
+  country?: string;
+  city?: string;
+  page: number;
+  pageSize: number;
+};
+
+export async function listEntity(
+  entity: CatalogEntity,
+  { q, status, country, city, page, pageSize }: ListOptions,
+) {
   const skip = (page - 1) * pageSize;
   const take = pageSize;
   const contains = (field: string) => ({ [field]: { contains: q, mode: "insensitive" as const } });
@@ -68,20 +93,24 @@ export async function listEntity(entity: CatalogEntity, { q, status, page, pageS
           take,
           include: {
             play: { select: { title_es: true, title_en: true } },
-            company: { select: { name: true } },
+            companies: { select: { company: { select: { id: true, name: true } } } },
             theater: { select: { name: true } },
           },
         }),
       ]);
       // created_by_sub is internal; expose only whether a producer submitted it.
       const data = rows.map(({ created_by_sub, ...p }) => ({
-        ...p,
+        ...flattenCompanies(p),
         submitted_by_producer: created_by_sub !== null,
       }));
       return { data, total };
     }
     case "theaters": {
-      const where: Prisma.TheaterWhereInput = q ? { OR: [contains("name"), contains("city")] } : {};
+      const and: Prisma.TheaterWhereInput[] = [];
+      if (q) and.push({ OR: [contains("name"), contains("city")] });
+      if (country) and.push(countryWhere(country));
+      if (city) and.push({ city: { contains: city, mode: "insensitive" } });
+      const where: Prisma.TheaterWhereInput = { AND: and };
       const [total, data] = await Promise.all([
         prisma.theater.count({ where }),
         prisma.theater.findMany({
@@ -95,7 +124,11 @@ export async function listEntity(entity: CatalogEntity, { q, status, page, pageS
       return { data, total };
     }
     case "companies": {
-      const where: Prisma.CompanyWhereInput = q ? contains("name") : {};
+      const and: Prisma.CompanyWhereInput[] = [];
+      if (q) and.push(contains("name"));
+      if (country) and.push(countryWhere(country));
+      if (city) and.push({ base_city: { contains: city, mode: "insensitive" } });
+      const where: Prisma.CompanyWhereInput = { AND: and };
       const [total, data] = await Promise.all([
         prisma.company.count({ where }),
         prisma.company.findMany({ where, orderBy: { id: "desc" }, skip, take }),
@@ -130,7 +163,7 @@ export async function createEntity(
           country: data.country!,
           city: data.city!,
           language: data.language!,
-          company_id: data.company_id,
+          companies: createCompanyLinks(data.company_ids),
           theater_id: data.theater_id,
           start_date: data.start_date,
           end_date: data.end_date,
@@ -176,9 +209,13 @@ export async function updateEntity(
         throw new HttpError(400, `"end_date" cannot be before "start_date".`);
       }
       await assertReferencesExist(data);
+      const { company_ids, ...fields } = data;
       return prisma.production.update({
         where: { id },
-        data: definedOnly({ ...data, approval_status }),
+        data: {
+          ...definedOnly({ ...fields, approval_status }),
+          companies: replaceCompanyLinks(company_ids),
+        },
       });
     }
     case "theaters": {

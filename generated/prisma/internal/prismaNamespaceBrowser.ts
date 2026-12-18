@@ -55,6 +55,7 @@ export const ModelName = {
   Theater: 'Theater',
   Company: 'Company',
   Production: 'Production',
+  ProductionCompany: 'ProductionCompany',
   Person: 'Person',
   ProductionPerson: 'ProductionPerson',
   User: 'User',
@@ -80,7 +81,8 @@ export const ModelName = {
   ArtistRecognition: 'ArtistRecognition',
   EngagementDynamic: 'EngagementDynamic',
   DynamicCompletion: 'DynamicCompletion',
-  CompanyFollow: 'CompanyFollow'
+  CompanyFollow: 'CompanyFollow',
+  CompanyMember: 'CompanyMember'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -131,7 +133,9 @@ export const CompanyScalarFieldEnum = {
   id: 'id',
   name: 'name',
   country: 'country',
-  verified: 'verified'
+  verified: 'verified',
+  focus: 'focus',
+  base_city: 'base_city'
 } as const
 
 export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum]
@@ -140,7 +144,6 @@ export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeo
 export const ProductionScalarFieldEnum = {
   id: 'id',
   play_id: 'play_id',
-  company_id: 'company_id',
   country: 'country',
   city: 'city',
   theater_id: 'theater_id',
@@ -154,6 +157,14 @@ export const ProductionScalarFieldEnum = {
 } as const
 
 export type ProductionScalarFieldEnum = (typeof ProductionScalarFieldEnum)[keyof typeof ProductionScalarFieldEnum]
+
+
+export const ProductionCompanyScalarFieldEnum = {
+  production_id: 'production_id',
+  company_id: 'company_id'
+} as const
+
+export type ProductionCompanyScalarFieldEnum = (typeof ProductionCompanyScalarFieldEnum)[keyof typeof ProductionCompanyScalarFieldEnum]
 
 
 export const PersonScalarFieldEnum = {
@@ -461,6 +472,15 @@ export const CompanyFollowScalarFieldEnum = {
 } as const
 
 export type CompanyFollowScalarFieldEnum = (typeof CompanyFollowScalarFieldEnum)[keyof typeof CompanyFollowScalarFieldEnum]
+
+
+export const CompanyMemberScalarFieldEnum = {
+  user_id: 'user_id',
+  company_id: 'company_id',
+  created_at: 'created_at'
+} as const
+
+export type CompanyMemberScalarFieldEnum = (typeof CompanyMemberScalarFieldEnum)[keyof typeof CompanyMemberScalarFieldEnum]
 
 
 export const SortOrder = {

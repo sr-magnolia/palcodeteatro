@@ -46,7 +46,7 @@ export function validatePlay(body: Record<string, unknown>, partial: boolean) {
 
 const PRODUCTION_FIELDS = [
   "play_id",
-  "company_id",
+  "company_ids",
   "country",
   "city",
   "theater_id",
@@ -58,6 +58,25 @@ const PRODUCTION_FIELDS = [
 
 export const APPROVAL_STATUSES = ["pending", "approved", "rejected"] as const;
 export type ApprovalStatusValue = (typeof APPROVAL_STATUSES)[number];
+
+const MAX_COMPANIES_PER_PRODUCTION = 10;
+
+/** Optional array of distinct positive integer ids. */
+function idList(body: Record<string, unknown>, key: string): number[] | undefined {
+  const v = body[key];
+  if (v === undefined) return undefined;
+  if (
+    !Array.isArray(v) ||
+    v.length > MAX_COMPANIES_PER_PRODUCTION ||
+    !v.every((n) => Number.isInteger(n) && n >= 1 && n <= 2_147_483_647)
+  ) {
+    throw new HttpError(
+      400,
+      `"${key}" must be an array of up to ${MAX_COMPANIES_PER_PRODUCTION} positive integer ids.`,
+    );
+  }
+  return [...new Set(v as number[])];
+}
 
 export function validateProduction(body: Record<string, unknown>, partial: boolean) {
   rejectUnknownKeys(body, PRODUCTION_FIELDS);
@@ -84,7 +103,7 @@ export function validateProduction(body: Record<string, unknown>, partial: boole
 
   const data = definedOnly({
     play_id: int(body, "play_id", { required: req, min: 1, max: 2_147_483_647 }) as number | undefined,
-    company_id: int(body, "company_id", { min: 1, max: 2_147_483_647, nullable: true }),
+    company_ids: idList(body, "company_ids"),
     theater_id: int(body, "theater_id", { min: 1, max: 2_147_483_647, nullable: true }),
     country: str(body, "country", { required: req, max: 80 }) as string | undefined,
     city: str(body, "city", { required: req, max: 120 }) as string | undefined,
@@ -130,12 +149,14 @@ export function validateTheater(body: Record<string, unknown>, partial: boolean)
 }
 
 export function validateCompany(body: Record<string, unknown>, partial: boolean) {
-  rejectUnknownKeys(body, ["name", "country", "verified"]);
+  rejectUnknownKeys(body, ["name", "country", "verified", "focus", "base_city"]);
   const req = !partial;
   const data = definedOnly({
     name: str(body, "name", { required: req, max: 200 }) as string | undefined,
     country: str(body, "country", { required: req, max: 80 }) as string | undefined,
     verified: bool(body, "verified"),
+    focus: str(body, "focus", { max: 200, nullable: true }) as string | null | undefined,
+    base_city: str(body, "base_city", { max: 120, nullable: true }) as string | null | undefined,
   });
   requireSomething(data, partial);
   return data;

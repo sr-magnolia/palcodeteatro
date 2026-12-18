@@ -56,10 +56,13 @@ model Company {
   name     String
   country  String
   verified Boolean @default(false)
+  focus     String?
+  base_city String?
 
-  productions Production[]
+  production_links ProductionCompany[]
   dynamics    EngagementDynamic[]
   followers   CompanyFollow[]
+  members     CompanyMember[]
 
   @@map("companies")
 }
@@ -67,7 +70,6 @@ model Company {
 model Production {
   id         Int       @id @default(autoincrement())
   play_id    Int
-  company_id Int?
   country    String
   city       String
   theater_id Int?
@@ -84,7 +86,7 @@ model Production {
   photo_key String?
 
   play                   Play                   @relation(fields: [play_id], references: [id])
-  company                Company?               @relation(fields: [company_id], references: [id])
+  companies              ProductionCompany[]
   theater                Theater?               @relation(fields: [theater_id], references: [id])
   persons                ProductionPerson[]
   diary_entries          DiaryEntry[]
@@ -98,6 +100,19 @@ model Production {
   dynamics               EngagementDynamic[]
 
   @@map("productions")
+}
+
+// A production can be made by several companies (co-productions).
+model ProductionCompany {
+  production_id Int
+  company_id    Int
+
+  production Production @relation(fields: [production_id], references: [id], onDelete: Cascade)
+  company    Company    @relation(fields: [company_id], references: [id], onDelete: Cascade)
+
+  @@id([production_id, company_id])
+  @@index([company_id])
+  @@map("production_companies")
 }
 
 model Person {
@@ -196,6 +211,7 @@ model User {
   following              Follow[]               @relation("Follower")
   followers              Follow[]               @relation("Followee")
   followed_companies     CompanyFollow[]
+  company_memberships    CompanyMember[]
   lists                  List[]
   daily_answers          DailyAnswer[]
   daily_questions        DailyQuestion[]
@@ -617,4 +633,19 @@ model CompanyFollow {
   @@id([user_id, company_id])
   @@index([company_id])
   @@map("company_follows")
+}
+
+// A producer belongs to a company when a row exists here (assigned by an admin).
+// Only members can update their company's data.
+model CompanyMember {
+  user_id    Int
+  company_id Int
+  created_at DateTime @default(now())
+
+  user    User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [company_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, company_id])
+  @@index([company_id])
+  @@map("company_members")
 }
