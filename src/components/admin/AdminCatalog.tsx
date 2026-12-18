@@ -49,7 +49,7 @@ const FIELDS: Record<Entity, Field[]> = {
   theaters: [
     { key: "name", type: "text", required: true },
     { key: "city", type: "text", required: true },
-    { key: "country", type: "text", required: true },
+    { key: "country", type: "country", required: true },
     { key: "is_alternative_venue", type: "checkbox" },
   ],
   companies: [
