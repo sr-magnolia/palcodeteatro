@@ -113,6 +113,15 @@ export const REGION_COUNTRIES: Record<Exclude<Region, "intl">, readonly string[]
   us: ["us", "usa", "united states", "estados unidos", "ee. uu.", "ee.uu."],
 };
 
+/** Countries offered by the admin country filter; `aliases` are all known spellings (lowercase). */
+export const FILTER_COUNTRIES = {
+  mx: REGION_COUNTRIES.mx,
+  us: REGION_COUNTRIES.us,
+  uk: ["gb", "uk", "united kingdom", "reino unido", "inglaterra", "england", "great britain"],
+} as const;
+export type FilterCountry = keyof typeof FILTER_COUNTRIES;
+export const FILTER_COUNTRY_KEYS = Object.keys(FILTER_COUNTRIES) as FilterCountry[];
+
 /** Maps a production/play country to the region tag used by RegionTag. */
 export function regionOf(country: string): Region {
   const c = country.trim().toLowerCase();

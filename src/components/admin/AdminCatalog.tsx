@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { Pagination } from "@/components/ui/Pagination";
 import { Link } from "@/i18n/navigation";
 import { authFetch, getIdToken } from "@/lib/client-auth";
+import { FILTER_COUNTRY_KEYS } from "@/lib/catalog";
 import { totalPagesFor } from "@/lib/pagination";
 
 const PAGE_SIZES = [10, 20, 50] as const;
@@ -140,7 +141,7 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
     const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
     if (q.trim()) params.set("q", q.trim());
     if (entity === "productions" && status) params.set("status", status);
-    if (entity === "theaters") {
+    if (entity === "theaters" || entity === "companies") {
       if (country.trim()) params.set("country", country.trim());
       if (city.trim()) params.set("city", city.trim());
     }
@@ -410,19 +411,24 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
           aria-label={t("search")}
           className={`${inputClass} max-w-xs`}
         />
-        {entity === "theaters" && (
+        {(entity === "theaters" || entity === "companies") && (
           <>
-            <input
-              type="search"
+            <select
               value={country}
               onChange={(e) => {
                 setCountry(e.target.value);
                 setPage(1);
               }}
-              placeholder={t("filterCountry")}
               aria-label={t("filterCountry")}
               className={`${inputClass} max-w-[12rem]`}
-            />
+            >
+              <option value="">{t("allCountries")}</option>
+              {FILTER_COUNTRY_KEYS.map((k) => (
+                <option key={k} value={k}>
+                  {t(`country_${k}` as Parameters<typeof t>[0])}
+                </option>
+              ))}
+            </select>
             <input
               type="search"
               value={city}

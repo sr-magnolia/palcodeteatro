@@ -12,6 +12,7 @@ import {
   validateProduction,
   validateTheater,
 } from "@/lib/catalog-validation";
+import { FILTER_COUNTRIES, FILTER_COUNTRY_KEYS, type FilterCountry } from "@/lib/catalog";
 import { assertReferencesExist } from "@/lib/production-access";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "../../generated/prisma/client";
@@ -26,10 +27,22 @@ export function parseEntity(value: string): CatalogEntity {
   return value as CatalogEntity;
 }
 
+/** Country filter: matches any known spelling of the chosen country (e.g. "mexico" = "México"). */
+function countryWhere(country: string) {
+  if (!(FILTER_COUNTRY_KEYS as string[]).includes(country)) {
+    throw new HttpError(400, `"country" must be one of: ${FILTER_COUNTRY_KEYS.join(", ")}.`);
+  }
+  return {
+    OR: FILTER_COUNTRIES[country as FilterCountry].map((c) => ({
+      country: { equals: c, mode: "insensitive" as const },
+    })),
+  };
+}
+
 export type ListOptions = {
   q?: string;
   status?: string;
-  /** Theaters only: case-insensitive "contains" filters. */
+  /** Theaters and companies. `country` is one of mx | us | uk; `city` is a case-insensitive "contains" (companies match `base_city`). */
   country?: string;
   city?: string;
   page: number;
@@ -94,7 +107,7 @@ export async function listEntity(
     case "theaters": {
       const and: Prisma.TheaterWhereInput[] = [];
       if (q) and.push({ OR: [contains("name"), contains("city")] });
-      if (country) and.push({ country: { contains: country, mode: "insensitive" } });
+      if (country) and.push(countryWhere(country));
       if (city) and.push({ city: { contains: city, mode: "insensitive" } });
       const where: Prisma.TheaterWhereInput = { AND: and };
       const [total, data] = await Promise.all([
@@ -110,7 +123,11 @@ export async function listEntity(
       return { data, total };
     }
     case "companies": {
-      const where: Prisma.CompanyWhereInput = q ? contains("name") : {};
+      const and: Prisma.CompanyWhereInput[] = [];
+      if (q) and.push(contains("name"));
+      if (country) and.push(countryWhere(country));
+      if (city) and.push({ base_city: { contains: city, mode: "insensitive" } });
+      const where: Prisma.CompanyWhereInput = { AND: and };
       const [total, data] = await Promise.all([
         prisma.company.count({ where }),
         prisma.company.findMany({ where, orderBy: { id: "desc" }, skip, take }),
