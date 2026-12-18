@@ -8,7 +8,7 @@ import { CompanyTagInput, type CompanyTag } from "@/components/producer/CompanyT
 import { Pagination } from "@/components/ui/Pagination";
 import { Link } from "@/i18n/navigation";
 import { authFetch, getIdToken } from "@/lib/client-auth";
-import { FILTER_COUNTRY_KEYS } from "@/lib/catalog";
+import { CANONICAL_COUNTRY, FILTER_COUNTRY_KEYS, filterCountryOf } from "@/lib/catalog";
 import { totalPagesFor } from "@/lib/pagination";
 
 const PAGE_SIZES = [10, 20, 50] as const;
@@ -19,7 +19,7 @@ const ENTITIES: Entity[] = ["plays", "productions", "theaters", "companies", "pe
 type Row = Record<string, unknown> & { id: number };
 type Field = {
   key: string;
-  type: "text" | "textarea" | "number" | "checkbox" | "date" | "select" | "ref" | "multiref";
+  type: "text" | "textarea" | "number" | "checkbox" | "date" | "select" | "ref" | "multiref" | "country";
   required?: boolean;
   options?: string[];
   ref?: Entity;
@@ -39,7 +39,7 @@ const FIELDS: Record<Entity, Field[]> = {
     { key: "play_id", type: "ref", ref: "plays", required: true },
     { key: "company_ids", type: "multiref", ref: "companies" },
     { key: "theater_id", type: "ref", ref: "theaters" },
-    { key: "country", type: "text", required: true },
+    { key: "country", type: "country", required: true },
     { key: "city", type: "text", required: true },
     { key: "language", type: "text", required: true },
     { key: "start_date", type: "date" },
@@ -88,6 +88,9 @@ function rowToForm(entity: Entity, row: Row): FormValues {
     else if (f.type === "multiref") {
       // The API returns the linked companies as { id, name }.
       values[f.key] = ((row.companies ?? []) as CompanyTag[]).map(({ id, name }) => ({ id, name }));
+    } else if (f.type === "country") {
+      const key = typeof v === "string" ? filterCountryOf(v) : null;
+      values[f.key] = key ? CANONICAL_COUNTRY[key] : v === null || v === undefined ? "" : String(v);
     } else if (f.type === "date") values[f.key] = typeof v === "string" ? v.slice(0, 10) : "";
     else values[f.key] = v === null || v === undefined ? "" : String(v);
   }
@@ -139,6 +142,7 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
   // Rows of a previous tab must not render under the new tab while it loads.
   const rows = loaded.entity === entity ? loaded.rows : [];
   const [refs, setRefs] = useState<Refs>({});
+  const [theaterOptions, setTheaterOptions] = useState<Row[]>([]);
   const [form, setForm] = useState<FormValues>(emptyForm(initialEntity));
   const [editingId, setEditingId] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
@@ -174,7 +178,7 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
   // Reference lists (plays, companies, theaters) for the production form.
   const loadRefs = useCallback(async () => {
     const next: Refs = {};
-    for (const ref of ["plays", "companies", "theaters"] as Entity[]) {
+    for (const ref of ["plays"] as Entity[]) {
       const res = await authFetch(`/api/admin/catalog/${ref}?pageSize=100`);
       if (res.ok) next[ref] = ((await res.json()) as { data: Row[] }).data;
     }
@@ -188,6 +192,34 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
   useEffect(() => {
     if (access === "ok" && entity === "productions") void loadRefs();
   }, [access, entity, loadRefs]);
+
+  // Theaters of the production's country, so the theater list only offers where it can play.
+  const productionCountryKey =
+    entity === "productions" ? filterCountryOf(String(form.country ?? "")) : null;
+  useEffect(() => {
+    if (access !== "ok" || !productionCountryKey) {
+      setTheaterOptions([]);
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      const all: Row[] = [];
+      for (let p = 1; p <= 20; p++) {
+        const res = await authFetch(
+          `/api/admin/catalog/theaters?country=${productionCountryKey}&pageSize=100&page=${p}`,
+        );
+        if (!res.ok) break;
+        const json = (await res.json()) as { data: Row[]; total: number };
+        all.push(...json.data);
+        if (all.length >= json.total || json.data.length === 0) break;
+      }
+      all.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      if (!cancelled) setTheaterOptions(all);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [access, productionCountryKey]);
 
   function selectEntity(next: Entity) {
     setEntity(next);
@@ -308,6 +340,47 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
           onChange={(e) => set(e.target.value)}
           className={`${inputClass} h-auto py-2`}
         />
+      );
+    } else if (f.type === "country") {
+      const current = String(value);
+      const listed = filterCountryOf(current) !== null;
+      control = (
+        <select
+          id={id}
+          value={current}
+          required={f.required}
+          onChange={(e) =>
+            // A theater belongs to one country, so changing the country clears it.
+            setForm((prev) => ({ ...prev, country: e.target.value, theater_id: "" }))
+          }
+          className={inputClass}
+        >
+          <option value="">—</option>
+          {/* A stored spelling outside the list is kept so editing does not lose it. */}
+          {current && !listed && <option value={current}>{current}</option>}
+          {FILTER_COUNTRY_KEYS.map((k) => (
+            <option key={k} value={CANONICAL_COUNTRY[k]}>
+              {t(`country_${k}` as Parameters<typeof t>[0])}
+            </option>
+          ))}
+        </select>
+      );
+    } else if (f.key === "theater_id") {
+      control = (
+        <select
+          id={id}
+          value={String(value)}
+          disabled={!productionCountryKey}
+          onChange={(e) => set(e.target.value)}
+          className={inputClass}
+        >
+          <option value="">{productionCountryKey ? "—" : t("chooseCountryFirst")}</option>
+          {theaterOptions.map((r) => (
+            <option key={r.id} value={String(r.id)}>
+              {String(r.name)} · {String(r.city)}
+            </option>
+          ))}
+        </select>
       );
     } else if (f.type === "select" || f.type === "ref") {
       const options =

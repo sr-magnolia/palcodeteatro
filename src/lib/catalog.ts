@@ -120,6 +120,17 @@ export const FILTER_COUNTRIES = {
   uk: ["gb", "uk", "united kingdom", "reino unido", "inglaterra", "england", "great britain"],
 } as const;
 export type FilterCountry = keyof typeof FILTER_COUNTRIES;
+/** Name stored for each country when it is picked from a list (matches the theaters seed). */
+export const CANONICAL_COUNTRY: Record<FilterCountry, string> = {
+  mx: "México",
+  us: "USA",
+  uk: "United Kingdom",
+};
+/** The listed country that a stored spelling ("MX", "mexico", "Reino Unido"...) refers to, if any. */
+export function filterCountryOf(value: string): FilterCountry | null {
+  const v = value.trim().toLowerCase();
+  return FILTER_COUNTRY_KEYS.find((k) => (FILTER_COUNTRIES[k] as readonly string[]).includes(v)) ?? null;
+}
 export const FILTER_COUNTRY_KEYS = Object.keys(FILTER_COUNTRIES) as FilterCountry[];
 
 /** Maps a production/play country to the region tag used by RegionTag. */
