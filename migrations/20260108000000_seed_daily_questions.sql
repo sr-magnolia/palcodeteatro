@@ -1,6 +1,6 @@
 -- Seed: 100 daily questions (50 es, 50 en). Trivia rows have correct_answer; opinion rows have NULL.
 -- `play_date` from the source sheet maps to `date_creation` (renamed in earlier migrations).
--- `id` is omitted so the table sequence assigns it. created_by = users.id 1 if that user exists, otherwise NULL (avoids FK failure on fresh DBs).
+-- `id` is omitted so the table sequence assigns it. created_by = users.id 1 when that user exists, otherwise NULL (the FK would fail on a fresh database).
 INSERT INTO "daily_questions" ("date_creation", "options", "correct_answer", "language", "question", "created_by") VALUES
 ('2026-12-17', $j$[{"key":"a","label":"Arcelia Ramírez"},{"key":"b","label":"Regina Blandón"},{"key":"c","label":"Fernanda Castillo"}]$j$::jsonb, 'b', 'es', '¿Qué actriz protagonizó el exitoso monólogo Prima Facie, ganador a Mejor Obra en los Premios del Público Cartelera de Teatro 2026?', (SELECT "id" FROM "users" WHERE "id" = 1)),
 ('2026-12-17', $j$[{"key":"a","label":"La niña, la barca y el canario"},{"key":"b","label":"La cumbia del pantano"},{"key":"c","label":"El mar es un pixel"}]$j$::jsonb, 'a', 'es', '¿Qué obra de la dramaturga Maribel Carrasco ganó el Premio del Público Cartelera de Teatro 2026 a Mejor Dramaturgia?', (SELECT "id" FROM "users" WHERE "id" = 1)),
