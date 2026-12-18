@@ -111,8 +111,10 @@ export default async function PlayPage({
                       <p className="mt-1 text-sm text-gray-400">
                         {formatRunDates(p.start_date, p.end_date, locale, tr)}
                       </p>
-                      {p.company && (
-                        <p className="mt-1 text-sm text-gray-500">{p.company.name}</p>
+                      {p.companies.length > 0 && (
+                        <p className="mt-1 text-sm text-gray-500">
+                          {p.companies.map((c) => c.name).join(", ")}
+                        </p>
                       )}
                     </Card>
                   </Link>

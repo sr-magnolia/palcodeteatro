@@ -5,8 +5,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { authFetch, getIdToken } from "@/lib/client-auth";
 
-/** Follow / unfollow a company. Hidden for anonymous visitors. */
-export function FollowCompanyButton({ companyId }: { companyId: number }) {
+/**
+ * Follow / unfollow a company. Hidden for anonymous visitors. `name` labels the
+ * button when a page shows several companies (co-productions).
+ */
+export function FollowCompanyButton({ companyId, name }: { companyId: number; name?: string }) {
   const t = useTranslations("season");
   const [following, setFollowing] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
@@ -51,6 +54,7 @@ export function FollowCompanyButton({ companyId }: { companyId: number }) {
     <div className="flex flex-col items-start gap-1">
       <Button variant={following ? "secondary" : "primary"} size="sm" loading={busy} onClick={toggle}>
         {following ? t("unfollow") : t("follow")}
+        {name ? ` · ${name}` : ""}
       </Button>
       {error && (
         <p role="alert" className="text-xs text-red-400">

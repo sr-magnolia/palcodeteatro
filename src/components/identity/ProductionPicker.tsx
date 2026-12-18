@@ -143,7 +143,7 @@ export function ProductionPicker({
                   onClick={() => void chooseProduction(p.id)}
                 >
                   {p.city}, {p.country}
-                  {p.company ? ` · ${p.company.name}` : ""}
+                  {p.companies.length > 0 ? ` · ${p.companies.map((c) => c.name).join(", ")}` : ""}
                 </button>
               </li>
             ))}

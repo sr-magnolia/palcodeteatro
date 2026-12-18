@@ -62,6 +62,11 @@ export type Company = Prisma.CompanyModel
  */
 export type Production = Prisma.ProductionModel
 /**
+ * Model ProductionCompany
+ * 
+ */
+export type ProductionCompany = Prisma.ProductionCompanyModel
+/**
  * Model Person
  * 
  */

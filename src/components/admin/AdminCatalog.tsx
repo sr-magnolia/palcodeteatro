@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { CompanyTagInput, type CompanyTag } from "@/components/producer/CompanyTagInput";
 import { Pagination } from "@/components/ui/Pagination";
 import { Link } from "@/i18n/navigation";
 import { authFetch, getIdToken } from "@/lib/client-auth";
@@ -18,7 +19,7 @@ const ENTITIES: Entity[] = ["plays", "productions", "theaters", "companies", "pe
 type Row = Record<string, unknown> & { id: number };
 type Field = {
   key: string;
-  type: "text" | "textarea" | "number" | "checkbox" | "date" | "select" | "ref";
+  type: "text" | "textarea" | "number" | "checkbox" | "date" | "select" | "ref" | "multiref";
   required?: boolean;
   options?: string[];
   ref?: Entity;
@@ -36,7 +37,7 @@ const FIELDS: Record<Entity, Field[]> = {
   ],
   productions: [
     { key: "play_id", type: "ref", ref: "plays", required: true },
-    { key: "company_id", type: "ref", ref: "companies" },
+    { key: "company_ids", type: "multiref", ref: "companies" },
     { key: "theater_id", type: "ref", ref: "theaters" },
     { key: "country", type: "text", required: true },
     { key: "city", type: "text", required: true },
@@ -64,12 +65,13 @@ const FIELDS: Record<Entity, Field[]> = {
   ],
 };
 
-type FormValues = Record<string, string | boolean>;
+type FormValues = Record<string, string | boolean | CompanyTag[]>;
 
 function emptyForm(entity: Entity): FormValues {
   const values: FormValues = {};
   for (const f of FIELDS[entity]) {
     if (f.type === "checkbox") values[f.key] = false;
+    else if (f.type === "multiref") values[f.key] = [];
     else if (f.key === "approval_status") values[f.key] = "approved";
     else if (f.key === "role") values[f.key] = "actor";
     else if (f.key === "language") values[f.key] = "es";
@@ -83,7 +85,10 @@ function rowToForm(entity: Entity, row: Row): FormValues {
   for (const f of FIELDS[entity]) {
     const v = row[f.key];
     if (f.type === "checkbox") values[f.key] = Boolean(v);
-    else if (f.type === "date") values[f.key] = typeof v === "string" ? v.slice(0, 10) : "";
+    else if (f.type === "multiref") {
+      // The API returns the linked companies as { id, name }.
+      values[f.key] = ((row.companies ?? []) as CompanyTag[]).map(({ id, name }) => ({ id, name }));
+    } else if (f.type === "date") values[f.key] = typeof v === "string" ? v.slice(0, 10) : "";
     else values[f.key] = v === null || v === undefined ? "" : String(v);
   }
   return values;
@@ -94,6 +99,7 @@ function formToBody(entity: Entity, values: FormValues) {
   for (const f of FIELDS[entity]) {
     const v = values[f.key];
     if (f.type === "checkbox") body[f.key] = v === true;
+    else if (f.type === "multiref") body[f.key] = (v as CompanyTag[]).map((c) => c.id);
     else if (v === "" || v === undefined) {
       if (!f.required) body[f.key] = f.key === "approval_status" ? undefined : null;
     } else if (f.type === "number" || f.type === "ref") body[f.key] = Number(v);
@@ -129,7 +135,9 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<number>(PAGE_SIZES[0]);
   const [total, setTotal] = useState(0);
-  const [rows, setRows] = useState<Row[]>([]);
+  const [loaded, setLoaded] = useState<{ entity: Entity; rows: Row[] }>({ entity: initialEntity, rows: [] });
+  // Rows of a previous tab must not render under the new tab while it loads.
+  const rows = loaded.entity === entity ? loaded.rows : [];
   const [refs, setRefs] = useState<Refs>({});
   const [form, setForm] = useState<FormValues>(emptyForm(initialEntity));
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -154,7 +162,7 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
       // The page no longer exists (e.g. after a delete or a new filter): go to the last one.
       const lastPage = totalPagesFor(json.total, pageSize);
       if (page > lastPage) return setPage(lastPage);
-      setRows(json.data);
+      setLoaded({ entity, rows: json.data });
       setTotal(json.total);
       setAccess("ok");
     } catch {
@@ -278,7 +286,7 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
   function renderField(f: Field) {
     const id = `catalog-${f.key}`;
     const value = form[f.key];
-    const set = (v: string | boolean) => setForm((prev) => ({ ...prev, [f.key]: v }));
+    const set = (v: string | boolean | CompanyTag[]) => setForm((prev) => ({ ...prev, [f.key]: v }));
     const label = t(`field_${f.key}` as Parameters<typeof t>[0]);
     if (f.type === "checkbox") {
       return (
@@ -289,7 +297,9 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
       );
     }
     let control;
-    if (f.type === "textarea") {
+    if (f.type === "multiref") {
+      control = <CompanyTagInput id={id} value={value as CompanyTag[]} onChange={set} />;
+    } else if (f.type === "textarea") {
       control = (
         <textarea
           id={id}

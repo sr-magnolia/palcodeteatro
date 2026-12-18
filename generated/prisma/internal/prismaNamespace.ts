@@ -401,6 +401,7 @@ export const ModelName = {
   Theater: 'Theater',
   Company: 'Company',
   Production: 'Production',
+  ProductionCompany: 'ProductionCompany',
   Person: 'Person',
   ProductionPerson: 'ProductionPerson',
   User: 'User',
@@ -443,7 +444,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "play" | "theater" | "company" | "production" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "reviewReport" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition" | "engagementDynamic" | "dynamicCompletion" | "companyFollow" | "companyMember"
+    modelProps: "play" | "theater" | "company" | "production" | "productionCompany" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "reviewReport" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition" | "engagementDynamic" | "dynamicCompletion" | "companyFollow" | "companyMember"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -740,6 +741,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ProductionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ProductionCountAggregateOutputType> | number
+        }
+      }
+    }
+    ProductionCompany: {
+      payload: Prisma.$ProductionCompanyPayload<ExtArgs>
+      fields: Prisma.ProductionCompanyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProductionCompanyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProductionCompanyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload>
+        }
+        findFirst: {
+          args: Prisma.ProductionCompanyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProductionCompanyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload>
+        }
+        findMany: {
+          args: Prisma.ProductionCompanyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload>[]
+        }
+        create: {
+          args: Prisma.ProductionCompanyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload>
+        }
+        createMany: {
+          args: Prisma.ProductionCompanyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProductionCompanyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload>[]
+        }
+        delete: {
+          args: Prisma.ProductionCompanyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload>
+        }
+        update: {
+          args: Prisma.ProductionCompanyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProductionCompanyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProductionCompanyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProductionCompanyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProductionCompanyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductionCompanyPayload>
+        }
+        aggregate: {
+          args: Prisma.ProductionCompanyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProductionCompany>
+        }
+        groupBy: {
+          args: Prisma.ProductionCompanyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductionCompanyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProductionCompanyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductionCompanyCountAggregateOutputType> | number
         }
       }
     }
@@ -2823,7 +2898,6 @@ export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeo
 export const ProductionScalarFieldEnum = {
   id: 'id',
   play_id: 'play_id',
-  company_id: 'company_id',
   country: 'country',
   city: 'city',
   theater_id: 'theater_id',
@@ -2837,6 +2911,14 @@ export const ProductionScalarFieldEnum = {
 } as const
 
 export type ProductionScalarFieldEnum = (typeof ProductionScalarFieldEnum)[keyof typeof ProductionScalarFieldEnum]
+
+
+export const ProductionCompanyScalarFieldEnum = {
+  production_id: 'production_id',
+  company_id: 'company_id'
+} as const
+
+export type ProductionCompanyScalarFieldEnum = (typeof ProductionCompanyScalarFieldEnum)[keyof typeof ProductionCompanyScalarFieldEnum]
 
 
 export const PersonScalarFieldEnum = {
@@ -3614,6 +3696,7 @@ export type GlobalOmitConfig = {
   theater?: Prisma.TheaterOmit
   company?: Prisma.CompanyOmit
   production?: Prisma.ProductionOmit
+  productionCompany?: Prisma.ProductionCompanyOmit
   person?: Prisma.PersonOmit
   productionPerson?: Prisma.ProductionPersonOmit
   user?: Prisma.UserOmit

@@ -115,7 +115,7 @@ export async function getProfile(user: {
         production: {
           select: {
             ...productionSelect,
-            company: { select: { name: true } },
+            companies: { select: { company: { select: { name: true } } } },
             play: { select: { title_es: true, title_en: true, genre: true } },
           },
         },
@@ -205,7 +205,7 @@ export async function getProfile(user: {
           ),
           cities: tally(entries.map((e) => e.seen_city ?? e.theater?.city ?? e.production.city)),
           genres: tally(entries.map((e) => e.production.play.genre)),
-          companies: tally(entries.map((e) => e.production.company?.name)),
+          companies: tally(entries.flatMap((e) => e.production.companies.map((l) => l.company.name))),
         }
       : null,
     progress: { count: entries.length, target: STATS_MIN_ENTRIES },

@@ -38,7 +38,7 @@ export type ProductionSummary = {
   start_date: string | null;
   end_date: string | null;
   language: string;
-  company: Company | null;
+  companies: Company[];
   theater: Theater | null;
   rating: RatingSummary;
 };

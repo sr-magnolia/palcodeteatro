@@ -14,6 +14,7 @@ import {
 } from "@/lib/catalog-validation";
 import { FILTER_COUNTRIES, FILTER_COUNTRY_KEYS, type FilterCountry } from "@/lib/catalog";
 import { assertReferencesExist } from "@/lib/production-access";
+import { createCompanyLinks, flattenCompanies, replaceCompanyLinks } from "@/lib/production-companies";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "../../generated/prisma/client";
 
@@ -92,14 +93,14 @@ export async function listEntity(
           take,
           include: {
             play: { select: { title_es: true, title_en: true } },
-            company: { select: { name: true } },
+            companies: { select: { company: { select: { id: true, name: true } } } },
             theater: { select: { name: true } },
           },
         }),
       ]);
       // created_by_sub is internal; expose only whether a producer submitted it.
       const data = rows.map(({ created_by_sub, ...p }) => ({
-        ...p,
+        ...flattenCompanies(p),
         submitted_by_producer: created_by_sub !== null,
       }));
       return { data, total };
@@ -162,7 +163,7 @@ export async function createEntity(
           country: data.country!,
           city: data.city!,
           language: data.language!,
-          company_id: data.company_id,
+          companies: createCompanyLinks(data.company_ids),
           theater_id: data.theater_id,
           start_date: data.start_date,
           end_date: data.end_date,
@@ -208,9 +209,13 @@ export async function updateEntity(
         throw new HttpError(400, `"end_date" cannot be before "start_date".`);
       }
       await assertReferencesExist(data);
+      const { company_ids, ...fields } = data;
       return prisma.production.update({
         where: { id },
-        data: definedOnly({ ...data, approval_status }),
+        data: {
+          ...definedOnly({ ...fields, approval_status }),
+          companies: replaceCompanyLinks(company_ids),
+        },
       });
     }
     case "theaters": {

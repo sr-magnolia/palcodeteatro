@@ -686,6 +686,22 @@
     "metrics": { "title": "Metrics", "description": "Platform-wide indicators." }
   },
 
+  "companyPicker": {
+    "placeholder": "Search production company…",
+    "noResults": "No results",
+    "create": "Create company “{name}”",
+    "createTitle": "New company “{name}”",
+    "country": "Country",
+    "baseCity": "Base city",
+    "focus": "Focus",
+    "save": "Create and add",
+    "cancel": "Cancel",
+    "remove": "Remove {name}",
+    "duplicate": "A company with that name and country already exists.",
+    "forbidden": "Only admins and verified producers can create companies.",
+    "createError": "Could not create the company.",
+    "searchError": "Could not search companies."
+  },
   "adminCatalog": {
     "title": "Catalog",
     "loginRequired": "Sign in to continue.",
@@ -735,7 +751,7 @@
     "field_synopsis_es": "Synopsis (ES)",
     "field_synopsis_en": "Synopsis (EN)",
     "field_play_id": "Play",
-    "field_company_id": "Company",
+    "field_company_ids": "Production companies (Ctrl/Cmd to select several)",
     "field_theater_id": "Theater",
     "field_country": "Country",
     "field_city": "City",

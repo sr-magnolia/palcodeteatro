@@ -686,6 +686,22 @@
     "metrics": { "title": "Métricas", "description": "Indicadores globales de la plataforma." }
   },
 
+  "companyPicker": {
+    "placeholder": "Buscar compañía productora…",
+    "noResults": "Sin resultados",
+    "create": "Crear compañía «{name}»",
+    "createTitle": "Nueva compañía «{name}»",
+    "country": "País",
+    "baseCity": "Ciudad base",
+    "focus": "Enfoque",
+    "save": "Crear y agregar",
+    "cancel": "Cancelar",
+    "remove": "Quitar {name}",
+    "duplicate": "Ya existe una compañía con ese nombre y país.",
+    "forbidden": "Solo administradores y productores verificados pueden crear compañías.",
+    "createError": "No se pudo crear la compañía.",
+    "searchError": "No se pudo buscar compañías."
+  },
   "adminCatalog": {
     "title": "Catálogo",
     "loginRequired": "Inicia sesión para continuar.",
@@ -735,7 +751,7 @@
     "field_synopsis_es": "Sinopsis (ES)",
     "field_synopsis_en": "Sinopsis (EN)",
     "field_play_id": "Obra",
-    "field_company_id": "Compañía",
+    "field_company_ids": "Compañías productoras (Ctrl/Cmd para elegir varias)",
     "field_theater_id": "Teatro",
     "field_country": "País",
     "field_city": "Ciudad",

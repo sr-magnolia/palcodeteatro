@@ -18,9 +18,9 @@ export async function getSeasonProgress(
     include: {
       company: {
         include: {
-          productions: {
-            where: { approval_status: "approved" },
-            select: { play_id: true, start_date: true, end_date: true },
+          production_links: {
+            where: { production: { approval_status: "approved" } },
+            select: { production: { select: { play_id: true, start_date: true, end_date: true } } },
           },
         },
       },
@@ -28,7 +28,7 @@ export async function getSeasonProgress(
   });
   if (follows.length === 0) return [];
 
-  const seasons = follows.map((f) => seasonPlayIds(f.company.productions, now));
+  const seasons = follows.map((f) => seasonPlayIds(f.company.production_links.map((l) => l.production), now));
   const allPlayIds = [...new Set(seasons.flat())];
   const seen =
     allPlayIds.length === 0

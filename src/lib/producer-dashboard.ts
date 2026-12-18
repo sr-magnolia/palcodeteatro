@@ -20,7 +20,8 @@ export async function requireProductionOwner(request: Request, productionId: num
     where: { id: productionId },
     select: {
       id: true,
-      company_id: true,
+      // Dynamics are tied to one company: the production's first (lowest id) co-producer.
+      companies: { select: { company_id: true }, orderBy: { company_id: "asc" }, take: 1 },
       created_by_sub: true,
       play: { select: { title_es: true, title_en: true } },
     },

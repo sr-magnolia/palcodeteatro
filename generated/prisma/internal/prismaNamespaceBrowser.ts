@@ -55,6 +55,7 @@ export const ModelName = {
   Theater: 'Theater',
   Company: 'Company',
   Production: 'Production',
+  ProductionCompany: 'ProductionCompany',
   Person: 'Person',
   ProductionPerson: 'ProductionPerson',
   User: 'User',
@@ -143,7 +144,6 @@ export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeo
 export const ProductionScalarFieldEnum = {
   id: 'id',
   play_id: 'play_id',
-  company_id: 'company_id',
   country: 'country',
   city: 'city',
   theater_id: 'theater_id',
@@ -157,6 +157,14 @@ export const ProductionScalarFieldEnum = {
 } as const
 
 export type ProductionScalarFieldEnum = (typeof ProductionScalarFieldEnum)[keyof typeof ProductionScalarFieldEnum]
+
+
+export const ProductionCompanyScalarFieldEnum = {
+  production_id: 'production_id',
+  company_id: 'company_id'
+} as const
+
+export type ProductionCompanyScalarFieldEnum = (typeof ProductionCompanyScalarFieldEnum)[keyof typeof ProductionCompanyScalarFieldEnum]
 
 
 export const PersonScalarFieldEnum = {

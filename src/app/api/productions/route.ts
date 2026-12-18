@@ -21,6 +21,7 @@ import { HttpError, errorResponse, readJsonObject } from "@/lib/api";
 import { requireProductionWriter, assertReferencesExist } from "@/lib/production-access";
 import { validateProduction } from "@/lib/catalog-validation";
 import { REGION_COUNTRIES, REGIONS, type Region } from "@/lib/catalog";
+import { companiesInclude, createCompanyLinks, flattenCompanies } from "@/lib/production-companies";
 import { prisma } from "@/lib/prisma";
 import { getProductionRating } from "@/lib/ratings";
 import type { Prisma } from "../../../../generated/prisma/client";
@@ -78,13 +79,13 @@ export async function GET(request: NextRequest) {
         orderBy: [{ start_date: "asc" }, { id: "asc" }],
         skip: (page - 1) * pageSize,
         take: pageSize,
-        include: { play: true, company: true, theater: true },
+        include: { play: true, ...companiesInclude, theater: true },
       }),
     ]);
 
     const data = await Promise.all(
       productions.map(async ({ created_by_sub: _internal, ...production }) => ({
-        ...production,
+        ...flattenCompanies(production),
         rating: await getProductionRating(production.id),
       })),
     );
@@ -111,7 +112,7 @@ export async function POST(request: Request) {
         country: data.country!,
         city: data.city!,
         language: data.language!,
-        company_id: data.company_id,
+        companies: createCompanyLinks(data.company_ids),
         theater_id: data.theater_id,
         start_date: data.start_date,
         end_date: data.end_date,

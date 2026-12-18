@@ -29,21 +29,18 @@ export type AggregateProduction = {
 export type ProductionAvgAggregateOutputType = {
   id: number | null
   play_id: number | null
-  company_id: number | null
   theater_id: number | null
 }
 
 export type ProductionSumAggregateOutputType = {
   id: number | null
   play_id: number | null
-  company_id: number | null
   theater_id: number | null
 }
 
 export type ProductionMinAggregateOutputType = {
   id: number | null
   play_id: number | null
-  company_id: number | null
   country: string | null
   city: string | null
   theater_id: number | null
@@ -59,7 +56,6 @@ export type ProductionMinAggregateOutputType = {
 export type ProductionMaxAggregateOutputType = {
   id: number | null
   play_id: number | null
-  company_id: number | null
   country: string | null
   city: string | null
   theater_id: number | null
@@ -75,7 +71,6 @@ export type ProductionMaxAggregateOutputType = {
 export type ProductionCountAggregateOutputType = {
   id: number
   play_id: number
-  company_id: number
   country: number
   city: number
   theater_id: number
@@ -93,21 +88,18 @@ export type ProductionCountAggregateOutputType = {
 export type ProductionAvgAggregateInputType = {
   id?: true
   play_id?: true
-  company_id?: true
   theater_id?: true
 }
 
 export type ProductionSumAggregateInputType = {
   id?: true
   play_id?: true
-  company_id?: true
   theater_id?: true
 }
 
 export type ProductionMinAggregateInputType = {
   id?: true
   play_id?: true
-  company_id?: true
   country?: true
   city?: true
   theater_id?: true
@@ -123,7 +115,6 @@ export type ProductionMinAggregateInputType = {
 export type ProductionMaxAggregateInputType = {
   id?: true
   play_id?: true
-  company_id?: true
   country?: true
   city?: true
   theater_id?: true
@@ -139,7 +130,6 @@ export type ProductionMaxAggregateInputType = {
 export type ProductionCountAggregateInputType = {
   id?: true
   play_id?: true
-  company_id?: true
   country?: true
   city?: true
   theater_id?: true
@@ -242,7 +232,6 @@ export type ProductionGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type ProductionGroupByOutputType = {
   id: number
   play_id: number
-  company_id: number | null
   country: string
   city: string
   theater_id: number | null
@@ -281,7 +270,6 @@ export type ProductionWhereInput = {
   NOT?: Prisma.ProductionWhereInput | Prisma.ProductionWhereInput[]
   id?: Prisma.IntFilter<"Production"> | number
   play_id?: Prisma.IntFilter<"Production"> | number
-  company_id?: Prisma.IntNullableFilter<"Production"> | number | null
   country?: Prisma.StringFilter<"Production"> | string
   city?: Prisma.StringFilter<"Production"> | string
   theater_id?: Prisma.IntNullableFilter<"Production"> | number | null
@@ -293,7 +281,7 @@ export type ProductionWhereInput = {
   created_by_sub?: Prisma.StringNullableFilter<"Production"> | string | null
   photo_key?: Prisma.StringNullableFilter<"Production"> | string | null
   play?: Prisma.XOR<Prisma.PlayScalarRelationFilter, Prisma.PlayWhereInput>
-  company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
+  companies?: Prisma.ProductionCompanyListRelationFilter
   theater?: Prisma.XOR<Prisma.TheaterNullableScalarRelationFilter, Prisma.TheaterWhereInput> | null
   persons?: Prisma.ProductionPersonListRelationFilter
   diary_entries?: Prisma.DiaryEntryListRelationFilter
@@ -310,7 +298,6 @@ export type ProductionWhereInput = {
 export type ProductionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   play_id?: Prisma.SortOrder
-  company_id?: Prisma.SortOrderInput | Prisma.SortOrder
   country?: Prisma.SortOrder
   city?: Prisma.SortOrder
   theater_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -322,7 +309,7 @@ export type ProductionOrderByWithRelationInput = {
   created_by_sub?: Prisma.SortOrderInput | Prisma.SortOrder
   photo_key?: Prisma.SortOrderInput | Prisma.SortOrder
   play?: Prisma.PlayOrderByWithRelationInput
-  company?: Prisma.CompanyOrderByWithRelationInput
+  companies?: Prisma.ProductionCompanyOrderByRelationAggregateInput
   theater?: Prisma.TheaterOrderByWithRelationInput
   persons?: Prisma.ProductionPersonOrderByRelationAggregateInput
   diary_entries?: Prisma.DiaryEntryOrderByRelationAggregateInput
@@ -342,7 +329,6 @@ export type ProductionWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProductionWhereInput[]
   NOT?: Prisma.ProductionWhereInput | Prisma.ProductionWhereInput[]
   play_id?: Prisma.IntFilter<"Production"> | number
-  company_id?: Prisma.IntNullableFilter<"Production"> | number | null
   country?: Prisma.StringFilter<"Production"> | string
   city?: Prisma.StringFilter<"Production"> | string
   theater_id?: Prisma.IntNullableFilter<"Production"> | number | null
@@ -354,7 +340,7 @@ export type ProductionWhereUniqueInput = Prisma.AtLeast<{
   created_by_sub?: Prisma.StringNullableFilter<"Production"> | string | null
   photo_key?: Prisma.StringNullableFilter<"Production"> | string | null
   play?: Prisma.XOR<Prisma.PlayScalarRelationFilter, Prisma.PlayWhereInput>
-  company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
+  companies?: Prisma.ProductionCompanyListRelationFilter
   theater?: Prisma.XOR<Prisma.TheaterNullableScalarRelationFilter, Prisma.TheaterWhereInput> | null
   persons?: Prisma.ProductionPersonListRelationFilter
   diary_entries?: Prisma.DiaryEntryListRelationFilter
@@ -371,7 +357,6 @@ export type ProductionWhereUniqueInput = Prisma.AtLeast<{
 export type ProductionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   play_id?: Prisma.SortOrder
-  company_id?: Prisma.SortOrderInput | Prisma.SortOrder
   country?: Prisma.SortOrder
   city?: Prisma.SortOrder
   theater_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -395,7 +380,6 @@ export type ProductionScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProductionScalarWhereWithAggregatesInput | Prisma.ProductionScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Production"> | number
   play_id?: Prisma.IntWithAggregatesFilter<"Production"> | number
-  company_id?: Prisma.IntNullableWithAggregatesFilter<"Production"> | number | null
   country?: Prisma.StringWithAggregatesFilter<"Production"> | string
   city?: Prisma.StringWithAggregatesFilter<"Production"> | string
   theater_id?: Prisma.IntNullableWithAggregatesFilter<"Production"> | number | null
@@ -419,7 +403,7 @@ export type ProductionCreateInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
@@ -436,7 +420,6 @@ export type ProductionCreateInput = {
 export type ProductionUncheckedCreateInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -447,6 +430,7 @@ export type ProductionUncheckedCreateInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -470,7 +454,7 @@ export type ProductionUpdateInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
@@ -487,7 +471,6 @@ export type ProductionUpdateInput = {
 export type ProductionUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -498,6 +481,7 @@ export type ProductionUncheckedUpdateInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -513,7 +497,6 @@ export type ProductionUncheckedUpdateInput = {
 export type ProductionCreateManyInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -541,7 +524,6 @@ export type ProductionUpdateManyMutationInput = {
 export type ProductionUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -567,7 +549,6 @@ export type ProductionOrderByRelationAggregateInput = {
 export type ProductionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   play_id?: Prisma.SortOrder
-  company_id?: Prisma.SortOrder
   country?: Prisma.SortOrder
   city?: Prisma.SortOrder
   theater_id?: Prisma.SortOrder
@@ -583,14 +564,12 @@ export type ProductionCountOrderByAggregateInput = {
 export type ProductionAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   play_id?: Prisma.SortOrder
-  company_id?: Prisma.SortOrder
   theater_id?: Prisma.SortOrder
 }
 
 export type ProductionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   play_id?: Prisma.SortOrder
-  company_id?: Prisma.SortOrder
   country?: Prisma.SortOrder
   city?: Prisma.SortOrder
   theater_id?: Prisma.SortOrder
@@ -606,7 +585,6 @@ export type ProductionMaxOrderByAggregateInput = {
 export type ProductionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   play_id?: Prisma.SortOrder
-  company_id?: Prisma.SortOrder
   country?: Prisma.SortOrder
   city?: Prisma.SortOrder
   theater_id?: Prisma.SortOrder
@@ -622,7 +600,6 @@ export type ProductionMinOrderByAggregateInput = {
 export type ProductionSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   play_id?: Prisma.SortOrder
-  company_id?: Prisma.SortOrder
   theater_id?: Prisma.SortOrder
 }
 
@@ -720,54 +697,26 @@ export type ProductionUncheckedUpdateManyWithoutTheaterNestedInput = {
   deleteMany?: Prisma.ProductionScalarWhereInput | Prisma.ProductionScalarWhereInput[]
 }
 
-export type ProductionCreateNestedManyWithoutCompanyInput = {
-  create?: Prisma.XOR<Prisma.ProductionCreateWithoutCompanyInput, Prisma.ProductionUncheckedCreateWithoutCompanyInput> | Prisma.ProductionCreateWithoutCompanyInput[] | Prisma.ProductionUncheckedCreateWithoutCompanyInput[]
-  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCompanyInput | Prisma.ProductionCreateOrConnectWithoutCompanyInput[]
-  createMany?: Prisma.ProductionCreateManyCompanyInputEnvelope
-  connect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
-}
-
-export type ProductionUncheckedCreateNestedManyWithoutCompanyInput = {
-  create?: Prisma.XOR<Prisma.ProductionCreateWithoutCompanyInput, Prisma.ProductionUncheckedCreateWithoutCompanyInput> | Prisma.ProductionCreateWithoutCompanyInput[] | Prisma.ProductionUncheckedCreateWithoutCompanyInput[]
-  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCompanyInput | Prisma.ProductionCreateOrConnectWithoutCompanyInput[]
-  createMany?: Prisma.ProductionCreateManyCompanyInputEnvelope
-  connect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
-}
-
-export type ProductionUpdateManyWithoutCompanyNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductionCreateWithoutCompanyInput, Prisma.ProductionUncheckedCreateWithoutCompanyInput> | Prisma.ProductionCreateWithoutCompanyInput[] | Prisma.ProductionUncheckedCreateWithoutCompanyInput[]
-  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCompanyInput | Prisma.ProductionCreateOrConnectWithoutCompanyInput[]
-  upsert?: Prisma.ProductionUpsertWithWhereUniqueWithoutCompanyInput | Prisma.ProductionUpsertWithWhereUniqueWithoutCompanyInput[]
-  createMany?: Prisma.ProductionCreateManyCompanyInputEnvelope
-  set?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
-  disconnect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
-  delete?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
-  connect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
-  update?: Prisma.ProductionUpdateWithWhereUniqueWithoutCompanyInput | Prisma.ProductionUpdateWithWhereUniqueWithoutCompanyInput[]
-  updateMany?: Prisma.ProductionUpdateManyWithWhereWithoutCompanyInput | Prisma.ProductionUpdateManyWithWhereWithoutCompanyInput[]
-  deleteMany?: Prisma.ProductionScalarWhereInput | Prisma.ProductionScalarWhereInput[]
-}
-
-export type ProductionUncheckedUpdateManyWithoutCompanyNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductionCreateWithoutCompanyInput, Prisma.ProductionUncheckedCreateWithoutCompanyInput> | Prisma.ProductionCreateWithoutCompanyInput[] | Prisma.ProductionUncheckedCreateWithoutCompanyInput[]
-  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCompanyInput | Prisma.ProductionCreateOrConnectWithoutCompanyInput[]
-  upsert?: Prisma.ProductionUpsertWithWhereUniqueWithoutCompanyInput | Prisma.ProductionUpsertWithWhereUniqueWithoutCompanyInput[]
-  createMany?: Prisma.ProductionCreateManyCompanyInputEnvelope
-  set?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
-  disconnect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
-  delete?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
-  connect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
-  update?: Prisma.ProductionUpdateWithWhereUniqueWithoutCompanyInput | Prisma.ProductionUpdateWithWhereUniqueWithoutCompanyInput[]
-  updateMany?: Prisma.ProductionUpdateManyWithWhereWithoutCompanyInput | Prisma.ProductionUpdateManyWithWhereWithoutCompanyInput[]
-  deleteMany?: Prisma.ProductionScalarWhereInput | Prisma.ProductionScalarWhereInput[]
-}
-
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
 export type EnumApprovalStatusFieldUpdateOperationsInput = {
   set?: $Enums.ApprovalStatus
+}
+
+export type ProductionCreateNestedOneWithoutCompaniesInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutCompaniesInput, Prisma.ProductionUncheckedCreateWithoutCompaniesInput>
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCompaniesInput
+  connect?: Prisma.ProductionWhereUniqueInput
+}
+
+export type ProductionUpdateOneRequiredWithoutCompaniesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutCompaniesInput, Prisma.ProductionUncheckedCreateWithoutCompaniesInput>
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCompaniesInput
+  upsert?: Prisma.ProductionUpsertWithoutCompaniesInput
+  connect?: Prisma.ProductionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductionUpdateToOneWithWhereWithoutCompaniesInput, Prisma.ProductionUpdateWithoutCompaniesInput>, Prisma.ProductionUncheckedUpdateWithoutCompaniesInput>
 }
 
 export type ProductionCreateNestedOneWithoutPersonsInput = {
@@ -926,7 +875,7 @@ export type ProductionCreateWithoutPlayInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
@@ -942,7 +891,6 @@ export type ProductionCreateWithoutPlayInput = {
 
 export type ProductionUncheckedCreateWithoutPlayInput = {
   id?: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -953,6 +901,7 @@ export type ProductionUncheckedCreateWithoutPlayInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -997,7 +946,6 @@ export type ProductionScalarWhereInput = {
   NOT?: Prisma.ProductionScalarWhereInput | Prisma.ProductionScalarWhereInput[]
   id?: Prisma.IntFilter<"Production"> | number
   play_id?: Prisma.IntFilter<"Production"> | number
-  company_id?: Prisma.IntNullableFilter<"Production"> | number | null
   country?: Prisma.StringFilter<"Production"> | string
   city?: Prisma.StringFilter<"Production"> | string
   theater_id?: Prisma.IntNullableFilter<"Production"> | number | null
@@ -1021,7 +969,7 @@ export type ProductionCreateWithoutTheaterInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
@@ -1037,7 +985,6 @@ export type ProductionCreateWithoutTheaterInput = {
 export type ProductionUncheckedCreateWithoutTheaterInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   start_date?: Date | string | null
@@ -1047,6 +994,7 @@ export type ProductionUncheckedCreateWithoutTheaterInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -1085,7 +1033,7 @@ export type ProductionUpdateManyWithWhereWithoutTheaterInput = {
   data: Prisma.XOR<Prisma.ProductionUpdateManyMutationInput, Prisma.ProductionUncheckedUpdateManyWithoutTheaterInput>
 }
 
-export type ProductionCreateWithoutCompanyInput = {
+export type ProductionCreateWithoutCompaniesInput = {
   country: string
   city: string
   start_date?: Date | string | null
@@ -1109,7 +1057,7 @@ export type ProductionCreateWithoutCompanyInput = {
   dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
 }
 
-export type ProductionUncheckedCreateWithoutCompanyInput = {
+export type ProductionUncheckedCreateWithoutCompaniesInput = {
   id?: number
   play_id: number
   country: string
@@ -1134,30 +1082,69 @@ export type ProductionUncheckedCreateWithoutCompanyInput = {
   dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
 }
 
-export type ProductionCreateOrConnectWithoutCompanyInput = {
+export type ProductionCreateOrConnectWithoutCompaniesInput = {
   where: Prisma.ProductionWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductionCreateWithoutCompanyInput, Prisma.ProductionUncheckedCreateWithoutCompanyInput>
+  create: Prisma.XOR<Prisma.ProductionCreateWithoutCompaniesInput, Prisma.ProductionUncheckedCreateWithoutCompaniesInput>
 }
 
-export type ProductionCreateManyCompanyInputEnvelope = {
-  data: Prisma.ProductionCreateManyCompanyInput | Prisma.ProductionCreateManyCompanyInput[]
-  skipDuplicates?: boolean
+export type ProductionUpsertWithoutCompaniesInput = {
+  update: Prisma.XOR<Prisma.ProductionUpdateWithoutCompaniesInput, Prisma.ProductionUncheckedUpdateWithoutCompaniesInput>
+  create: Prisma.XOR<Prisma.ProductionCreateWithoutCompaniesInput, Prisma.ProductionUncheckedCreateWithoutCompaniesInput>
+  where?: Prisma.ProductionWhereInput
 }
 
-export type ProductionUpsertWithWhereUniqueWithoutCompanyInput = {
-  where: Prisma.ProductionWhereUniqueInput
-  update: Prisma.XOR<Prisma.ProductionUpdateWithoutCompanyInput, Prisma.ProductionUncheckedUpdateWithoutCompanyInput>
-  create: Prisma.XOR<Prisma.ProductionCreateWithoutCompanyInput, Prisma.ProductionUncheckedCreateWithoutCompanyInput>
+export type ProductionUpdateToOneWithWhereWithoutCompaniesInput = {
+  where?: Prisma.ProductionWhereInput
+  data: Prisma.XOR<Prisma.ProductionUpdateWithoutCompaniesInput, Prisma.ProductionUncheckedUpdateWithoutCompaniesInput>
 }
 
-export type ProductionUpdateWithWhereUniqueWithoutCompanyInput = {
-  where: Prisma.ProductionWhereUniqueInput
-  data: Prisma.XOR<Prisma.ProductionUpdateWithoutCompanyInput, Prisma.ProductionUncheckedUpdateWithoutCompanyInput>
+export type ProductionUpdateWithoutCompaniesInput = {
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
+  theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
+  persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
+  diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
+  dream_role_games?: Prisma.IdentityGameUpdateManyWithoutDream_roleNestedInput
+  thousand_times_games?: Prisma.IdentityGameUpdateManyWithoutThousand_timesNestedInput
+  would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
+  kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
 }
 
-export type ProductionUpdateManyWithWhereWithoutCompanyInput = {
-  where: Prisma.ProductionScalarWhereInput
-  data: Prisma.XOR<Prisma.ProductionUpdateManyMutationInput, Prisma.ProductionUncheckedUpdateManyWithoutCompanyInput>
+export type ProductionUncheckedUpdateWithoutCompaniesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  play_id?: Prisma.IntFieldUpdateOperationsInput | number
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
+  diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
+  dream_role_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutDream_roleNestedInput
+  thousand_times_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutThousand_timesNestedInput
+  would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
+  kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
 }
 
 export type ProductionCreateWithoutPersonsInput = {
@@ -1171,7 +1158,7 @@ export type ProductionCreateWithoutPersonsInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
@@ -1187,7 +1174,6 @@ export type ProductionCreateWithoutPersonsInput = {
 export type ProductionUncheckedCreateWithoutPersonsInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -1198,6 +1184,7 @@ export type ProductionUncheckedCreateWithoutPersonsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
   list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
@@ -1236,7 +1223,7 @@ export type ProductionUpdateWithoutPersonsInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
@@ -1252,7 +1239,6 @@ export type ProductionUpdateWithoutPersonsInput = {
 export type ProductionUncheckedUpdateWithoutPersonsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1263,6 +1249,7 @@ export type ProductionUncheckedUpdateWithoutPersonsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
   list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
@@ -1285,7 +1272,7 @@ export type ProductionCreateWithoutList_itemsInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
@@ -1301,7 +1288,6 @@ export type ProductionCreateWithoutList_itemsInput = {
 export type ProductionUncheckedCreateWithoutList_itemsInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -1312,6 +1298,7 @@ export type ProductionUncheckedCreateWithoutList_itemsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -1350,7 +1337,7 @@ export type ProductionUpdateWithoutList_itemsInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
@@ -1366,7 +1353,6 @@ export type ProductionUpdateWithoutList_itemsInput = {
 export type ProductionUncheckedUpdateWithoutList_itemsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1377,6 +1363,7 @@ export type ProductionUncheckedUpdateWithoutList_itemsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -1399,7 +1386,7 @@ export type ProductionCreateWithoutDiary_entriesInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
@@ -1415,7 +1402,6 @@ export type ProductionCreateWithoutDiary_entriesInput = {
 export type ProductionUncheckedCreateWithoutDiary_entriesInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -1426,6 +1412,7 @@ export type ProductionUncheckedCreateWithoutDiary_entriesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
   list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
@@ -1464,7 +1451,7 @@ export type ProductionUpdateWithoutDiary_entriesInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
@@ -1480,7 +1467,6 @@ export type ProductionUpdateWithoutDiary_entriesInput = {
 export type ProductionUncheckedUpdateWithoutDiary_entriesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1491,6 +1477,7 @@ export type ProductionUncheckedUpdateWithoutDiary_entriesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
   list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
@@ -1513,7 +1500,7 @@ export type ProductionCreateWithoutReviewsInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
@@ -1529,7 +1516,6 @@ export type ProductionCreateWithoutReviewsInput = {
 export type ProductionUncheckedCreateWithoutReviewsInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -1540,6 +1526,7 @@ export type ProductionUncheckedCreateWithoutReviewsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
@@ -1578,7 +1565,7 @@ export type ProductionUpdateWithoutReviewsInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
@@ -1594,7 +1581,6 @@ export type ProductionUpdateWithoutReviewsInput = {
 export type ProductionUncheckedUpdateWithoutReviewsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1605,6 +1591,7 @@ export type ProductionUncheckedUpdateWithoutReviewsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
@@ -1627,7 +1614,7 @@ export type ProductionCreateWithoutDream_role_gamesInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
@@ -1643,7 +1630,6 @@ export type ProductionCreateWithoutDream_role_gamesInput = {
 export type ProductionUncheckedCreateWithoutDream_role_gamesInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -1654,6 +1640,7 @@ export type ProductionUncheckedCreateWithoutDream_role_gamesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -1681,7 +1668,7 @@ export type ProductionCreateWithoutThousand_times_gamesInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
@@ -1697,7 +1684,6 @@ export type ProductionCreateWithoutThousand_times_gamesInput = {
 export type ProductionUncheckedCreateWithoutThousand_times_gamesInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -1708,6 +1694,7 @@ export type ProductionUncheckedCreateWithoutThousand_times_gamesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -1735,7 +1722,7 @@ export type ProductionCreateWithoutWould_live_in_gamesInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
@@ -1751,7 +1738,6 @@ export type ProductionCreateWithoutWould_live_in_gamesInput = {
 export type ProductionUncheckedCreateWithoutWould_live_in_gamesInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -1762,6 +1748,7 @@ export type ProductionUncheckedCreateWithoutWould_live_in_gamesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -1800,7 +1787,7 @@ export type ProductionUpdateWithoutDream_role_gamesInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
@@ -1816,7 +1803,6 @@ export type ProductionUpdateWithoutDream_role_gamesInput = {
 export type ProductionUncheckedUpdateWithoutDream_role_gamesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1827,6 +1813,7 @@ export type ProductionUncheckedUpdateWithoutDream_role_gamesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -1860,7 +1847,7 @@ export type ProductionUpdateWithoutThousand_times_gamesInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
@@ -1876,7 +1863,6 @@ export type ProductionUpdateWithoutThousand_times_gamesInput = {
 export type ProductionUncheckedUpdateWithoutThousand_times_gamesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1887,6 +1873,7 @@ export type ProductionUncheckedUpdateWithoutThousand_times_gamesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -1920,7 +1907,7 @@ export type ProductionUpdateWithoutWould_live_in_gamesInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
@@ -1936,7 +1923,6 @@ export type ProductionUpdateWithoutWould_live_in_gamesInput = {
 export type ProductionUncheckedUpdateWithoutWould_live_in_gamesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1947,6 +1933,7 @@ export type ProductionUncheckedUpdateWithoutWould_live_in_gamesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -1969,7 +1956,7 @@ export type ProductionCreateWithoutThousand_times_historyInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
@@ -1985,7 +1972,6 @@ export type ProductionCreateWithoutThousand_times_historyInput = {
 export type ProductionUncheckedCreateWithoutThousand_times_historyInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -1996,6 +1982,7 @@ export type ProductionUncheckedCreateWithoutThousand_times_historyInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -2034,7 +2021,7 @@ export type ProductionUpdateWithoutThousand_times_historyInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
@@ -2050,7 +2037,6 @@ export type ProductionUpdateWithoutThousand_times_historyInput = {
 export type ProductionUncheckedUpdateWithoutThousand_times_historyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2061,6 +2047,7 @@ export type ProductionUncheckedUpdateWithoutThousand_times_historyInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -2083,7 +2070,7 @@ export type ProductionCreateWithoutKill_spare_votesInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
@@ -2099,7 +2086,6 @@ export type ProductionCreateWithoutKill_spare_votesInput = {
 export type ProductionUncheckedCreateWithoutKill_spare_votesInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -2110,6 +2096,7 @@ export type ProductionUncheckedCreateWithoutKill_spare_votesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -2148,7 +2135,7 @@ export type ProductionUpdateWithoutKill_spare_votesInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
@@ -2164,7 +2151,6 @@ export type ProductionUpdateWithoutKill_spare_votesInput = {
 export type ProductionUncheckedUpdateWithoutKill_spare_votesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2175,6 +2161,7 @@ export type ProductionUncheckedUpdateWithoutKill_spare_votesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -2197,7 +2184,7 @@ export type ProductionCreateWithoutDynamicsInput = {
   created_by_sub?: string | null
   photo_key?: string | null
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
-  company?: Prisma.CompanyCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
@@ -2213,7 +2200,6 @@ export type ProductionCreateWithoutDynamicsInput = {
 export type ProductionUncheckedCreateWithoutDynamicsInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -2224,6 +2210,7 @@ export type ProductionUncheckedCreateWithoutDynamicsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -2262,7 +2249,7 @@ export type ProductionUpdateWithoutDynamicsInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
@@ -2278,7 +2265,6 @@ export type ProductionUpdateWithoutDynamicsInput = {
 export type ProductionUncheckedUpdateWithoutDynamicsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2289,6 +2275,7 @@ export type ProductionUncheckedUpdateWithoutDynamicsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -2302,7 +2289,6 @@ export type ProductionUncheckedUpdateWithoutDynamicsInput = {
 
 export type ProductionCreateManyPlayInput = {
   id?: number
-  company_id?: number | null
   country: string
   city: string
   theater_id?: number | null
@@ -2325,7 +2311,7 @@ export type ProductionUpdateWithoutPlayInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
@@ -2341,7 +2327,6 @@ export type ProductionUpdateWithoutPlayInput = {
 
 export type ProductionUncheckedUpdateWithoutPlayInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2352,6 +2337,7 @@ export type ProductionUncheckedUpdateWithoutPlayInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -2366,7 +2352,6 @@ export type ProductionUncheckedUpdateWithoutPlayInput = {
 
 export type ProductionUncheckedUpdateManyWithoutPlayInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2382,7 +2367,6 @@ export type ProductionUncheckedUpdateManyWithoutPlayInput = {
 export type ProductionCreateManyTheaterInput = {
   id?: number
   play_id: number
-  company_id?: number | null
   country: string
   city: string
   start_date?: Date | string | null
@@ -2405,7 +2389,7 @@ export type ProductionUpdateWithoutTheaterInput = {
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
@@ -2421,7 +2405,6 @@ export type ProductionUpdateWithoutTheaterInput = {
 export type ProductionUncheckedUpdateWithoutTheaterInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
   start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2431,6 +2414,7 @@ export type ProductionUncheckedUpdateWithoutTheaterInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -2446,88 +2430,8 @@ export type ProductionUncheckedUpdateWithoutTheaterInput = {
 export type ProductionUncheckedUpdateManyWithoutTheaterInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  company_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   city?: Prisma.StringFieldUpdateOperationsInput | string
-  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
-  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type ProductionCreateManyCompanyInput = {
-  id?: number
-  play_id: number
-  country: string
-  city: string
-  theater_id?: number | null
-  start_date?: Date | string | null
-  end_date?: Date | string | null
-  language: string
-  created_at?: Date | string
-  approval_status?: $Enums.ApprovalStatus
-  created_by_sub?: string | null
-  photo_key?: string | null
-}
-
-export type ProductionUpdateWithoutCompanyInput = {
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  city?: Prisma.StringFieldUpdateOperationsInput | string
-  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
-  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
-  theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
-  persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
-  diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
-  reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
-  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
-  dream_role_games?: Prisma.IdentityGameUpdateManyWithoutDream_roleNestedInput
-  thousand_times_games?: Prisma.IdentityGameUpdateManyWithoutThousand_timesNestedInput
-  would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
-  thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
-  kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
-  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
-}
-
-export type ProductionUncheckedUpdateWithoutCompanyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  city?: Prisma.StringFieldUpdateOperationsInput | string
-  theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
-  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
-  diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
-  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
-  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
-  dream_role_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutDream_roleNestedInput
-  thousand_times_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutThousand_timesNestedInput
-  would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
-  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
-  kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
-  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
-}
-
-export type ProductionUncheckedUpdateManyWithoutCompanyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  play_id?: Prisma.IntFieldUpdateOperationsInput | number
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  city?: Prisma.StringFieldUpdateOperationsInput | string
-  theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2543,6 +2447,7 @@ export type ProductionUncheckedUpdateManyWithoutCompanyInput = {
  */
 
 export type ProductionCountOutputType = {
+  companies: number
   persons: number
   diary_entries: number
   reviews: number
@@ -2556,6 +2461,7 @@ export type ProductionCountOutputType = {
 }
 
 export type ProductionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  companies?: boolean | ProductionCountOutputTypeCountCompaniesArgs
   persons?: boolean | ProductionCountOutputTypeCountPersonsArgs
   diary_entries?: boolean | ProductionCountOutputTypeCountDiary_entriesArgs
   reviews?: boolean | ProductionCountOutputTypeCountReviewsArgs
@@ -2576,6 +2482,13 @@ export type ProductionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
    * Select specific fields to fetch from the ProductionCountOutputType
    */
   select?: Prisma.ProductionCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProductionCountOutputType without action
+ */
+export type ProductionCountOutputTypeCountCompaniesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionCompanyWhereInput
 }
 
 /**
@@ -2652,7 +2565,6 @@ export type ProductionCountOutputTypeCountDynamicsArgs<ExtArgs extends runtime.T
 export type ProductionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   play_id?: boolean
-  company_id?: boolean
   country?: boolean
   city?: boolean
   theater_id?: boolean
@@ -2664,7 +2576,7 @@ export type ProductionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   created_by_sub?: boolean
   photo_key?: boolean
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Production$companyArgs<ExtArgs>
+  companies?: boolean | Prisma.Production$companiesArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
   persons?: boolean | Prisma.Production$personsArgs<ExtArgs>
   diary_entries?: boolean | Prisma.Production$diary_entriesArgs<ExtArgs>
@@ -2682,7 +2594,6 @@ export type ProductionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type ProductionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   play_id?: boolean
-  company_id?: boolean
   country?: boolean
   city?: boolean
   theater_id?: boolean
@@ -2694,14 +2605,12 @@ export type ProductionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   created_by_sub?: boolean
   photo_key?: boolean
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Production$companyArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
 }, ExtArgs["result"]["production"]>
 
 export type ProductionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   play_id?: boolean
-  company_id?: boolean
   country?: boolean
   city?: boolean
   theater_id?: boolean
@@ -2713,14 +2622,12 @@ export type ProductionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   created_by_sub?: boolean
   photo_key?: boolean
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Production$companyArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
 }, ExtArgs["result"]["production"]>
 
 export type ProductionSelectScalar = {
   id?: boolean
   play_id?: boolean
-  company_id?: boolean
   country?: boolean
   city?: boolean
   theater_id?: boolean
@@ -2733,10 +2640,10 @@ export type ProductionSelectScalar = {
   photo_key?: boolean
 }
 
-export type ProductionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "play_id" | "company_id" | "country" | "city" | "theater_id" | "start_date" | "end_date" | "language" | "created_at" | "approval_status" | "created_by_sub" | "photo_key", ExtArgs["result"]["production"]>
+export type ProductionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "play_id" | "country" | "city" | "theater_id" | "start_date" | "end_date" | "language" | "created_at" | "approval_status" | "created_by_sub" | "photo_key", ExtArgs["result"]["production"]>
 export type ProductionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Production$companyArgs<ExtArgs>
+  companies?: boolean | Prisma.Production$companiesArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
   persons?: boolean | Prisma.Production$personsArgs<ExtArgs>
   diary_entries?: boolean | Prisma.Production$diary_entriesArgs<ExtArgs>
@@ -2752,12 +2659,10 @@ export type ProductionInclude<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 export type ProductionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Production$companyArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
 }
 export type ProductionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Production$companyArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
 }
 
@@ -2765,7 +2670,7 @@ export type $ProductionPayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "Production"
   objects: {
     play: Prisma.$PlayPayload<ExtArgs>
-    company: Prisma.$CompanyPayload<ExtArgs> | null
+    companies: Prisma.$ProductionCompanyPayload<ExtArgs>[]
     theater: Prisma.$TheaterPayload<ExtArgs> | null
     persons: Prisma.$ProductionPersonPayload<ExtArgs>[]
     diary_entries: Prisma.$DiaryEntryPayload<ExtArgs>[]
@@ -2781,7 +2686,6 @@ export type $ProductionPayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     play_id: number
-    company_id: number | null
     country: string
     city: string
     theater_id: number | null
@@ -3187,7 +3091,7 @@ readonly fields: ProductionFieldRefs;
 export interface Prisma__ProductionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   play<T extends Prisma.PlayDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlayDefaultArgs<ExtArgs>>): Prisma.Prisma__PlayClient<runtime.Types.Result.GetResult<Prisma.$PlayPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  company<T extends Prisma.Production$companyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$companyArgs<ExtArgs>>): Prisma.Prisma__CompanyClient<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  companies<T extends Prisma.Production$companiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$companiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionCompanyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   theater<T extends Prisma.Production$theaterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$theaterArgs<ExtArgs>>): Prisma.Prisma__TheaterClient<runtime.Types.Result.GetResult<Prisma.$TheaterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   persons<T extends Prisma.Production$personsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$personsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionPersonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   diary_entries<T extends Prisma.Production$diary_entriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$diary_entriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiaryEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3230,7 +3134,6 @@ export interface Prisma__ProductionClient<T, Null = never, ExtArgs extends runti
 export interface ProductionFieldRefs {
   readonly id: Prisma.FieldRef<"Production", 'Int'>
   readonly play_id: Prisma.FieldRef<"Production", 'Int'>
-  readonly company_id: Prisma.FieldRef<"Production", 'Int'>
   readonly country: Prisma.FieldRef<"Production", 'String'>
   readonly city: Prisma.FieldRef<"Production", 'String'>
   readonly theater_id: Prisma.FieldRef<"Production", 'Int'>
@@ -3642,22 +3545,27 @@ export type ProductionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * Production.company
+ * Production.companies
  */
-export type Production$companyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Production$companiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Company
+   * Select specific fields to fetch from the ProductionCompany
    */
-  select?: Prisma.CompanySelect<ExtArgs> | null
+  select?: Prisma.ProductionCompanySelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Company
+   * Omit specific fields from the ProductionCompany
    */
-  omit?: Prisma.CompanyOmit<ExtArgs> | null
+  omit?: Prisma.ProductionCompanyOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.CompanyInclude<ExtArgs> | null
-  where?: Prisma.CompanyWhereInput
+  include?: Prisma.ProductionCompanyInclude<ExtArgs> | null
+  where?: Prisma.ProductionCompanyWhereInput
+  orderBy?: Prisma.ProductionCompanyOrderByWithRelationInput | Prisma.ProductionCompanyOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionCompanyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionCompanyScalarFieldEnum | Prisma.ProductionCompanyScalarFieldEnum[]
 }
 
 /**

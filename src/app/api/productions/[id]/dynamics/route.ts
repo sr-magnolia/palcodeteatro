@@ -19,7 +19,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
       data: {
         ...input,
         production_id: id,
-        company_id: production.company_id,
+        company_id: production.companies[0]?.company_id ?? null,
         status: "pending",
       },
     });

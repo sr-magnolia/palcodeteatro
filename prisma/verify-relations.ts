@@ -8,7 +8,7 @@ const prisma = new PrismaClient({ adapter })
 // Verifica Play → Production → Theater (task 6). Uso: npx tsx prisma/verify-relations.ts
 async function main() {
   const plays = await prisma.play.findMany({
-    include: { productions: { include: { theater: true, company: true } } },
+    include: { productions: { include: { theater: true, companies: { include: { company: true } } } } },
     orderBy: { id: 'asc' },
   })
   for (const play of plays) {

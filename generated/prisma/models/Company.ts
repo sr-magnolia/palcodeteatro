@@ -224,7 +224,7 @@ export type CompanyWhereInput = {
   verified?: Prisma.BoolFilter<"Company"> | boolean
   focus?: Prisma.StringNullableFilter<"Company"> | string | null
   base_city?: Prisma.StringNullableFilter<"Company"> | string | null
-  productions?: Prisma.ProductionListRelationFilter
+  production_links?: Prisma.ProductionCompanyListRelationFilter
   dynamics?: Prisma.EngagementDynamicListRelationFilter
   followers?: Prisma.CompanyFollowListRelationFilter
   members?: Prisma.CompanyMemberListRelationFilter
@@ -237,7 +237,7 @@ export type CompanyOrderByWithRelationInput = {
   verified?: Prisma.SortOrder
   focus?: Prisma.SortOrderInput | Prisma.SortOrder
   base_city?: Prisma.SortOrderInput | Prisma.SortOrder
-  productions?: Prisma.ProductionOrderByRelationAggregateInput
+  production_links?: Prisma.ProductionCompanyOrderByRelationAggregateInput
   dynamics?: Prisma.EngagementDynamicOrderByRelationAggregateInput
   followers?: Prisma.CompanyFollowOrderByRelationAggregateInput
   members?: Prisma.CompanyMemberOrderByRelationAggregateInput
@@ -253,7 +253,7 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   verified?: Prisma.BoolFilter<"Company"> | boolean
   focus?: Prisma.StringNullableFilter<"Company"> | string | null
   base_city?: Prisma.StringNullableFilter<"Company"> | string | null
-  productions?: Prisma.ProductionListRelationFilter
+  production_links?: Prisma.ProductionCompanyListRelationFilter
   dynamics?: Prisma.EngagementDynamicListRelationFilter
   followers?: Prisma.CompanyFollowListRelationFilter
   members?: Prisma.CompanyMemberListRelationFilter
@@ -291,7 +291,7 @@ export type CompanyCreateInput = {
   verified?: boolean
   focus?: string | null
   base_city?: string | null
-  productions?: Prisma.ProductionCreateNestedManyWithoutCompanyInput
+  production_links?: Prisma.ProductionCompanyCreateNestedManyWithoutCompanyInput
   dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutCompanyInput
   followers?: Prisma.CompanyFollowCreateNestedManyWithoutCompanyInput
   members?: Prisma.CompanyMemberCreateNestedManyWithoutCompanyInput
@@ -304,7 +304,7 @@ export type CompanyUncheckedCreateInput = {
   verified?: boolean
   focus?: string | null
   base_city?: string | null
-  productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCompanyInput
+  production_links?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutCompanyInput
   dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutCompanyInput
   followers?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutCompanyInput
   members?: Prisma.CompanyMemberUncheckedCreateNestedManyWithoutCompanyInput
@@ -316,7 +316,7 @@ export type CompanyUpdateInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   focus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   base_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productions?: Prisma.ProductionUpdateManyWithoutCompanyNestedInput
+  production_links?: Prisma.ProductionCompanyUpdateManyWithoutCompanyNestedInput
   dynamics?: Prisma.EngagementDynamicUpdateManyWithoutCompanyNestedInput
   followers?: Prisma.CompanyFollowUpdateManyWithoutCompanyNestedInput
   members?: Prisma.CompanyMemberUpdateManyWithoutCompanyNestedInput
@@ -329,7 +329,7 @@ export type CompanyUncheckedUpdateInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   focus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   base_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productions?: Prisma.ProductionUncheckedUpdateManyWithoutCompanyNestedInput
+  production_links?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutCompanyNestedInput
   dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutCompanyNestedInput
   followers?: Prisma.CompanyFollowUncheckedUpdateManyWithoutCompanyNestedInput
   members?: Prisma.CompanyMemberUncheckedUpdateManyWithoutCompanyNestedInput
@@ -396,30 +396,28 @@ export type CompanySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
-export type CompanyNullableScalarRelationFilter = {
-  is?: Prisma.CompanyWhereInput | null
-  isNot?: Prisma.CompanyWhereInput | null
-}
-
 export type CompanyScalarRelationFilter = {
   is?: Prisma.CompanyWhereInput
   isNot?: Prisma.CompanyWhereInput
 }
 
-export type CompanyCreateNestedOneWithoutProductionsInput = {
-  create?: Prisma.XOR<Prisma.CompanyCreateWithoutProductionsInput, Prisma.CompanyUncheckedCreateWithoutProductionsInput>
-  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutProductionsInput
+export type CompanyNullableScalarRelationFilter = {
+  is?: Prisma.CompanyWhereInput | null
+  isNot?: Prisma.CompanyWhereInput | null
+}
+
+export type CompanyCreateNestedOneWithoutProduction_linksInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutProduction_linksInput, Prisma.CompanyUncheckedCreateWithoutProduction_linksInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutProduction_linksInput
   connect?: Prisma.CompanyWhereUniqueInput
 }
 
-export type CompanyUpdateOneWithoutProductionsNestedInput = {
-  create?: Prisma.XOR<Prisma.CompanyCreateWithoutProductionsInput, Prisma.CompanyUncheckedCreateWithoutProductionsInput>
-  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutProductionsInput
-  upsert?: Prisma.CompanyUpsertWithoutProductionsInput
-  disconnect?: Prisma.CompanyWhereInput | boolean
-  delete?: Prisma.CompanyWhereInput | boolean
+export type CompanyUpdateOneRequiredWithoutProduction_linksNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutProduction_linksInput, Prisma.CompanyUncheckedCreateWithoutProduction_linksInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutProduction_linksInput
+  upsert?: Prisma.CompanyUpsertWithoutProduction_linksInput
   connect?: Prisma.CompanyWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutProductionsInput, Prisma.CompanyUpdateWithoutProductionsInput>, Prisma.CompanyUncheckedUpdateWithoutProductionsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutProduction_linksInput, Prisma.CompanyUpdateWithoutProduction_linksInput>, Prisma.CompanyUncheckedUpdateWithoutProduction_linksInput>
 }
 
 export type CompanyCreateNestedOneWithoutDynamicsInput = {
@@ -466,7 +464,7 @@ export type CompanyUpdateOneRequiredWithoutMembersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutMembersInput, Prisma.CompanyUpdateWithoutMembersInput>, Prisma.CompanyUncheckedUpdateWithoutMembersInput>
 }
 
-export type CompanyCreateWithoutProductionsInput = {
+export type CompanyCreateWithoutProduction_linksInput = {
   name: string
   country: string
   verified?: boolean
@@ -477,7 +475,7 @@ export type CompanyCreateWithoutProductionsInput = {
   members?: Prisma.CompanyMemberCreateNestedManyWithoutCompanyInput
 }
 
-export type CompanyUncheckedCreateWithoutProductionsInput = {
+export type CompanyUncheckedCreateWithoutProduction_linksInput = {
   id?: number
   name: string
   country: string
@@ -489,23 +487,23 @@ export type CompanyUncheckedCreateWithoutProductionsInput = {
   members?: Prisma.CompanyMemberUncheckedCreateNestedManyWithoutCompanyInput
 }
 
-export type CompanyCreateOrConnectWithoutProductionsInput = {
+export type CompanyCreateOrConnectWithoutProduction_linksInput = {
   where: Prisma.CompanyWhereUniqueInput
-  create: Prisma.XOR<Prisma.CompanyCreateWithoutProductionsInput, Prisma.CompanyUncheckedCreateWithoutProductionsInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutProduction_linksInput, Prisma.CompanyUncheckedCreateWithoutProduction_linksInput>
 }
 
-export type CompanyUpsertWithoutProductionsInput = {
-  update: Prisma.XOR<Prisma.CompanyUpdateWithoutProductionsInput, Prisma.CompanyUncheckedUpdateWithoutProductionsInput>
-  create: Prisma.XOR<Prisma.CompanyCreateWithoutProductionsInput, Prisma.CompanyUncheckedCreateWithoutProductionsInput>
+export type CompanyUpsertWithoutProduction_linksInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutProduction_linksInput, Prisma.CompanyUncheckedUpdateWithoutProduction_linksInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutProduction_linksInput, Prisma.CompanyUncheckedCreateWithoutProduction_linksInput>
   where?: Prisma.CompanyWhereInput
 }
 
-export type CompanyUpdateToOneWithWhereWithoutProductionsInput = {
+export type CompanyUpdateToOneWithWhereWithoutProduction_linksInput = {
   where?: Prisma.CompanyWhereInput
-  data: Prisma.XOR<Prisma.CompanyUpdateWithoutProductionsInput, Prisma.CompanyUncheckedUpdateWithoutProductionsInput>
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutProduction_linksInput, Prisma.CompanyUncheckedUpdateWithoutProduction_linksInput>
 }
 
-export type CompanyUpdateWithoutProductionsInput = {
+export type CompanyUpdateWithoutProduction_linksInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -516,7 +514,7 @@ export type CompanyUpdateWithoutProductionsInput = {
   members?: Prisma.CompanyMemberUpdateManyWithoutCompanyNestedInput
 }
 
-export type CompanyUncheckedUpdateWithoutProductionsInput = {
+export type CompanyUncheckedUpdateWithoutProduction_linksInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
@@ -534,7 +532,7 @@ export type CompanyCreateWithoutDynamicsInput = {
   verified?: boolean
   focus?: string | null
   base_city?: string | null
-  productions?: Prisma.ProductionCreateNestedManyWithoutCompanyInput
+  production_links?: Prisma.ProductionCompanyCreateNestedManyWithoutCompanyInput
   followers?: Prisma.CompanyFollowCreateNestedManyWithoutCompanyInput
   members?: Prisma.CompanyMemberCreateNestedManyWithoutCompanyInput
 }
@@ -546,7 +544,7 @@ export type CompanyUncheckedCreateWithoutDynamicsInput = {
   verified?: boolean
   focus?: string | null
   base_city?: string | null
-  productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCompanyInput
+  production_links?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutCompanyInput
   followers?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutCompanyInput
   members?: Prisma.CompanyMemberUncheckedCreateNestedManyWithoutCompanyInput
 }
@@ -573,7 +571,7 @@ export type CompanyUpdateWithoutDynamicsInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   focus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   base_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productions?: Prisma.ProductionUpdateManyWithoutCompanyNestedInput
+  production_links?: Prisma.ProductionCompanyUpdateManyWithoutCompanyNestedInput
   followers?: Prisma.CompanyFollowUpdateManyWithoutCompanyNestedInput
   members?: Prisma.CompanyMemberUpdateManyWithoutCompanyNestedInput
 }
@@ -585,7 +583,7 @@ export type CompanyUncheckedUpdateWithoutDynamicsInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   focus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   base_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productions?: Prisma.ProductionUncheckedUpdateManyWithoutCompanyNestedInput
+  production_links?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutCompanyNestedInput
   followers?: Prisma.CompanyFollowUncheckedUpdateManyWithoutCompanyNestedInput
   members?: Prisma.CompanyMemberUncheckedUpdateManyWithoutCompanyNestedInput
 }
@@ -596,7 +594,7 @@ export type CompanyCreateWithoutFollowersInput = {
   verified?: boolean
   focus?: string | null
   base_city?: string | null
-  productions?: Prisma.ProductionCreateNestedManyWithoutCompanyInput
+  production_links?: Prisma.ProductionCompanyCreateNestedManyWithoutCompanyInput
   dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutCompanyInput
   members?: Prisma.CompanyMemberCreateNestedManyWithoutCompanyInput
 }
@@ -608,7 +606,7 @@ export type CompanyUncheckedCreateWithoutFollowersInput = {
   verified?: boolean
   focus?: string | null
   base_city?: string | null
-  productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCompanyInput
+  production_links?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutCompanyInput
   dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutCompanyInput
   members?: Prisma.CompanyMemberUncheckedCreateNestedManyWithoutCompanyInput
 }
@@ -635,7 +633,7 @@ export type CompanyUpdateWithoutFollowersInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   focus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   base_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productions?: Prisma.ProductionUpdateManyWithoutCompanyNestedInput
+  production_links?: Prisma.ProductionCompanyUpdateManyWithoutCompanyNestedInput
   dynamics?: Prisma.EngagementDynamicUpdateManyWithoutCompanyNestedInput
   members?: Prisma.CompanyMemberUpdateManyWithoutCompanyNestedInput
 }
@@ -647,7 +645,7 @@ export type CompanyUncheckedUpdateWithoutFollowersInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   focus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   base_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productions?: Prisma.ProductionUncheckedUpdateManyWithoutCompanyNestedInput
+  production_links?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutCompanyNestedInput
   dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutCompanyNestedInput
   members?: Prisma.CompanyMemberUncheckedUpdateManyWithoutCompanyNestedInput
 }
@@ -658,7 +656,7 @@ export type CompanyCreateWithoutMembersInput = {
   verified?: boolean
   focus?: string | null
   base_city?: string | null
-  productions?: Prisma.ProductionCreateNestedManyWithoutCompanyInput
+  production_links?: Prisma.ProductionCompanyCreateNestedManyWithoutCompanyInput
   dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutCompanyInput
   followers?: Prisma.CompanyFollowCreateNestedManyWithoutCompanyInput
 }
@@ -670,7 +668,7 @@ export type CompanyUncheckedCreateWithoutMembersInput = {
   verified?: boolean
   focus?: string | null
   base_city?: string | null
-  productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCompanyInput
+  production_links?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutCompanyInput
   dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutCompanyInput
   followers?: Prisma.CompanyFollowUncheckedCreateNestedManyWithoutCompanyInput
 }
@@ -697,7 +695,7 @@ export type CompanyUpdateWithoutMembersInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   focus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   base_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productions?: Prisma.ProductionUpdateManyWithoutCompanyNestedInput
+  production_links?: Prisma.ProductionCompanyUpdateManyWithoutCompanyNestedInput
   dynamics?: Prisma.EngagementDynamicUpdateManyWithoutCompanyNestedInput
   followers?: Prisma.CompanyFollowUpdateManyWithoutCompanyNestedInput
 }
@@ -709,7 +707,7 @@ export type CompanyUncheckedUpdateWithoutMembersInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   focus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   base_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productions?: Prisma.ProductionUncheckedUpdateManyWithoutCompanyNestedInput
+  production_links?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutCompanyNestedInput
   dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutCompanyNestedInput
   followers?: Prisma.CompanyFollowUncheckedUpdateManyWithoutCompanyNestedInput
 }
@@ -720,14 +718,14 @@ export type CompanyUncheckedUpdateWithoutMembersInput = {
  */
 
 export type CompanyCountOutputType = {
-  productions: number
+  production_links: number
   dynamics: number
   followers: number
   members: number
 }
 
 export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  productions?: boolean | CompanyCountOutputTypeCountProductionsArgs
+  production_links?: boolean | CompanyCountOutputTypeCountProduction_linksArgs
   dynamics?: boolean | CompanyCountOutputTypeCountDynamicsArgs
   followers?: boolean | CompanyCountOutputTypeCountFollowersArgs
   members?: boolean | CompanyCountOutputTypeCountMembersArgs
@@ -746,8 +744,8 @@ export type CompanyCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
 /**
  * CompanyCountOutputType without action
  */
-export type CompanyCountOutputTypeCountProductionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ProductionWhereInput
+export type CompanyCountOutputTypeCountProduction_linksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionCompanyWhereInput
 }
 
 /**
@@ -779,7 +777,7 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   verified?: boolean
   focus?: boolean
   base_city?: boolean
-  productions?: boolean | Prisma.Company$productionsArgs<ExtArgs>
+  production_links?: boolean | Prisma.Company$production_linksArgs<ExtArgs>
   dynamics?: boolean | Prisma.Company$dynamicsArgs<ExtArgs>
   followers?: boolean | Prisma.Company$followersArgs<ExtArgs>
   members?: boolean | Prisma.Company$membersArgs<ExtArgs>
@@ -815,7 +813,7 @@ export type CompanySelectScalar = {
 
 export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "country" | "verified" | "focus" | "base_city", ExtArgs["result"]["company"]>
 export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  productions?: boolean | Prisma.Company$productionsArgs<ExtArgs>
+  production_links?: boolean | Prisma.Company$production_linksArgs<ExtArgs>
   dynamics?: boolean | Prisma.Company$dynamicsArgs<ExtArgs>
   followers?: boolean | Prisma.Company$followersArgs<ExtArgs>
   members?: boolean | Prisma.Company$membersArgs<ExtArgs>
@@ -827,7 +825,7 @@ export type CompanyIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Company"
   objects: {
-    productions: Prisma.$ProductionPayload<ExtArgs>[]
+    production_links: Prisma.$ProductionCompanyPayload<ExtArgs>[]
     dynamics: Prisma.$EngagementDynamicPayload<ExtArgs>[]
     followers: Prisma.$CompanyFollowPayload<ExtArgs>[]
     members: Prisma.$CompanyMemberPayload<ExtArgs>[]
@@ -1233,7 +1231,7 @@ readonly fields: CompanyFieldRefs;
  */
 export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  productions<T extends Prisma.Company$productionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$productionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  production_links<T extends Prisma.Company$production_linksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$production_linksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionCompanyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dynamics<T extends Prisma.Company$dynamicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$dynamicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EngagementDynamicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   followers<T extends Prisma.Company$followersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$followersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyFollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   members<T extends Prisma.Company$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1665,27 +1663,27 @@ export type CompanyDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Company.productions
+ * Company.production_links
  */
-export type Company$productionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Company$production_linksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Production
+   * Select specific fields to fetch from the ProductionCompany
    */
-  select?: Prisma.ProductionSelect<ExtArgs> | null
+  select?: Prisma.ProductionCompanySelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Production
+   * Omit specific fields from the ProductionCompany
    */
-  omit?: Prisma.ProductionOmit<ExtArgs> | null
+  omit?: Prisma.ProductionCompanyOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ProductionInclude<ExtArgs> | null
-  where?: Prisma.ProductionWhereInput
-  orderBy?: Prisma.ProductionOrderByWithRelationInput | Prisma.ProductionOrderByWithRelationInput[]
-  cursor?: Prisma.ProductionWhereUniqueInput
+  include?: Prisma.ProductionCompanyInclude<ExtArgs> | null
+  where?: Prisma.ProductionCompanyWhereInput
+  orderBy?: Prisma.ProductionCompanyOrderByWithRelationInput | Prisma.ProductionCompanyOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionCompanyWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ProductionScalarFieldEnum | Prisma.ProductionScalarFieldEnum[]
+  distinct?: Prisma.ProductionCompanyScalarFieldEnum | Prisma.ProductionCompanyScalarFieldEnum[]
 }
 
 /**
