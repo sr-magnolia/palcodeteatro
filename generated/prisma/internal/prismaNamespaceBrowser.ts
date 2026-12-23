@@ -293,7 +293,8 @@ export const ReviewScalarFieldEnum = {
   is_hidden: 'is_hidden',
   template_role: 'template_role',
   region_tag: 'region_tag',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  edited_at: 'edited_at'
 } as const
 
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
@@ -312,6 +313,7 @@ export type ReviewCategoryScalarFieldEnum = (typeof ReviewCategoryScalarFieldEnu
 export const ReviewLikeScalarFieldEnum = {
   user_sub: 'user_sub',
   review_id: 'review_id',
+  value: 'value',
   created_at: 'created_at'
 } as const
 

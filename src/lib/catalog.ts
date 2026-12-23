@@ -63,6 +63,13 @@ export type Review = {
   region_tag: Region;
   has_spoiler: boolean;
   created_at: string;
+  /** Set when the author edited the review after publishing. */
+  edited_at?: string | null;
+  like_count?: number;
+  dislike_count?: number;
+  my_vote?: "like" | "dislike" | null;
+  is_mine?: boolean;
+  author?: { username: string | null; display_name: string } | null;
 };
 
 export type ProductionDetail = Omit<ProductionSummary, "rating"> & {

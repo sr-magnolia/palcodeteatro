@@ -8,6 +8,7 @@
  */
 
 import { prisma } from "@/lib/prisma";
+import { getVoteCounts, voteKindOf, type VoteKind } from "@/lib/review-votes";
 
 export const FEED_MAX_PAGE_SIZE = 50;
 export const FEED_DEFAULT_PAGE_SIZE = 20;
@@ -34,6 +35,10 @@ export type FeedItem =
       overall_score: number | null;
       excerpt: string | null;
       has_spoiler: boolean;
+      like_count: number;
+      dislike_count: number;
+      /** The caller's own vote on this review. */
+      my_vote: VoteKind | null;
       production: FeedProduction;
     })
   | (Base & { type: "list"; list_id: number; name: string; item_count: number });
@@ -74,7 +79,12 @@ function excerpt(text: string | null): string | null {
 /** Recent activity of everyone `followerId` follows, newest first. */
 export async function getFeed(
   followerId: number,
-  opts: { limit: number; before?: Date },
+  opts: {
+    limit: number;
+    before?: Date;
+    /** Cognito sub of the caller, to report their own votes. */
+    viewerSub?: string;
+  },
 ): Promise<FeedPage> {
   const follows = await prisma.follow.findMany({
     where: { follower_id: followerId },
@@ -136,6 +146,18 @@ export async function getFeed(
     }),
   ]);
 
+  const reviewIds = reviews.map((r) => r.id);
+  const [counts, mine] = await Promise.all([
+    getVoteCounts(reviewIds),
+    opts.viewerSub && reviewIds.length > 0
+      ? prisma.reviewLike.findMany({
+          where: { user_sub: opts.viewerSub, review_id: { in: reviewIds } },
+          select: { review_id: true, value: true },
+        })
+      : Promise.resolve([] as { review_id: number; value: number }[]),
+  ]);
+  const myVotes = new Map(mine.map((v) => [v.review_id, voteKindOf(v.value)]));
+
   const items: FeedItem[] = [
     ...diary.map(
       (e): FeedItem => ({
@@ -158,6 +180,9 @@ export async function getFeed(
         // Spoiler reviews never leak their text through the feed.
         excerpt: r.has_spoiler ? null : excerpt(r.review_text),
         has_spoiler: r.has_spoiler,
+        like_count: counts.get(r.id)?.like_count ?? 0,
+        dislike_count: counts.get(r.id)?.dislike_count ?? 0,
+        my_vote: myVotes.get(r.id) ?? null,
         production: toProduction(r.production),
       }),
     ),

@@ -4,6 +4,7 @@
 
 import { HttpError, date, definedOnly, int, rejectUnknownKeys, str } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
+import { CANONICAL_COUNTRY, FILTER_COUNTRY_KEYS, filterCountryOf } from "@/lib/catalog";
 
 const DIARY_FIELDS = [
   "production_id",
@@ -79,4 +80,53 @@ export async function assertDiaryReferencesExist(data: {
   if (!production)
     throw new HttpError(400, `"production_id" does not reference an existing production.`);
   if (!theater) throw new HttpError(400, `"theater_id" does not reference an existing theater.`);
+}
+
+/**
+ * Diary entries always point at a production. When the user saw a play that
+ * has no production in the catalog yet, this returns the production of that
+ * play in the given city/country, creating it as "pending" (so it stays out of
+ * the public catalog until an admin reviews it). `created_by_sub` is the user,
+ * which lets them open the production page and review it later.
+ */
+export async function resolvePlayProduction(
+  userSub: string,
+  playId: number,
+  country: string,
+  city: string,
+): Promise<number> {
+  const play = await prisma.play.findUnique({ where: { id: playId }, select: { id: true } });
+  if (!play) throw new HttpError(400, `"play_id" does not reference an existing play.`);
+  const existing = await prisma.production.findFirst({
+    where: {
+      play_id: playId,
+      country: { equals: country, mode: "insensitive" },
+      city: { equals: city, mode: "insensitive" },
+      OR: [{ approval_status: "approved" }, { created_by_sub: userSub }],
+    },
+    orderBy: [{ approval_status: "asc" }, { id: "asc" }],
+    select: { id: true },
+  });
+  if (existing) return existing.id;
+  const created = await prisma.production.create({
+    data: {
+      play_id: playId,
+      country,
+      city,
+      language: country === CANONICAL_COUNTRY.mx ? "es" : "en",
+      approval_status: "pending",
+      created_by_sub: userSub,
+    },
+    select: { id: true },
+  });
+  return created.id;
+}
+
+/** Normalizes a supported country (mx | us | uk, any known spelling) to its stored name. */
+export function supportedCountryName(value: unknown): string {
+  const key = typeof value === "string" ? filterCountryOf(value) : null;
+  if (!key) {
+    throw new HttpError(400, `"seen_country" must be one of: ${FILTER_COUNTRY_KEYS.join(", ")}.`);
+  }
+  return CANONICAL_COUNTRY[key];
 }

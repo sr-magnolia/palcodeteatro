@@ -137,7 +137,7 @@ export async function getProfile(user: {
         review_language: true,
         region_tag: true,
         has_spoiler: true,
-        _count: { select: { likes: true } },
+        _count: { select: { likes: { where: { value: 1 } } } },
         production: { select: productionSelect },
       },
     }),

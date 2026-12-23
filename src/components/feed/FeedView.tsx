@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
+import { VoteButtons } from "@/components/reviews/VoteButtons";
 import { Card } from "@/components/ui/Card";
 import { Link } from "@/i18n/navigation";
 import { playTitle } from "@/lib/catalog";
@@ -162,6 +163,7 @@ function FeedCard({ item, locale }: { item: FeedItem; locale: string }) {
           ) : (
             item.excerpt && <p className="text-sm text-gray-300">{item.excerpt}</p>
           )}
+          <VoteButtons review={{ ...item, id: item.review_id }} />
         </div>
       );
     }

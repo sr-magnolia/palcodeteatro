@@ -6,6 +6,7 @@ import type { Prisma } from "../../generated/prisma/client";
 import { regionOf } from "@/lib/catalog";
 import { HttpError, definedOnly, int, rejectUnknownKeys, str } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
+import { voteKindOf, type VoteCounts } from "@/lib/review-votes";
 
 import {
   REVIEW_CATEGORIES,
@@ -164,12 +165,20 @@ type ReviewRow = {
   overall_score: { toNumber(): number } | number | null;
   categories?: { category: string; score: number | null }[];
   _count?: { likes: number };
-  likes?: unknown[];
+  /** The viewer's own vote row, when it was requested. */
+  likes?: { value?: number }[];
 };
 
 /** Strips the author sub, converts Decimal to number and flattens like data. */
-export function toPublicReview<T extends ReviewRow>(review: T, viewerSub?: string | null) {
+export function toPublicReview<T extends ReviewRow>(
+  review: T,
+  viewerSub?: string | null,
+  author?: ReviewAuthor | null,
+  votes?: VoteCounts
+) {
+  // _count is dropped on purpose: it counts likes and dislikes together.
   const { likes, _count, ...rest } = review;
+  const my_vote = viewerSub ? voteKindOf(likes?.[0]?.value ?? (likes?.length ? 1 : null)) : null;
   return {
     ...rest,
     user_sub: undefined,
@@ -179,8 +188,37 @@ export function toPublicReview<T extends ReviewRow>(review: T, viewerSub?: strin
         : typeof review.overall_score === "number"
           ? review.overall_score
           : review.overall_score.toNumber(),
-    like_count: _count?.likes ?? 0,
-    liked_by_me: viewerSub ? (likes?.length ?? 0) > 0 : false,
+    like_count: votes?.like_count ?? 0,
+    dislike_count: votes?.dislike_count ?? 0,
+    my_vote,
+    liked_by_me: my_vote === "like",
     is_mine: viewerSub ? review.user_sub === viewerSub : false,
+    author: author ?? null,
   };
+}
+
+export type ReviewAuthor = { username: string | null; display_name: string };
+
+/** Public author info (display name and handle) per Cognito sub; unknown subs are omitted. */
+export async function getAuthors(subs: string[]): Promise<Map<string, ReviewAuthor>> {
+  const unique = [...new Set(subs)];
+  if (unique.length === 0) return new Map();
+  const rows = await prisma.user.findMany({
+    where: { cognito_sub: { in: unique } },
+    select: { cognito_sub: true, username: true, display_name: true },
+  });
+  return new Map(
+    rows.map((u) => [u.cognito_sub, { username: u.username, display_name: u.display_name }])
+  );
+}
+
+/** Throws 409 if the user already reviewed the production (one review per user and production). */
+export async function assertNoExistingReview(userSub: string, productionId: number) {
+  const existing = await prisma.review.findUnique({
+    where: { user_sub_production_id: { user_sub: userSub, production_id: productionId } },
+    select: { id: true },
+  });
+  if (existing) {
+    throw new HttpError(409, "You have already reviewed this production. Edit your review instead.");
+  }
 }

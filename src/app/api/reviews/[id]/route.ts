@@ -1,7 +1,8 @@
 /**
  * PUT /api/reviews/[id]
  *   Partial update of one of the caller's own reviews. If `categories` is
- *   sent, it replaces the review's category scores.
+ *   sent, it replaces the review's category scores. Sets `edited_at`, which
+ *   the UI shows as an "edited" label.
  *
  * DELETE /api/reviews/[id]
  *   Deletes one of the caller's own reviews (204).
@@ -11,8 +12,9 @@
 
 import { authErrorResponse, requireAuth } from "@/lib/auth";
 import { HttpError, errorResponse, parseId, readJsonObject } from "@/lib/api";
-import { toPublicReview, validateReview } from "@/lib/review-validation";
+import { getAuthors, toPublicReview, validateReview } from "@/lib/review-validation";
 import { prisma } from "@/lib/prisma";
+import { getVoteCounts } from "@/lib/review-votes";
 
 async function findOwned(id: number, userSub: string) {
   const review = await prisma.review.findUnique({ where: { id }, select: { user_sub: true } });
@@ -35,11 +37,13 @@ export async function PUT(request: Request, ctx: { params: Promise<{ id: string 
       }
       return tx.review.update({
         where: { id },
-        data: fields,
+        data: { ...fields, edited_at: new Date() },
         include: { categories: { orderBy: { id: "asc" } }, _count: { select: { likes: true } } },
       });
     });
-    return Response.json(toPublicReview(review, user.sub));
+    const author = (await getAuthors([user.sub])).get(user.sub) ?? null;
+    const votes = (await getVoteCounts([id])).get(id);
+    return Response.json(toPublicReview(review, user.sub, author, votes));
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);

@@ -53,6 +53,7 @@ export type ReviewMinAggregateOutputType = {
   template_role: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag | null
   created_at: Date | null
+  edited_at: Date | null
 }
 
 export type ReviewMaxAggregateOutputType = {
@@ -68,6 +69,7 @@ export type ReviewMaxAggregateOutputType = {
   template_role: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag | null
   created_at: Date | null
+  edited_at: Date | null
 }
 
 export type ReviewCountAggregateOutputType = {
@@ -83,6 +85,7 @@ export type ReviewCountAggregateOutputType = {
   template_role: number
   region_tag: number
   created_at: number
+  edited_at: number
   _all: number
 }
 
@@ -114,6 +117,7 @@ export type ReviewMinAggregateInputType = {
   template_role?: true
   region_tag?: true
   created_at?: true
+  edited_at?: true
 }
 
 export type ReviewMaxAggregateInputType = {
@@ -129,6 +133,7 @@ export type ReviewMaxAggregateInputType = {
   template_role?: true
   region_tag?: true
   created_at?: true
+  edited_at?: true
 }
 
 export type ReviewCountAggregateInputType = {
@@ -144,6 +149,7 @@ export type ReviewCountAggregateInputType = {
   template_role?: true
   region_tag?: true
   created_at?: true
+  edited_at?: true
   _all?: true
 }
 
@@ -246,6 +252,7 @@ export type ReviewGroupByOutputType = {
   template_role: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at: Date
+  edited_at: Date | null
   _count: ReviewCountAggregateOutputType | null
   _avg: ReviewAvgAggregateOutputType | null
   _sum: ReviewSumAggregateOutputType | null
@@ -284,6 +291,7 @@ export type ReviewWhereInput = {
   template_role?: Prisma.EnumTemplateRoleNullableFilter<"Review"> | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFilter<"Review"> | $Enums.RegionTag
   created_at?: Prisma.DateTimeFilter<"Review"> | Date | string
+  edited_at?: Prisma.DateTimeNullableFilter<"Review"> | Date | string | null
   production?: Prisma.XOR<Prisma.ProductionScalarRelationFilter, Prisma.ProductionWhereInput>
   diary_entry?: Prisma.XOR<Prisma.DiaryEntryNullableScalarRelationFilter, Prisma.DiaryEntryWhereInput> | null
   categories?: Prisma.ReviewCategoryListRelationFilter
@@ -304,6 +312,7 @@ export type ReviewOrderByWithRelationInput = {
   template_role?: Prisma.SortOrderInput | Prisma.SortOrder
   region_tag?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  edited_at?: Prisma.SortOrderInput | Prisma.SortOrder
   production?: Prisma.ProductionOrderByWithRelationInput
   diary_entry?: Prisma.DiaryEntryOrderByWithRelationInput
   categories?: Prisma.ReviewCategoryOrderByRelationAggregateInput
@@ -313,6 +322,7 @@ export type ReviewOrderByWithRelationInput = {
 
 export type ReviewWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  user_sub_production_id?: Prisma.ReviewUser_subProduction_idCompoundUniqueInput
   AND?: Prisma.ReviewWhereInput | Prisma.ReviewWhereInput[]
   OR?: Prisma.ReviewWhereInput[]
   NOT?: Prisma.ReviewWhereInput | Prisma.ReviewWhereInput[]
@@ -327,12 +337,13 @@ export type ReviewWhereUniqueInput = Prisma.AtLeast<{
   template_role?: Prisma.EnumTemplateRoleNullableFilter<"Review"> | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFilter<"Review"> | $Enums.RegionTag
   created_at?: Prisma.DateTimeFilter<"Review"> | Date | string
+  edited_at?: Prisma.DateTimeNullableFilter<"Review"> | Date | string | null
   production?: Prisma.XOR<Prisma.ProductionScalarRelationFilter, Prisma.ProductionWhereInput>
   diary_entry?: Prisma.XOR<Prisma.DiaryEntryNullableScalarRelationFilter, Prisma.DiaryEntryWhereInput> | null
   categories?: Prisma.ReviewCategoryListRelationFilter
   likes?: Prisma.ReviewLikeListRelationFilter
   reports?: Prisma.ReviewReportListRelationFilter
-}, "id">
+}, "id" | "user_sub_production_id">
 
 export type ReviewOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -347,6 +358,7 @@ export type ReviewOrderByWithAggregationInput = {
   template_role?: Prisma.SortOrderInput | Prisma.SortOrder
   region_tag?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  edited_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ReviewCountOrderByAggregateInput
   _avg?: Prisma.ReviewAvgOrderByAggregateInput
   _max?: Prisma.ReviewMaxOrderByAggregateInput
@@ -370,6 +382,7 @@ export type ReviewScalarWhereWithAggregatesInput = {
   template_role?: Prisma.EnumTemplateRoleNullableWithAggregatesFilter<"Review"> | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagWithAggregatesFilter<"Review"> | $Enums.RegionTag
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Review"> | Date | string
+  edited_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Review"> | Date | string | null
 }
 
 export type ReviewCreateInput = {
@@ -382,6 +395,7 @@ export type ReviewCreateInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   production: Prisma.ProductionCreateNestedOneWithoutReviewsInput
   diary_entry?: Prisma.DiaryEntryCreateNestedOneWithoutReviewsInput
   categories?: Prisma.ReviewCategoryCreateNestedManyWithoutReviewInput
@@ -402,6 +416,7 @@ export type ReviewUncheckedCreateInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   categories?: Prisma.ReviewCategoryUncheckedCreateNestedManyWithoutReviewInput
   likes?: Prisma.ReviewLikeUncheckedCreateNestedManyWithoutReviewInput
   reports?: Prisma.ReviewReportUncheckedCreateNestedManyWithoutReviewInput
@@ -417,6 +432,7 @@ export type ReviewUpdateInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   production?: Prisma.ProductionUpdateOneRequiredWithoutReviewsNestedInput
   diary_entry?: Prisma.DiaryEntryUpdateOneWithoutReviewsNestedInput
   categories?: Prisma.ReviewCategoryUpdateManyWithoutReviewNestedInput
@@ -437,6 +453,7 @@ export type ReviewUncheckedUpdateInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   categories?: Prisma.ReviewCategoryUncheckedUpdateManyWithoutReviewNestedInput
   likes?: Prisma.ReviewLikeUncheckedUpdateManyWithoutReviewNestedInput
   reports?: Prisma.ReviewReportUncheckedUpdateManyWithoutReviewNestedInput
@@ -455,6 +472,7 @@ export type ReviewCreateManyInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
 }
 
 export type ReviewUpdateManyMutationInput = {
@@ -467,6 +485,7 @@ export type ReviewUpdateManyMutationInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ReviewUncheckedUpdateManyInput = {
@@ -482,6 +501,7 @@ export type ReviewUncheckedUpdateManyInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ReviewListRelationFilter = {
@@ -492,6 +512,11 @@ export type ReviewListRelationFilter = {
 
 export type ReviewOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ReviewUser_subProduction_idCompoundUniqueInput = {
+  user_sub: string
+  production_id: number
 }
 
 export type ReviewCountOrderByAggregateInput = {
@@ -507,6 +532,7 @@ export type ReviewCountOrderByAggregateInput = {
   template_role?: Prisma.SortOrder
   region_tag?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  edited_at?: Prisma.SortOrder
 }
 
 export type ReviewAvgOrderByAggregateInput = {
@@ -529,6 +555,7 @@ export type ReviewMaxOrderByAggregateInput = {
   template_role?: Prisma.SortOrder
   region_tag?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  edited_at?: Prisma.SortOrder
 }
 
 export type ReviewMinOrderByAggregateInput = {
@@ -544,6 +571,7 @@ export type ReviewMinOrderByAggregateInput = {
   template_role?: Prisma.SortOrder
   region_tag?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  edited_at?: Prisma.SortOrder
 }
 
 export type ReviewSumOrderByAggregateInput = {
@@ -710,6 +738,7 @@ export type ReviewCreateWithoutProductionInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   diary_entry?: Prisma.DiaryEntryCreateNestedOneWithoutReviewsInput
   categories?: Prisma.ReviewCategoryCreateNestedManyWithoutReviewInput
   likes?: Prisma.ReviewLikeCreateNestedManyWithoutReviewInput
@@ -728,6 +757,7 @@ export type ReviewUncheckedCreateWithoutProductionInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   categories?: Prisma.ReviewCategoryUncheckedCreateNestedManyWithoutReviewInput
   likes?: Prisma.ReviewLikeUncheckedCreateNestedManyWithoutReviewInput
   reports?: Prisma.ReviewReportUncheckedCreateNestedManyWithoutReviewInput
@@ -775,6 +805,7 @@ export type ReviewScalarWhereInput = {
   template_role?: Prisma.EnumTemplateRoleNullableFilter<"Review"> | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFilter<"Review"> | $Enums.RegionTag
   created_at?: Prisma.DateTimeFilter<"Review"> | Date | string
+  edited_at?: Prisma.DateTimeNullableFilter<"Review"> | Date | string | null
 }
 
 export type ReviewCreateWithoutDiary_entryInput = {
@@ -787,6 +818,7 @@ export type ReviewCreateWithoutDiary_entryInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   production: Prisma.ProductionCreateNestedOneWithoutReviewsInput
   categories?: Prisma.ReviewCategoryCreateNestedManyWithoutReviewInput
   likes?: Prisma.ReviewLikeCreateNestedManyWithoutReviewInput
@@ -805,6 +837,7 @@ export type ReviewUncheckedCreateWithoutDiary_entryInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   categories?: Prisma.ReviewCategoryUncheckedCreateNestedManyWithoutReviewInput
   likes?: Prisma.ReviewLikeUncheckedCreateNestedManyWithoutReviewInput
   reports?: Prisma.ReviewReportUncheckedCreateNestedManyWithoutReviewInput
@@ -846,6 +879,7 @@ export type ReviewCreateWithoutCategoriesInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   production: Prisma.ProductionCreateNestedOneWithoutReviewsInput
   diary_entry?: Prisma.DiaryEntryCreateNestedOneWithoutReviewsInput
   likes?: Prisma.ReviewLikeCreateNestedManyWithoutReviewInput
@@ -865,6 +899,7 @@ export type ReviewUncheckedCreateWithoutCategoriesInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   likes?: Prisma.ReviewLikeUncheckedCreateNestedManyWithoutReviewInput
   reports?: Prisma.ReviewReportUncheckedCreateNestedManyWithoutReviewInput
 }
@@ -895,6 +930,7 @@ export type ReviewUpdateWithoutCategoriesInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   production?: Prisma.ProductionUpdateOneRequiredWithoutReviewsNestedInput
   diary_entry?: Prisma.DiaryEntryUpdateOneWithoutReviewsNestedInput
   likes?: Prisma.ReviewLikeUpdateManyWithoutReviewNestedInput
@@ -914,6 +950,7 @@ export type ReviewUncheckedUpdateWithoutCategoriesInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   likes?: Prisma.ReviewLikeUncheckedUpdateManyWithoutReviewNestedInput
   reports?: Prisma.ReviewReportUncheckedUpdateManyWithoutReviewNestedInput
 }
@@ -928,6 +965,7 @@ export type ReviewCreateWithoutLikesInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   production: Prisma.ProductionCreateNestedOneWithoutReviewsInput
   diary_entry?: Prisma.DiaryEntryCreateNestedOneWithoutReviewsInput
   categories?: Prisma.ReviewCategoryCreateNestedManyWithoutReviewInput
@@ -947,6 +985,7 @@ export type ReviewUncheckedCreateWithoutLikesInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   categories?: Prisma.ReviewCategoryUncheckedCreateNestedManyWithoutReviewInput
   reports?: Prisma.ReviewReportUncheckedCreateNestedManyWithoutReviewInput
 }
@@ -977,6 +1016,7 @@ export type ReviewUpdateWithoutLikesInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   production?: Prisma.ProductionUpdateOneRequiredWithoutReviewsNestedInput
   diary_entry?: Prisma.DiaryEntryUpdateOneWithoutReviewsNestedInput
   categories?: Prisma.ReviewCategoryUpdateManyWithoutReviewNestedInput
@@ -996,6 +1036,7 @@ export type ReviewUncheckedUpdateWithoutLikesInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   categories?: Prisma.ReviewCategoryUncheckedUpdateManyWithoutReviewNestedInput
   reports?: Prisma.ReviewReportUncheckedUpdateManyWithoutReviewNestedInput
 }
@@ -1010,6 +1051,7 @@ export type ReviewCreateWithoutReportsInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   production: Prisma.ProductionCreateNestedOneWithoutReviewsInput
   diary_entry?: Prisma.DiaryEntryCreateNestedOneWithoutReviewsInput
   categories?: Prisma.ReviewCategoryCreateNestedManyWithoutReviewInput
@@ -1029,6 +1071,7 @@ export type ReviewUncheckedCreateWithoutReportsInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
   categories?: Prisma.ReviewCategoryUncheckedCreateNestedManyWithoutReviewInput
   likes?: Prisma.ReviewLikeUncheckedCreateNestedManyWithoutReviewInput
 }
@@ -1059,6 +1102,7 @@ export type ReviewUpdateWithoutReportsInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   production?: Prisma.ProductionUpdateOneRequiredWithoutReviewsNestedInput
   diary_entry?: Prisma.DiaryEntryUpdateOneWithoutReviewsNestedInput
   categories?: Prisma.ReviewCategoryUpdateManyWithoutReviewNestedInput
@@ -1078,6 +1122,7 @@ export type ReviewUncheckedUpdateWithoutReportsInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   categories?: Prisma.ReviewCategoryUncheckedUpdateManyWithoutReviewNestedInput
   likes?: Prisma.ReviewLikeUncheckedUpdateManyWithoutReviewNestedInput
 }
@@ -1094,6 +1139,7 @@ export type ReviewCreateManyProductionInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
 }
 
 export type ReviewUpdateWithoutProductionInput = {
@@ -1106,6 +1152,7 @@ export type ReviewUpdateWithoutProductionInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   diary_entry?: Prisma.DiaryEntryUpdateOneWithoutReviewsNestedInput
   categories?: Prisma.ReviewCategoryUpdateManyWithoutReviewNestedInput
   likes?: Prisma.ReviewLikeUpdateManyWithoutReviewNestedInput
@@ -1124,6 +1171,7 @@ export type ReviewUncheckedUpdateWithoutProductionInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   categories?: Prisma.ReviewCategoryUncheckedUpdateManyWithoutReviewNestedInput
   likes?: Prisma.ReviewLikeUncheckedUpdateManyWithoutReviewNestedInput
   reports?: Prisma.ReviewReportUncheckedUpdateManyWithoutReviewNestedInput
@@ -1141,6 +1189,7 @@ export type ReviewUncheckedUpdateManyWithoutProductionInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ReviewCreateManyDiary_entryInput = {
@@ -1155,6 +1204,7 @@ export type ReviewCreateManyDiary_entryInput = {
   template_role?: $Enums.TemplateRole | null
   region_tag: $Enums.RegionTag
   created_at?: Date | string
+  edited_at?: Date | string | null
 }
 
 export type ReviewUpdateWithoutDiary_entryInput = {
@@ -1167,6 +1217,7 @@ export type ReviewUpdateWithoutDiary_entryInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   production?: Prisma.ProductionUpdateOneRequiredWithoutReviewsNestedInput
   categories?: Prisma.ReviewCategoryUpdateManyWithoutReviewNestedInput
   likes?: Prisma.ReviewLikeUpdateManyWithoutReviewNestedInput
@@ -1185,6 +1236,7 @@ export type ReviewUncheckedUpdateWithoutDiary_entryInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   categories?: Prisma.ReviewCategoryUncheckedUpdateManyWithoutReviewNestedInput
   likes?: Prisma.ReviewLikeUncheckedUpdateManyWithoutReviewNestedInput
   reports?: Prisma.ReviewReportUncheckedUpdateManyWithoutReviewNestedInput
@@ -1202,6 +1254,7 @@ export type ReviewUncheckedUpdateManyWithoutDiary_entryInput = {
   template_role?: Prisma.NullableEnumTemplateRoleFieldUpdateOperationsInput | $Enums.TemplateRole | null
   region_tag?: Prisma.EnumRegionTagFieldUpdateOperationsInput | $Enums.RegionTag
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1266,6 +1319,7 @@ export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   template_role?: boolean
   region_tag?: boolean
   created_at?: boolean
+  edited_at?: boolean
   production?: boolean | Prisma.ProductionDefaultArgs<ExtArgs>
   diary_entry?: boolean | Prisma.Review$diary_entryArgs<ExtArgs>
   categories?: boolean | Prisma.Review$categoriesArgs<ExtArgs>
@@ -1287,6 +1341,7 @@ export type ReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   template_role?: boolean
   region_tag?: boolean
   created_at?: boolean
+  edited_at?: boolean
   production?: boolean | Prisma.ProductionDefaultArgs<ExtArgs>
   diary_entry?: boolean | Prisma.Review$diary_entryArgs<ExtArgs>
 }, ExtArgs["result"]["review"]>
@@ -1304,6 +1359,7 @@ export type ReviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   template_role?: boolean
   region_tag?: boolean
   created_at?: boolean
+  edited_at?: boolean
   production?: boolean | Prisma.ProductionDefaultArgs<ExtArgs>
   diary_entry?: boolean | Prisma.Review$diary_entryArgs<ExtArgs>
 }, ExtArgs["result"]["review"]>
@@ -1321,9 +1377,10 @@ export type ReviewSelectScalar = {
   template_role?: boolean
   region_tag?: boolean
   created_at?: boolean
+  edited_at?: boolean
 }
 
-export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_sub" | "production_id" | "diary_entry_id" | "overall_score" | "review_text" | "review_language" | "has_spoiler" | "is_hidden" | "template_role" | "region_tag" | "created_at", ExtArgs["result"]["review"]>
+export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_sub" | "production_id" | "diary_entry_id" | "overall_score" | "review_text" | "review_language" | "has_spoiler" | "is_hidden" | "template_role" | "region_tag" | "created_at" | "edited_at", ExtArgs["result"]["review"]>
 export type ReviewInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   production?: boolean | Prisma.ProductionDefaultArgs<ExtArgs>
   diary_entry?: boolean | Prisma.Review$diary_entryArgs<ExtArgs>
@@ -1363,6 +1420,7 @@ export type $ReviewPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     template_role: $Enums.TemplateRole | null
     region_tag: $Enums.RegionTag
     created_at: Date
+    edited_at: Date | null
   }, ExtArgs["result"]["review"]>
   composites: {}
 }
@@ -1803,6 +1861,7 @@ export interface ReviewFieldRefs {
   readonly template_role: Prisma.FieldRef<"Review", 'TemplateRole'>
   readonly region_tag: Prisma.FieldRef<"Review", 'RegionTag'>
   readonly created_at: Prisma.FieldRef<"Review", 'DateTime'>
+  readonly edited_at: Prisma.FieldRef<"Review", 'DateTime'>
 }
     
 

@@ -344,6 +344,8 @@ model Review {
   template_role   TemplateRole?
   region_tag      RegionTag
   created_at      DateTime       @default(now())
+  // Set when the author edits the review after publishing; NULL = never edited.
+  edited_at       DateTime?
 
   production  Production       @relation(fields: [production_id], references: [id])
   diary_entry DiaryEntry?      @relation(fields: [diary_entry_id], references: [id])
@@ -351,6 +353,7 @@ model Review {
   likes       ReviewLike[]
   reports     ReviewReport[]
 
+  @@unique([user_sub, production_id])
   @@index([production_id, region_tag])
   @@index([user_sub])
   @@index([diary_entry_id])
@@ -373,6 +376,8 @@ model ReviewCategory {
 model ReviewLike {
   user_sub   String
   review_id  Int
+  // 1 = like, -1 = dislike (rows created before dislikes existed are likes).
+  value      Int      @default(1) @db.SmallInt
   created_at DateTime @default(now())
 
   review Review @relation(fields: [review_id], references: [id], onDelete: Cascade)

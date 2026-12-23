@@ -28,27 +28,32 @@ export type AggregateReviewLike = {
 
 export type ReviewLikeAvgAggregateOutputType = {
   review_id: number | null
+  value: number | null
 }
 
 export type ReviewLikeSumAggregateOutputType = {
   review_id: number | null
+  value: number | null
 }
 
 export type ReviewLikeMinAggregateOutputType = {
   user_sub: string | null
   review_id: number | null
+  value: number | null
   created_at: Date | null
 }
 
 export type ReviewLikeMaxAggregateOutputType = {
   user_sub: string | null
   review_id: number | null
+  value: number | null
   created_at: Date | null
 }
 
 export type ReviewLikeCountAggregateOutputType = {
   user_sub: number
   review_id: number
+  value: number
   created_at: number
   _all: number
 }
@@ -56,27 +61,32 @@ export type ReviewLikeCountAggregateOutputType = {
 
 export type ReviewLikeAvgAggregateInputType = {
   review_id?: true
+  value?: true
 }
 
 export type ReviewLikeSumAggregateInputType = {
   review_id?: true
+  value?: true
 }
 
 export type ReviewLikeMinAggregateInputType = {
   user_sub?: true
   review_id?: true
+  value?: true
   created_at?: true
 }
 
 export type ReviewLikeMaxAggregateInputType = {
   user_sub?: true
   review_id?: true
+  value?: true
   created_at?: true
 }
 
 export type ReviewLikeCountAggregateInputType = {
   user_sub?: true
   review_id?: true
+  value?: true
   created_at?: true
   _all?: true
 }
@@ -170,6 +180,7 @@ export type ReviewLikeGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type ReviewLikeGroupByOutputType = {
   user_sub: string
   review_id: number
+  value: number
   created_at: Date
   _count: ReviewLikeCountAggregateOutputType | null
   _avg: ReviewLikeAvgAggregateOutputType | null
@@ -199,6 +210,7 @@ export type ReviewLikeWhereInput = {
   NOT?: Prisma.ReviewLikeWhereInput | Prisma.ReviewLikeWhereInput[]
   user_sub?: Prisma.StringFilter<"ReviewLike"> | string
   review_id?: Prisma.IntFilter<"ReviewLike"> | number
+  value?: Prisma.IntFilter<"ReviewLike"> | number
   created_at?: Prisma.DateTimeFilter<"ReviewLike"> | Date | string
   review?: Prisma.XOR<Prisma.ReviewScalarRelationFilter, Prisma.ReviewWhereInput>
 }
@@ -206,6 +218,7 @@ export type ReviewLikeWhereInput = {
 export type ReviewLikeOrderByWithRelationInput = {
   user_sub?: Prisma.SortOrder
   review_id?: Prisma.SortOrder
+  value?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   review?: Prisma.ReviewOrderByWithRelationInput
 }
@@ -217,6 +230,7 @@ export type ReviewLikeWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ReviewLikeWhereInput | Prisma.ReviewLikeWhereInput[]
   user_sub?: Prisma.StringFilter<"ReviewLike"> | string
   review_id?: Prisma.IntFilter<"ReviewLike"> | number
+  value?: Prisma.IntFilter<"ReviewLike"> | number
   created_at?: Prisma.DateTimeFilter<"ReviewLike"> | Date | string
   review?: Prisma.XOR<Prisma.ReviewScalarRelationFilter, Prisma.ReviewWhereInput>
 }, "user_sub_review_id">
@@ -224,6 +238,7 @@ export type ReviewLikeWhereUniqueInput = Prisma.AtLeast<{
 export type ReviewLikeOrderByWithAggregationInput = {
   user_sub?: Prisma.SortOrder
   review_id?: Prisma.SortOrder
+  value?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.ReviewLikeCountOrderByAggregateInput
   _avg?: Prisma.ReviewLikeAvgOrderByAggregateInput
@@ -238,11 +253,13 @@ export type ReviewLikeScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ReviewLikeScalarWhereWithAggregatesInput | Prisma.ReviewLikeScalarWhereWithAggregatesInput[]
   user_sub?: Prisma.StringWithAggregatesFilter<"ReviewLike"> | string
   review_id?: Prisma.IntWithAggregatesFilter<"ReviewLike"> | number
+  value?: Prisma.IntWithAggregatesFilter<"ReviewLike"> | number
   created_at?: Prisma.DateTimeWithAggregatesFilter<"ReviewLike"> | Date | string
 }
 
 export type ReviewLikeCreateInput = {
   user_sub: string
+  value?: number
   created_at?: Date | string
   review: Prisma.ReviewCreateNestedOneWithoutLikesInput
 }
@@ -250,11 +267,13 @@ export type ReviewLikeCreateInput = {
 export type ReviewLikeUncheckedCreateInput = {
   user_sub: string
   review_id: number
+  value?: number
   created_at?: Date | string
 }
 
 export type ReviewLikeUpdateInput = {
   user_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   review?: Prisma.ReviewUpdateOneRequiredWithoutLikesNestedInput
 }
@@ -262,23 +281,27 @@ export type ReviewLikeUpdateInput = {
 export type ReviewLikeUncheckedUpdateInput = {
   user_sub?: Prisma.StringFieldUpdateOperationsInput | string
   review_id?: Prisma.IntFieldUpdateOperationsInput | number
+  value?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReviewLikeCreateManyInput = {
   user_sub: string
   review_id: number
+  value?: number
   created_at?: Date | string
 }
 
 export type ReviewLikeUpdateManyMutationInput = {
   user_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReviewLikeUncheckedUpdateManyInput = {
   user_sub?: Prisma.StringFieldUpdateOperationsInput | string
   review_id?: Prisma.IntFieldUpdateOperationsInput | number
+  value?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -300,27 +323,32 @@ export type ReviewLikeUser_subReview_idCompoundUniqueInput = {
 export type ReviewLikeCountOrderByAggregateInput = {
   user_sub?: Prisma.SortOrder
   review_id?: Prisma.SortOrder
+  value?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
 export type ReviewLikeAvgOrderByAggregateInput = {
   review_id?: Prisma.SortOrder
+  value?: Prisma.SortOrder
 }
 
 export type ReviewLikeMaxOrderByAggregateInput = {
   user_sub?: Prisma.SortOrder
   review_id?: Prisma.SortOrder
+  value?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
 export type ReviewLikeMinOrderByAggregateInput = {
   user_sub?: Prisma.SortOrder
   review_id?: Prisma.SortOrder
+  value?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
 export type ReviewLikeSumOrderByAggregateInput = {
   review_id?: Prisma.SortOrder
+  value?: Prisma.SortOrder
 }
 
 export type ReviewLikeCreateNestedManyWithoutReviewInput = {
@@ -367,11 +395,13 @@ export type ReviewLikeUncheckedUpdateManyWithoutReviewNestedInput = {
 
 export type ReviewLikeCreateWithoutReviewInput = {
   user_sub: string
+  value?: number
   created_at?: Date | string
 }
 
 export type ReviewLikeUncheckedCreateWithoutReviewInput = {
   user_sub: string
+  value?: number
   created_at?: Date | string
 }
 
@@ -407,26 +437,31 @@ export type ReviewLikeScalarWhereInput = {
   NOT?: Prisma.ReviewLikeScalarWhereInput | Prisma.ReviewLikeScalarWhereInput[]
   user_sub?: Prisma.StringFilter<"ReviewLike"> | string
   review_id?: Prisma.IntFilter<"ReviewLike"> | number
+  value?: Prisma.IntFilter<"ReviewLike"> | number
   created_at?: Prisma.DateTimeFilter<"ReviewLike"> | Date | string
 }
 
 export type ReviewLikeCreateManyReviewInput = {
   user_sub: string
+  value?: number
   created_at?: Date | string
 }
 
 export type ReviewLikeUpdateWithoutReviewInput = {
   user_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReviewLikeUncheckedUpdateWithoutReviewInput = {
   user_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReviewLikeUncheckedUpdateManyWithoutReviewInput = {
   user_sub?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -435,6 +470,7 @@ export type ReviewLikeUncheckedUpdateManyWithoutReviewInput = {
 export type ReviewLikeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_sub?: boolean
   review_id?: boolean
+  value?: boolean
   created_at?: boolean
   review?: boolean | Prisma.ReviewDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reviewLike"]>
@@ -442,6 +478,7 @@ export type ReviewLikeSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type ReviewLikeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_sub?: boolean
   review_id?: boolean
+  value?: boolean
   created_at?: boolean
   review?: boolean | Prisma.ReviewDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reviewLike"]>
@@ -449,6 +486,7 @@ export type ReviewLikeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type ReviewLikeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_sub?: boolean
   review_id?: boolean
+  value?: boolean
   created_at?: boolean
   review?: boolean | Prisma.ReviewDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reviewLike"]>
@@ -456,10 +494,11 @@ export type ReviewLikeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type ReviewLikeSelectScalar = {
   user_sub?: boolean
   review_id?: boolean
+  value?: boolean
   created_at?: boolean
 }
 
-export type ReviewLikeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_sub" | "review_id" | "created_at", ExtArgs["result"]["reviewLike"]>
+export type ReviewLikeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_sub" | "review_id" | "value" | "created_at", ExtArgs["result"]["reviewLike"]>
 export type ReviewLikeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   review?: boolean | Prisma.ReviewDefaultArgs<ExtArgs>
 }
@@ -478,6 +517,7 @@ export type $ReviewLikePayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     user_sub: string
     review_id: number
+    value: number
     created_at: Date
   }, ExtArgs["result"]["reviewLike"]>
   composites: {}
@@ -905,6 +945,7 @@ export interface Prisma__ReviewLikeClient<T, Null = never, ExtArgs extends runti
 export interface ReviewLikeFieldRefs {
   readonly user_sub: Prisma.FieldRef<"ReviewLike", 'String'>
   readonly review_id: Prisma.FieldRef<"ReviewLike", 'Int'>
+  readonly value: Prisma.FieldRef<"ReviewLike", 'Int'>
   readonly created_at: Prisma.FieldRef<"ReviewLike", 'DateTime'>
 }
     

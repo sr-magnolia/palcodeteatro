@@ -11,6 +11,7 @@ import {
   rejectUnknownKeys,
   str,
 } from "@/lib/api";
+import { CANONICAL_COUNTRY, FILTER_COUNTRY_KEYS, filterCountryOf } from "@/lib/catalog";
 
 const PLAY_FIELDS = [
   "title_es",
@@ -135,13 +136,23 @@ function requireSomething(data: Record<string, unknown>, partial: boolean) {
   }
 }
 
+/** Theaters only exist in the supported countries; stores the canonical name (e.g. "mexico" -> "México"). */
+function supportedCountry(body: Record<string, unknown>, required: boolean): string | undefined {
+  const raw = str(body, "country", { required, max: 80 }) as string | undefined;
+  if (raw === undefined) return undefined;
+  const key = filterCountryOf(raw);
+  if (!key) {
+    throw new HttpError(400, `"country" must be one of: ${FILTER_COUNTRY_KEYS.join(", ")}.`);
+  }
+  return CANONICAL_COUNTRY[key];
+}
 export function validateTheater(body: Record<string, unknown>, partial: boolean) {
   rejectUnknownKeys(body, ["name", "city", "country", "is_alternative_venue"]);
   const req = !partial;
   const data = definedOnly({
     name: str(body, "name", { required: req, max: 200 }) as string | undefined,
     city: str(body, "city", { required: req, max: 120 }) as string | undefined,
-    country: str(body, "country", { required: req, max: 80 }) as string | undefined,
+    country: supportedCountry(body, req),
     is_alternative_venue: bool(body, "is_alternative_venue"),
   });
   requireSomething(data, partial);

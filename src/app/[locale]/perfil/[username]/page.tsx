@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
 import { StarRating } from "@/components/ui/StarRating";
+import { AddSeenShows } from "@/components/profile/AddSeenShows";
 import { AdminDashboardLink } from "@/components/profile/AdminDashboardLink";
 import { DailyQuestionsLink } from "@/components/profile/DailyQuestionsLink";
 import { EditProfileLink } from "@/components/profile/EditProfileLink";
@@ -81,6 +82,7 @@ export default async function ProfilePage({
       </header>
 
       <RetentionSection username={profile.user.username} />
+      <AddSeenShows username={profile.user.username} />
       <SeasonProgress username={profile.user.username} />
       <AffinityUsers username={profile.user.username} />
       <WrappedButton username={profile.user.username} />

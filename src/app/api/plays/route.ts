@@ -11,6 +11,7 @@
 import type { NextRequest } from "next/server";
 import { authErrorResponse, requireRole } from "@/lib/auth";
 import { HttpError, errorResponse, readJsonObject } from "@/lib/api";
+import { FILTER_COUNTRIES, filterCountryOf } from "@/lib/catalog";
 import { validatePlay } from "@/lib/catalog-validation";
 import { prisma } from "@/lib/prisma";
 import { getPlayIdsWithMinRating, getPlayRatings } from "@/lib/ratings";
@@ -55,7 +56,13 @@ export async function GET(request: NextRequest) {
     }
 
     const productionWhere: Prisma.ProductionWhereInput = { approval_status: "approved" };
-    if (country) productionWhere.country = { equals: country, mode: "insensitive" };
+    if (country) {
+      // Supported countries (mx | us | uk) match every stored spelling ("mexico" = "México").
+      const key = filterCountryOf(country);
+      productionWhere.country = key
+        ? { in: [...FILTER_COUNTRIES[key]], mode: "insensitive" }
+        : { equals: country, mode: "insensitive" };
+    }
     if (city) productionWhere.city = { equals: city, mode: "insensitive" };
     if (language) productionWhere.language = { equals: language, mode: "insensitive" };
     if (company) {

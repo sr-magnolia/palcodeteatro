@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { PlayCard } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
-import { playTitle, regionOf, type PlaysPage } from "@/lib/catalog";
+import { FILTER_COUNTRY_KEYS, playTitle, regionOf, type PlaysPage } from "@/lib/catalog";
 
 type Filters = {
   q: string;
@@ -108,11 +108,18 @@ export function CatalogBrowser() {
           </label>
           <label className="block text-xs text-gray-400">
             {t("country")}
-            <input
+            <select
               className={`${inputClass} mt-1`}
               value={draft.country}
               onChange={(e) => update("country", e.target.value)}
-            />
+            >
+              <option value="">{t("allCountries")}</option>
+              {FILTER_COUNTRY_KEYS.map((k) => (
+                <option key={k} value={k}>
+                  {t(`country_${k}`)}
+                </option>
+              ))}
+            </select>
           </label>
           <label className="block text-xs text-gray-400">
             {t("city")}

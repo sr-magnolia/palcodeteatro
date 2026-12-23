@@ -7,19 +7,28 @@
  *
  * Body: { entries: [{ production_id, seen_at (YYYY-MM-DD), theater_id?, seat_section?,
  *                     seen_country?, seen_city? }] }  (1-50 entries)
+ * Instead of production_id an entry may send play_id + seen_country (mx | us | uk) +
+ * seen_city, for plays without a production in the catalog: the play's production
+ * in that city is reused, or created as "pending" (see resolvePlayProduction).
  * A performance already in the diary for the same production and date is skipped.
- * Response 201: { created: number, skipped: number }
+ * Response 201: { created: number, skipped: number, production_ids: number[] }
  */
 
 import { authErrorResponse, requireAuth } from "@/lib/auth";
-import { HttpError, errorResponse, readJsonObject, rejectUnknownKeys } from "@/lib/api";
-import { assertDiaryReferencesExist, validateDiaryEntry } from "@/lib/diary-validation";
+import { HttpError, errorResponse, int, readJsonObject, rejectUnknownKeys, str } from "@/lib/api";
+import {
+  assertDiaryReferencesExist,
+  resolvePlayProduction,
+  supportedCountryName,
+  validateDiaryEntry,
+} from "@/lib/diary-validation";
 import { HISTORY_MAX_ENTRIES } from "@/lib/onboarding-constants";
 import { prisma } from "@/lib/prisma";
 import { recordActivity } from "@/lib/streak";
 
 const ENTRY_FIELDS = [
   "production_id",
+  "play_id",
   "seen_at",
   "theater_id",
   "seat_section",
@@ -38,15 +47,48 @@ export async function POST(request: Request) {
       throw new HttpError(400, `"entries" must be an array of 1-${HISTORY_MAX_ENTRIES} items.`);
     }
 
-    const entries = raw.map((e) => {
+    // Validate every entry before touching the database.
+    const parsed = raw.map((e) => {
       if (typeof e !== "object" || e === null || Array.isArray(e)) {
         throw new HttpError(400, `Each entry must be a JSON object.`);
       }
       const obj = e as Record<string, unknown>;
       rejectUnknownKeys(obj, ENTRY_FIELDS);
-      return validateDiaryEntry(obj, false, { simplified: true });
+      if (obj.play_id === undefined) {
+        return { data: validateDiaryEntry(obj, false, { simplified: true }), byPlay: null };
+      }
+      if (obj.production_id !== undefined) {
+        throw new HttpError(400, `Send either "production_id" or "play_id", not both.`);
+      }
+      const playId = int(obj, "play_id", { required: true, min: 1, max: 2147483647 }) as number;
+      const country = supportedCountryName(obj.seen_country);
+      const city = (str(obj, "seen_city", { required: true, max: 100 }) as string).trim();
+      if (!city) throw new HttpError(400, `"seen_city" is required.`);
+      const rest = { ...obj };
+      delete rest.play_id;
+      // production_id is a placeholder here; it is resolved below.
+      const data = validateDiaryEntry(
+        { ...rest, production_id: 1, seen_country: country, seen_city: city },
+        false,
+        { simplified: true },
+      );
+      return { data, byPlay: { playId, country, city } };
     });
-    for (const data of entries) await assertDiaryReferencesExist(data);
+
+    const entries = [];
+    for (const { data, byPlay } of parsed) {
+      if (byPlay) {
+        data.production_id = await resolvePlayProduction(
+          user.sub,
+          byPlay.playId,
+          byPlay.country,
+          byPlay.city,
+        );
+      } else {
+        await assertDiaryReferencesExist(data);
+      }
+      entries.push(data);
+    }
 
     const existing = await prisma.diaryEntry.findMany({
       where: { user_sub: user.sub, production_id: { in: entries.map((d) => d.production_id!) } },
@@ -77,7 +119,12 @@ export async function POST(request: Request) {
     }
     if (fresh.length > 0) await recordActivity(user);
     return Response.json(
-      { created: fresh.length, skipped: entries.length - fresh.length },
+      {
+        created: fresh.length,
+        skipped: entries.length - fresh.length,
+        // Same order as the request, so play_id entries learn their production.
+        production_ids: entries.map((d) => d.production_id!),
+      },
       { status: 201 },
     );
   } catch (err) {
