@@ -21,7 +21,7 @@ There is no Gen 2 backend, no Cognito user pool and no `DATABASE_URL`.
   the user's roles from `user_roles`. The JWT `sub` is stored in `users.cognito_sub` (legacy column name).
 - **Database:** `src/lib/prisma.ts` connects Prisma through `@aws-amplifygen3/db-js` (short-lived token,
   no password). This is the admin role, which RLS does not filter; the browser never uses the Data API,
-  so the tables have RLS on and no grants (`migrations/20260101000000_init.sql`).
+  so the tables have RLS on and no grants (`migrations/20260101000000_server_only_access.sql`).
 - **S3:** `src/lib/storage.ts` and `src/lib/cards.ts` read `BUCKET_NAME` / `BUCKET_REGION` from the
   integration. `productions/*` is private (pre-signed URLs); `cards/*` is public-read by bucket policy.
 
