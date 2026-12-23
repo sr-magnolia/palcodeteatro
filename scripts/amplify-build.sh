@@ -13,4 +13,6 @@ bash scripts/check-required-env.sh
 # Expose runtime server vars to the SSR runtime (names only).
 env | grep -E '^(AMPLIFY_|BUCKET_|DATABASE_POOL_MAX|S3_CARDS_PUBLIC_URL|APP_)' > .env.production || true
 npm run build
-npx @aws-amplifygen3/adapter-nextjs
+# Pinned: 1.1.1 adds prerender-artifact routing rules that the edge rejects
+# ("Routing rules contain 3 rule(s) the edge would not serve"). Re-test before bumping.
+npx --yes @aws-amplifygen3/adapter-nextjs@1.1.0
