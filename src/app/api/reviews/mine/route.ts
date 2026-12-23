@@ -10,6 +10,7 @@ import { authErrorResponse, requireAuth } from "@/lib/auth";
 import { HttpError, errorResponse, parseId } from "@/lib/api";
 import { getAuthors, toPublicReview } from "@/lib/review-validation";
 import { prisma } from "@/lib/prisma";
+import { getVoteCounts } from "@/lib/review-votes";
 
 export async function GET(request: NextRequest) {
   try {
@@ -21,7 +22,8 @@ export async function GET(request: NextRequest) {
     });
     if (!review) return Response.json({ data: null });
     const author = (await getAuthors([user.sub])).get(user.sub) ?? null;
-    return Response.json({ data: toPublicReview(review, user.sub, author) });
+    const votes = (await getVoteCounts([review.id])).get(review.id);
+    return Response.json({ data: toPublicReview(review, user.sub, author, votes) });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);

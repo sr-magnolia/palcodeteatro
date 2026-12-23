@@ -3067,6 +3067,7 @@ export type ReviewCategoryScalarFieldEnum = (typeof ReviewCategoryScalarFieldEnu
 export const ReviewLikeScalarFieldEnum = {
   user_sub: 'user_sub',
   review_id: 'review_id',
+  value: 'value',
   created_at: 'created_at'
 } as const
 

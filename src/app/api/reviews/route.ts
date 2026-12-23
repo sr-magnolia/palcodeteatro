@@ -32,6 +32,7 @@ import {
 } from "@/lib/review-validation";
 import { prisma } from "@/lib/prisma";
 import { recordActivity } from "@/lib/streak";
+import { getVoteCounts } from "@/lib/review-votes";
 
 function intParam(sp: URLSearchParams, key: string, def: number, min: number, max: number) {
   const raw = sp.get(key);
@@ -71,14 +72,19 @@ export async function GET(request: NextRequest) {
         include: {
           categories: { orderBy: { id: "asc" } },
           _count: { select: { likes: true } },
-          likes: viewer ? { where: { user_sub: viewer.sub }, select: { user_sub: true } } : false,
+          likes: viewer ? { where: { user_sub: viewer.sub }, select: { value: true } } : false,
         },
       }),
       getCategoryAverages(where),
     ]);
 
-    const authors = await getAuthors(reviews.map((r) => r.user_sub));
-    const data = reviews.map((r) => toPublicReview(r, viewer?.sub, authors.get(r.user_sub)));
+    const [authors, votes] = await Promise.all([
+      getAuthors(reviews.map((r) => r.user_sub)),
+      getVoteCounts(reviews.map((r) => r.id)),
+    ]);
+    const data = reviews.map((r) =>
+      toPublicReview(r, viewer?.sub, authors.get(r.user_sub), votes.get(r.id))
+    );
     return Response.json({ data, page, pageSize, total, category_averages: categoryAverages });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);

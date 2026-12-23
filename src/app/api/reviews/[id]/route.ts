@@ -14,6 +14,7 @@ import { authErrorResponse, requireAuth } from "@/lib/auth";
 import { HttpError, errorResponse, parseId, readJsonObject } from "@/lib/api";
 import { getAuthors, toPublicReview, validateReview } from "@/lib/review-validation";
 import { prisma } from "@/lib/prisma";
+import { getVoteCounts } from "@/lib/review-votes";
 
 async function findOwned(id: number, userSub: string) {
   const review = await prisma.review.findUnique({ where: { id }, select: { user_sub: true } });
@@ -41,7 +42,8 @@ export async function PUT(request: Request, ctx: { params: Promise<{ id: string 
       });
     });
     const author = (await getAuthors([user.sub])).get(user.sub) ?? null;
-    return Response.json(toPublicReview(review, user.sub, author));
+    const votes = (await getVoteCounts([id])).get(id);
+    return Response.json(toPublicReview(review, user.sub, author, votes));
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);

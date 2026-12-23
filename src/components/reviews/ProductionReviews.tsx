@@ -9,6 +9,7 @@ import { StarRating } from "@/components/ui/StarRating";
 import { RadarChart, type CategoryAverage } from "@/components/reviews/RadarChart";
 import { Link } from "@/i18n/navigation";
 import { ReviewForm, type EditableReview } from "@/components/reviews/ReviewForm";
+import { VoteButtons } from "@/components/reviews/VoteButtons";
 import { authFetch, getIdToken } from "@/lib/client-auth";
 import { formatDate } from "@/lib/format";
 import type { Review } from "@/lib/catalog";
@@ -69,7 +70,8 @@ export function ProductionReviews({ productionId }: { productionId: number }) {
       const qs = new URLSearchParams({ productionId: String(productionId) });
       if (filter !== "all") qs.set("language", filter);
       try {
-        const res = await fetch(`/api/reviews?${qs}`, { signal });
+        // authFetch sends the token when signed in, so the response includes my_vote and is_mine.
+        const res = await authFetch(`/api/reviews?${qs}`, { signal });
         if (!res.ok) throw new Error(String(res.status));
         setResult((await res.json()) as ReviewsResponse);
         setFailed(false);
@@ -184,6 +186,7 @@ export function ProductionReviews({ productionId }: { productionId: number }) {
                         {r.review_text}
                       </p>
                     )}
+                    <VoteButtons review={r} />
                   </Card>
                 </li>
               ))}

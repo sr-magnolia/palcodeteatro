@@ -32,6 +32,9 @@ const categoryRows = [
   { category: "performance", score: 4 },
 ];
 
+type VoteKey = { user_sub_review_id: { user_sub: string; review_id: number } };
+const voteKey = (w: VoteKey) => `${w.user_sub_review_id.user_sub}:${w.user_sub_review_id.review_id}`;
+const votes = new Map<string, number>();
 // What the (user_sub, production_id) unique lookup returns; null = no review yet.
 let existingReview: { id: number } | null = null;
 let seenDiary: { production_id: number }[] = [];
@@ -56,6 +59,40 @@ const fakePrisma = {
     delete: rec("review.delete", {}),
   },
   reviewReport: { updateMany: rec("reviewReport.updateMany", { count: 1 }) },
+  // In-memory votes keyed "<sub>:<review_id>"; value 1 = like, -1 = dislike.
+  reviewLike: {
+    findUnique: async ({ where }: { where: VoteKey }) => {
+      const k = voteKey(where);
+      return votes.has(k) ? { value: votes.get(k) } : null;
+    },
+    create: async ({ data }: { data: { user_sub: string; review_id: number; value: number } }) => {
+      votes.set(`${data.user_sub}:${data.review_id}`, data.value);
+      return data;
+    },
+    update: async ({ where, data }: { where: VoteKey; data: { value: number } }) => {
+      votes.set(voteKey(where), data.value);
+      return data;
+    },
+    delete: async ({ where }: { where: VoteKey }) => {
+      votes.delete(voteKey(where));
+      return {};
+    },
+    groupBy: async ({ where }: { where: { review_id: { in: number[] } } }) => {
+      const out = new Map<string, { review_id: number; value: number; n: number }>();
+      for (const [k, value] of votes) {
+        const review_id = Number(k.split(":")[1]);
+        if (!where.review_id.in.includes(review_id)) continue;
+        const g = out.get(`${review_id}:${value}`) ?? { review_id, value, n: 0 };
+        g.n += 1;
+        out.set(`${review_id}:${value}`, g);
+      }
+      return [...out.values()].map((g) => ({
+        review_id: g.review_id,
+        value: g.value,
+        _count: { _all: g.n },
+      }));
+    },
+  },
   reviewCategory: {
     // Emulates Postgres: applies `where.score.not = null`, groups, averages.
     groupBy: async (args: { where: { score?: { not: null } } }) => {
@@ -89,6 +126,8 @@ const fakePrisma = {
 let mintToken: (o?: { sub?: string; groups?: string[] }) => Promise<string>;
 let diary: { GET: Handler; POST: Handler };
 let reviews: { GET: Handler; POST: Handler };
+let likeRoute: { POST: (req: NextRequest, ctx: { params: Promise<{ id: string }> }) => Promise<Response> };
+let dislikeRoute: typeof likeRoute;
 let reviewById: {
   PUT: (req: NextRequest, ctx: { params: Promise<{ id: string }> }) => Promise<Response>;
 };
@@ -111,6 +150,8 @@ before(async () => {
   diary = (await import("@/app/api/diary/route")) as never;
   reviews = (await import("@/app/api/reviews/route")) as never;
   reviewById = (await import("@/app/api/reviews/[id]/route")) as never;
+  likeRoute = (await import("@/app/api/reviews/[id]/like/route")) as never;
+  dislikeRoute = (await import("@/app/api/reviews/[id]/dislike/route")) as never;
   killSpare = (await import("@/app/api/games/kill-spare/route")) as never;
   moderate = (await import("@/app/api/admin/moderate/route")) as never;
 });
@@ -211,6 +252,39 @@ test("POST /api/reviews returns 409 when the user already reviewed the productio
   existingReview = null;
   assert.equal(res.status, 409);
   assert.equal(calls.filter((c) => c.name === "review.create").length, 0);
+});
+
+test("like and dislike: one vote per user, same vote toggles off, other vote switches", async () => {
+  votes.clear();
+  const voter = await mintToken({ sub: "sub-voter" });
+  const vote = async (route: typeof likeRoute) => {
+    const res = await route.POST(req("/api/reviews/7/x", { method: "POST", token: voter }), {
+      params: Promise.resolve({ id: "7" }),
+    });
+    assert.equal(res.status, 200);
+    return (await res.json()) as { my_vote: string | null; like_count: number; dislike_count: number };
+  };
+  assert.deepEqual(await vote(likeRoute), { my_vote: "like", liked: true, like_count: 1, dislike_count: 0 });
+  // Disliking switches the vote instead of adding a second one.
+  assert.deepEqual(await vote(dislikeRoute), { my_vote: "dislike", liked: false, like_count: 0, dislike_count: 1 });
+  // Same vote again removes it.
+  assert.deepEqual(await vote(dislikeRoute), { my_vote: null, liked: false, like_count: 0, dislike_count: 0 });
+});
+
+test("voting on your own review returns 422 and anonymous voting 401", async () => {
+  votes.clear();
+  const own = await mintToken(); // sub-test-1 owns review 7 in the fake
+  for (const route of [likeRoute, dislikeRoute]) {
+    const res = await route.POST(req("/api/reviews/7/x", { method: "POST", token: own }), {
+      params: Promise.resolve({ id: "7" }),
+    });
+    assert.equal(res.status, 422);
+    const anon = await route.POST(req("/api/reviews/7/x", { method: "POST" }), {
+      params: Promise.resolve({ id: "7" }),
+    });
+    assert.equal(anon.status, 401);
+  }
+  assert.equal(votes.size, 0);
 });
 
 test("PUT /api/reviews/[id] marks the review as edited", async () => {

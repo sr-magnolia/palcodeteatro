@@ -6,6 +6,7 @@ import type { Prisma } from "../../generated/prisma/client";
 import { regionOf } from "@/lib/catalog";
 import { HttpError, definedOnly, int, rejectUnknownKeys, str } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
+import { voteKindOf, type VoteCounts } from "@/lib/review-votes";
 
 import {
   REVIEW_CATEGORIES,
@@ -164,16 +165,20 @@ type ReviewRow = {
   overall_score: { toNumber(): number } | number | null;
   categories?: { category: string; score: number | null }[];
   _count?: { likes: number };
-  likes?: unknown[];
+  /** The viewer's own vote row, when it was requested. */
+  likes?: { value?: number }[];
 };
 
 /** Strips the author sub, converts Decimal to number and flattens like data. */
 export function toPublicReview<T extends ReviewRow>(
   review: T,
   viewerSub?: string | null,
-  author?: ReviewAuthor | null
+  author?: ReviewAuthor | null,
+  votes?: VoteCounts
 ) {
+  // _count is dropped on purpose: it counts likes and dislikes together.
   const { likes, _count, ...rest } = review;
+  const my_vote = viewerSub ? voteKindOf(likes?.[0]?.value ?? (likes?.length ? 1 : null)) : null;
   return {
     ...rest,
     user_sub: undefined,
@@ -183,8 +188,10 @@ export function toPublicReview<T extends ReviewRow>(
         : typeof review.overall_score === "number"
           ? review.overall_score
           : review.overall_score.toNumber(),
-    like_count: _count?.likes ?? 0,
-    liked_by_me: viewerSub ? (likes?.length ?? 0) > 0 : false,
+    like_count: votes?.like_count ?? 0,
+    dislike_count: votes?.dislike_count ?? 0,
+    my_vote,
+    liked_by_me: my_vote === "like",
     is_mine: viewerSub ? review.user_sub === viewerSub : false,
     author: author ?? null,
   };

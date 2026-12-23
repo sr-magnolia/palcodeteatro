@@ -376,6 +376,8 @@ model ReviewCategory {
 model ReviewLike {
   user_sub   String
   review_id  Int
+  // 1 = like, -1 = dislike (rows created before dislikes existed are likes).
+  value      Int      @default(1) @db.SmallInt
   created_at DateTime @default(now())
 
   review Review @relation(fields: [review_id], references: [id], onDelete: Cascade)

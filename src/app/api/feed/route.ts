@@ -15,7 +15,8 @@ import { ensureUser } from "@/lib/users";
 
 export async function GET(request: NextRequest) {
   try {
-    const caller = await ensureUser(await requireAuth(request));
+    const user = await requireAuth(request);
+    const caller = await ensureUser(user);
     const sp = request.nextUrl.searchParams;
 
     let limit = FEED_DEFAULT_PAGE_SIZE;
@@ -36,7 +37,7 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    return Response.json(await getFeed(caller.id, { limit, before }));
+    return Response.json(await getFeed(caller.id, { limit, before, viewerSub: user.sub }));
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);
