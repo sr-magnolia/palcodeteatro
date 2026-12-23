@@ -106,7 +106,7 @@ export function ProductionReviews({ productionId }: { productionId: number }) {
   }, [productionId]);
 
   return (
-    <section className="mt-10">
+    <section id="reviews" className="mt-10">
       <h2 className="mb-4 font-serif text-2xl font-semibold text-white">{t("reviews")}</h2>
 
       <div

@@ -15,6 +15,7 @@ import {
   type ProductionDetail,
 } from "@/lib/catalog";
 import { formatRunDates } from "@/lib/format";
+import { MarkSeenButton } from "@/components/diary/MarkSeenButton";
 import { AddToListButton } from "@/components/lists/AddToListButton";
 import { FollowCompanyButton } from "@/components/profile/FollowCompanyButton";
 import { ProductionReviews } from "@/components/reviews/ProductionReviews";
@@ -93,6 +94,12 @@ export default async function ProductionPage({
           </span>
         </div>
         <div className="mt-4 flex flex-wrap items-start gap-3">
+          <MarkSeenButton
+            productionId={production.id}
+            country={production.country}
+            city={production.city}
+            theaterId={production.theater?.id ?? null}
+          />
           <AddToListButton productionId={production.id} />
           {production.companies.map((c) => (
             <FollowCompanyButton key={c.id} companyId={c.id} name={c.name} />
