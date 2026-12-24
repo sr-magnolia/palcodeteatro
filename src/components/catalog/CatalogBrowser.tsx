@@ -230,6 +230,7 @@ export function CatalogBrowser() {
                 <Link key={play.id} href={`/catalogo/${play.id}`} className="block">
                   <PlayCard
                     title={playTitle(play, locale).text ?? ""}
+                    imageUrl={play.photo_url ?? undefined}
                     rating={average !== null ? average.toFixed(1) : undefined}
                     regionLabel={<RegionTag region={regionOf(play.origin_country)} compact />}
                   />

@@ -15,6 +15,7 @@ import { FILTER_COUNTRIES, filterCountryOf } from "@/lib/catalog";
 import { validatePlay } from "@/lib/catalog-validation";
 import { prisma } from "@/lib/prisma";
 import { getPlayIdsWithMinRating, getPlayRatings } from "@/lib/ratings";
+import { playPhotoUrl } from "@/lib/play-photo";
 import type { Prisma } from "../../../../generated/prisma/client";
 
 function param(sp: URLSearchParams, key: string, max = 120): string | undefined {
@@ -104,11 +105,14 @@ export async function GET(request: NextRequest) {
     ]);
 
     const ratings = await getPlayRatings(plays.map((p) => p.id));
-    const data = plays.map(({ _count, ...play }) => ({
-      ...play,
-      production_count: _count.productions,
-      rating: ratings.get(play.id) ?? { average: null, count: 0 },
-    }));
+    const data = await Promise.all(
+      plays.map(async ({ _count, photo_key, ...play }) => ({
+        ...play,
+        photo_url: await playPhotoUrl(photo_key),
+        production_count: _count.productions,
+        rating: ratings.get(play.id) ?? { average: null, count: 0 },
+      })),
+    );
 
     return Response.json({ data, page, pageSize, total });
   } catch (err) {
