@@ -16,6 +16,8 @@ export type PlaySummary = {
   genre: string;
   origin_country: string;
   premiere_year: number | null;
+  /** Short-lived pre-signed URL of the poster, if any. */
+  photo_url?: string | null;
   production_count: number;
   rating: RatingSummary;
 };

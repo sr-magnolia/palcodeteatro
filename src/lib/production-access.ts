@@ -5,6 +5,7 @@
 import { AuthError, requireAuth, type CognitoUser } from "@/lib/auth";
 import { HttpError } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
+import { ensureUser } from "@/lib/users";
 
 /**
  * Allows `admin` and `producer` groups. The `producer` role (user_roles) is only
@@ -47,4 +48,33 @@ export async function assertReferencesExist(data: {
     throw new HttpError(400, `"company_ids" must only reference existing companies.`);
   }
   if (!theater) throw new HttpError(400, `"theater_id" does not reference an existing theater.`);
+}
+
+/**
+ * Admin, or a verified producer tied to the play: they created one of its
+ * productions or belong (company_members) to a company that produces one.
+ * 401/403 otherwise, 404 if the play does not exist.
+ */
+export async function requirePlayEditor(request: Request, playId: number) {
+  const { user, isAdmin } = await requireProductionWriter(request);
+  const play = await prisma.play.findUnique({
+    where: { id: playId },
+    select: { id: true, photo_key: true },
+  });
+  if (!play) throw new HttpError(404, "Play not found.");
+  if (!isAdmin) {
+    const caller = await ensureUser(user);
+    const linked = await prisma.production.findFirst({
+      where: {
+        play_id: playId,
+        OR: [
+          { created_by_sub: user.sub },
+          { companies: { some: { company: { members: { some: { user_id: caller.id } } } } } },
+        ],
+      },
+      select: { id: true },
+    });
+    if (!linked) throw new AuthError(403, "You can only edit plays you produce.");
+  }
+  return { user, isAdmin, play };
 }

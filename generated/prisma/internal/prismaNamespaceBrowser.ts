@@ -110,7 +110,8 @@ export const PlayScalarFieldEnum = {
   genre: 'genre',
   origin_country: 'origin_country',
   premiere_year: 'premiere_year',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  photo_key: 'photo_key'
 } as const
 
 export type PlayScalarFieldEnum = (typeof PlayScalarFieldEnum)[keyof typeof PlayScalarFieldEnum]
