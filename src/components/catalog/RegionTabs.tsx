@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
-import { REGIONS, playTitle, type ProductionsPage, type Region } from "@/lib/catalog";
+import { DEFAULT_POSTER_URL, REGIONS, playTitle, type ProductionsPage, type Region } from "@/lib/catalog";
 import { formatRunDates } from "@/lib/format";
 
 const PAGE_SIZE = 12;
@@ -129,15 +129,13 @@ export function RegionTabs() {
               <li key={p.id}>
                 <Link href={`/producciones/${p.id}`} className="block h-full">
                   <Card noPadding className="h-full overflow-hidden transition-colors hover:border-palco-gold/40">
-                    {p.play_photo_url && (
-                      // Pre-signed, short-lived URL: plain <img> avoids optimizer caching.
-                      <img
-                        src={p.play_photo_url}
+                    {/* Pre-signed, short-lived URL: plain <img> avoids optimizer caching. */}
+                    <img
+                        src={p.play_photo_url || DEFAULT_POSTER_URL}
                         alt={playTitle(p.play, locale).text ?? ""}
                         loading="lazy"
-                        className="aspect-[16/9] w-full object-cover"
-                      />
-                    )}
+                        className={`aspect-[16/9] w-full ${p.play_photo_url ? "object-cover" : "bg-black object-contain"}`}
+                    />
                     <div className="p-4">
                     <h3 className="font-serif text-lg font-semibold text-white">
                       {playTitle(p.play, locale).text}

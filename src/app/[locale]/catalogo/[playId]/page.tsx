@@ -8,7 +8,7 @@ import { StarRating } from "@/components/ui/StarRating";
 import { LanguageFallbackLabel } from "@/components/catalog/LanguageFallbackLabel";
 import { PlayManager } from "@/components/catalog/PlayManager";
 import { fetchApi } from "@/lib/api-server";
-import { pickText, playTitle, regionOf, runStatus, type PlayDetail } from "@/lib/catalog";
+import { pickText, playTitle, regionOf, runStatus, DEFAULT_POSTER_URL, type PlayDetail } from "@/lib/catalog";
 import { formatRunDates } from "@/lib/format";
 
 export default async function PlayPage({
@@ -38,18 +38,7 @@ export default async function PlayPage({
 
       <header className="mt-4 flex flex-col gap-6 sm:flex-row">
         <div className="relative aspect-[2/3] w-48 shrink-0 overflow-hidden rounded-lg border border-palco-border bg-palco-surface-2 sm:w-56">
-          {play.photo_url ? (
-            // Pre-signed S3 URL (expires); a plain <img> avoids image-optimizer caching of it.
-            <img
-              src={play.photo_url}
-              alt={t("posterAlt", { title: title.text ?? "" })}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm text-gray-600">
-              {t("noPoster")}
-            </div>
-          )}
+          <img src={play.photo_url || DEFAULT_POSTER_URL} alt={t("posterAlt", { title: title.text ?? "" })} className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className="min-w-0 flex-1">
           <h1 className="font-serif text-4xl font-bold text-white">
