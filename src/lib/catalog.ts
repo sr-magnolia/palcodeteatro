@@ -159,6 +159,9 @@ export function playTitle(play: { title_es: string; title_en: string }, locale: 
 
 export type Region = "mx" | "us" | "intl";
 
+/** Poster shown when a play has no uploaded image. */
+export const DEFAULT_POSTER_URL = "/playbill-not-found.jpg";
+
 export const REGIONS: readonly Region[] = ["mx", "us", "intl"];
 
 /** Lowercase country spellings that belong to the "mx" and "us" regions. */

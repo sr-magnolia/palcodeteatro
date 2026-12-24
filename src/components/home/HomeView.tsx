@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
 import { Link } from "@/i18n/navigation";
-import { playTitle } from "@/lib/catalog";
+import { DEFAULT_POSTER_URL, playTitle } from "@/lib/catalog";
 import { authFetch } from "@/lib/client-auth";
 import { formatDate } from "@/lib/format";
 import type { HomeActivityItem, HomeData, HomeProduction } from "@/lib/home";
@@ -131,11 +131,19 @@ function ProductionGrid({
 }) {
   const t = useTranslations("home");
   return (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
       {items.map((p) => (
         <li key={p.id}>
           <Link href={`/producciones/${p.id}`} className="block h-full">
-            <Card className="h-full transition-colors hover:border-palco-gold/40">
+            <Card noPadding className="h-full overflow-hidden transition-colors hover:border-palco-gold/40">
+              {/* Pre-signed, short-lived URL: plain <img> avoids optimizer caching. */}
+              <img
+                src={p.photo_url || DEFAULT_POSTER_URL}
+                alt={playTitle(p, locale).text ?? ""}
+                loading="lazy"
+                className="aspect-[2/3] w-full object-cover"
+              />
+              <div className="p-4">
               <h3 className="font-serif text-base font-semibold text-white">
                 {playTitle(p, locale).text}
               </h3>
@@ -154,6 +162,7 @@ function ProductionGrid({
                     {t("activityCount", { count: p.activity })}
                   </span>
                 )}
+              </div>
               </div>
             </Card>
           </Link>

@@ -10,6 +10,7 @@
 import type { Prisma } from "../../generated/prisma/client";
 import { REGION_COUNTRIES, regionOf, type Region } from "@/lib/catalog";
 import { getFeed, type FeedItem } from "@/lib/feed";
+import { playPhotoUrl } from "@/lib/play-photo";
 import { prisma } from "@/lib/prisma";
 
 export const POPULAR_WINDOW_DAYS = 7;
@@ -29,7 +30,7 @@ export type HomeProduction = {
   end_date: string | null;
   /** Reviews + diary entries logged in the popularity window (popular section only). */
   activity?: number;
-  /** Short-lived pre-signed URL of the play poster (set by the travel section). */
+  /** Short-lived pre-signed URL of the play poster. */
   photo_url?: string | null;
 };
 
@@ -91,6 +92,15 @@ export function toHomeProduction(p: ProductionRow, activity?: number): HomeProdu
   };
 }
 
+/** Adds the pre-signed poster URL of each production's play. */
+async function withPosters(
+  rows: { item: HomeProduction; photoKey: string | null }[],
+): Promise<HomeProduction[]> {
+  return Promise.all(
+    rows.map(async ({ item, photoKey }) => ({ ...item, photo_url: await playPhotoUrl(photoKey) })),
+  );
+}
+
 /** Productions with the most reviews + diary entries in the last 7 days. */
 export async function getPopularThisWeek(
   region: Region | null,
@@ -121,9 +131,9 @@ export async function getPopularThisWeek(
     select: productionSelect,
   });
 
-  return rows
-    .map((p) => toHomeProduction(p, activity.get(p.id) ?? 0))
-    .sort((a, b) => {
+  const sorted = rows
+    .map((p) => ({ item: toHomeProduction(p, activity.get(p.id) ?? 0), photoKey: p.play.photo_key }))
+    .sort(({ item: a }, { item: b }) => {
       // Most activity first; ties go to the user's region, then to the lowest id.
       const byActivity = (b.activity ?? 0) - (a.activity ?? 0);
       if (byActivity !== 0) return byActivity;
@@ -134,6 +144,7 @@ export async function getPopularThisWeek(
       return a.id - b.id;
     })
     .slice(0, HOME_SECTION_SIZE);
+  return withPosters(sorted);
 }
 
 /** Approved productions opening within the next 30 days (in `region` when known). */
@@ -152,7 +163,7 @@ export async function getUpcomingPremieres(
     orderBy: [{ start_date: "asc" }, { id: "asc" }],
     take: HOME_SECTION_SIZE,
   });
-  return rows.map((p) => toHomeProduction(p));
+  return withPosters(rows.map((p) => ({ item: toHomeProduction(p), photoKey: p.play.photo_key })));
 }
 
 /** Latest reviews and viewed performances of the users `userId` follows. */

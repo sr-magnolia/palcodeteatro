@@ -393,6 +393,10 @@
     "statusCancelled": "Cancelada",
     "delete": "Eliminar",
     "confirmDelete": "¿Eliminar esta función?",
+    "runDates": "Fechas de la temporada",
+    "runStart": "Inicio",
+    "runEnd": "Fin",
+    "saveDates": "Guardar fechas",
     "tourTitle": "Gira",
     "noTour": "Sin gira",
     "tourOrder": "Parada n.º",
@@ -401,6 +405,9 @@
     "createTour": "Crear y asignar",
     "cancelProduction": "Cancelar esta temporada",
     "reactivateProduction": "Reactivar temporada",
+    "deleteProduction": "Eliminar producción",
+    "confirmDeleteProduction": "¿Eliminar esta producción y todas sus funciones? Esta acción no se puede deshacer.",
+    "deleteBlocked": "No se puede eliminar: hay reseñas, diarios o listas que la usan. Cancela la temporada en su lugar.",
     "saved": "Cambios guardados.",
     "error": "No se pudo guardar."
   },
@@ -622,7 +629,6 @@
   },
   "adminDailyQuestion": {
     "title": "Preguntas del día",
-    "link": "Preguntas del día",
     "noAccess": "Solo administradores y productores verificados pueden gestionar las preguntas del día.",
     "language": "Idioma",
     "question": "Pregunta",
