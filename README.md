@@ -1,385 +1,402 @@
 # Palco
 
-Una red social para amantes del teatro, inspirada en Letterboxd. Los usuarios pueden registrar, valorar, reseñar y descubrir obras teatrales en México, Estados Unidos y el resto del mundo, y conectar con otros espectadores sin importar dónde vieron la función.
+> 🇪🇸 [Leer en español](README.es.md)
+
+A social network for theatre lovers, inspired by Letterboxd. Users can log, rate, review and discover plays in Mexico, the United States and the rest of the world, and connect with other audience members no matter where they saw the show.
 
 ---
 
 ## Stack
 
-| Capa | Tecnología | Servicio AWS |
+| Layer | Technology | AWS service |
 |---|---|---|
-| Frontend | Next.js + TypeScript, Tailwind CSS | Amplify Hosting (CDN global) |
-| Backend | Next.js API Routes (serverless) | AWS Lambda vía Amplify |
-| Base de datos | PostgreSQL + Prisma ORM | Amplify PostgreSQL (Aurora Serverless v2) |
-| Autenticación | Amplify Gen 3 (email + contraseña) | `@aws-amplifygen3/backend-client-js` |
-| Almacenamiento de archivos | AWS SDK v3 | Amplify Storage (S3) |
+| Frontend | Next.js + TypeScript, Tailwind CSS | Amplify Hosting (global CDN) |
+| Backend | Next.js API Routes (serverless) | AWS Lambda via Amplify |
+| Database | PostgreSQL + Prisma ORM | Amplify PostgreSQL (Aurora Serverless v2) |
+| Authentication | Amplify Gen 3 (email + password) | `@aws-amplifygen3/backend-client-js` |
+| File storage | AWS SDK v3 | Amplify Storage (S3) |
 | CI/CD | Git-push deploy | Amplify Hosting pipelines |
 
-> **Por qué Next.js sobre Express:** Amplify despliega Next.js de forma nativa — detecta el framework, construye la app y sirve las API Routes como funciones Lambda sin configuración adicional. Express requeriría un contenedor o una Lambda manual.
+> **Why Next.js over Express:** Amplify deploys Next.js natively. It detects the framework, builds the app and serves API Routes as Lambda functions with no extra configuration. Express would need a container or a manual Lambda setup.
 
 ---
 
-## Funcionalidades
+## Getting started
 
-### Catálogo de obras
+```bash
+npm install
+npm run dev          # start the dev server
+npm run build        # production build
+npm test             # run the test suite
+npm run lint         # lint src/
+npm run db:migrate   # apply database migrations
+npm run db:seed      # seed the database
+npm run db:studio    # open Prisma Studio
+```
 
-- Ficha de cada obra: título, compañía, director/a, elenco, género (drama, comedia, musical, danza, ópera…), país de origen, año de estreno, sinopsis y fotos de producción
-- Cada obra puede tener **múltiples producciones** independientes: una versión en CDMX, otra en Broadway, otra en el West End, etc., cada una con su propio teatro, fechas, compañía y elenco
-- Búsqueda y filtros por género, país, ciudad, teatro, idioma, compañía y valoración media
-- Secciones editoriales por región: **México**, **Broadway / Off-Broadway**, **West End** y **Resto del mundo**
+Copy `.env.example` to `.env.local` and fill in the values before running the app.
 
-### Geografía y regiones
+---
 
-La plataforma organiza el contenido en tres ámbitos geográficos con identidad propia:
+## Features
 
-**México**
-- Cartelera por ciudad: CDMX, Guadalajara, Monterrey y más
-- Teatros nacionales indexados (Bellas Artes, Insurgentes, Hidalgo, foros alternativos…)
-- Integración futura con Ticketmaster MX y boletia.com
+### Play catalog
 
-**Estados Unidos**
-- Circuito Broadway (Great White Way) y Off-Broadway en Nueva York
-- Circuito nacional (touring productions) con ciudades y fechas
-- Integración futura con Telecharge y Broadway.com
+- Each play has a page with title, company, director, cast, genre (drama, comedy, musical, dance, opera…), country of origin, premiere year, synopsis and production photos
+- Each play can have **multiple independent productions**: a Mexico City version, a Broadway one, a West End one, and so on, each with its own theatre, dates, company and cast
+- Search and filters by genre, country, city, theatre, language, company and average rating
+- Editorial sections by region: **Mexico**, **Broadway / Off-Broadway**, **West End** and **Rest of the world**
 
-**Resto del mundo**
-- West End (Londres), teatros europeos, latinoamérica fuera de México y giras internacionales
-- Campo de idioma original y idioma de la producción vista (útil para obras en inglés vistas desde México)
+### Geography and regions
 
-### Perfil de usuario
+The platform organizes content into three geographic areas, each with its own identity:
 
-- Registro / login con email o OAuth
-- **País de origen del usuario** (México, EE. UU. u otro) para personalizar la cartelera por defecto, sin restringir qué puede registrar
-- **Idioma de la interfaz:** español o inglés, configurable en cualquier momento desde ajustes; afecta toda la UI, las plantillas de reseña y las notificaciones
-- **Idioma de reseñas preferido:** independiente del idioma de la interfaz — un usuario puede tener la app en inglés y escribir sus reseñas en español, o viceversa
-- Diario teatral: log de obras vistas con fecha, ciudad, teatro, sala y nota personal
-- Al registrar una función el usuario indica el **país y ciudad donde la vio** — permite a un usuario mexicano registrar una función de Broadway durante un viaje a Nueva York con el mismo flujo que una obra en CDMX
-- Valoración de 0,5 a 5 estrellas
-- Listas personalizadas (p. ej. "Broadway visto en viajes", "Temporadas en CDMX", "West End pendiente")
-- Wishlist de obras pendientes, organizable por región
-- Estadísticas: obras vistas por país/ciudad, géneros favoritos, compañías más seguidas, países visitados por el teatro
+**Mexico**
+- Listings by city: Mexico City, Guadalajara, Monterrey and more
+- Indexed national theatres (Bellas Artes, Insurgentes, Hidalgo, alternative venues…)
+- Future integration with Ticketmaster MX and boletia.com
 
-### Reseñas y actividad social
+**United States**
+- Broadway (Great White Way) and Off-Broadway circuit in New York
+- National circuit (touring productions) with cities and dates
+- Future integration with Telecharge and Broadway.com
 
-- Reseñas de texto con spoiler-tag opcional
-- Cada reseña está ligada a una **producción específica** (no solo a la obra), de modo que dos reseñas de *Sweeney Todd* — una de la producción del Teatro Insurgentes y otra de Broadway — son comparables pero distinguibles
-- Etiqueta de región visible en cada reseña: 🇲🇽 México · 🇺🇸 EE. UU. · 🌍 Internacional
-- **Idioma de la reseña:** el usuario elige el idioma en que escribe (español o inglés) de forma independiente al idioma de la obra o la producción; una obra de Broadway puede reseñarse en español, y una obra mexicana puede reseñarse en inglés
-- **Filtro de idioma en cada producción:** la página de cada producción permite ver todas las reseñas o filtrar por idioma (ES / EN), para que un usuario mexicano que fue a Broadway encuentre reseñas en español de esa misma función escritas por otros hispanohablantes
-- **Preferencia de idioma en el perfil:** el usuario configura su idioma preferido una vez; la app muestra por defecto las reseñas en ese idioma, con opción de ver todas
+**Rest of the world**
+- West End (London), European theatres, Latin America outside Mexico and international tours
+- Fields for the original language and the language of the production seen (useful for English-language plays seen from Mexico)
 
-#### Estructura de la reseña
+### User profile
 
-Cada reseña se compone de dos partes: una valoración por categorías y un texto libre. Ambas son opcionales de forma independiente — el usuario puede dejar solo el texto, solo las categorías, o las dos.
+- Sign-up / login with email or OAuth
+- **User's home country** (Mexico, US or other) to personalize the default listings, without restricting what they can log
+- **Interface language:** Spanish or English, configurable at any time from settings. It affects the whole UI, review templates and notifications
+- **Preferred review language:** independent of the interface language. A user can run the app in English and write reviews in Spanish, or the other way around
+- Theatre diary: a log of plays seen with date, city, theatre, seat section and a personal note
+- When logging a show, the user enters the **country and city where they saw it**. A Mexican user can log a Broadway show from a trip to New York with the same flow as a play in Mexico City
+- Rating from 0.5 to 5 stars
+- Custom lists (e.g. "Broadway seen on trips", "Mexico City seasons", "West End to see")
+- Wishlist of plays to see, organizable by region
+- Stats: plays seen by country/city, favorite genres, most followed companies, countries visited through theatre
 
-**Valoración por categorías**
+### Reviews and social activity
 
-Cada categoría se puntúa de 1 a 5 estrellas. Dejarla vacía significa "no opino" y no afecta el promedio de esa categoría ni la valoración general de la producción:
+- Text reviews with an optional spoiler tag
+- Each review is tied to a **specific production** (not just the play), so two reviews of *Sweeney Todd*, one of the Teatro Insurgentes production and one of Broadway, are comparable but distinguishable
+- Region label visible on each review: 🇲🇽 Mexico · 🇺🇸 US · 🌍 International
+- **Review language:** the user chooses the language they write in (Spanish or English), independent of the language of the play or production. A Broadway show can be reviewed in Spanish, and a Mexican play can be reviewed in English
+- **Language filter on each production:** a production page lets you see all reviews or filter by language (ES / EN), so a Mexican user who went to Broadway can find Spanish-language reviews of that same show by other Spanish speakers
+- **Language preference in the profile:** the user sets their preferred language once. The app shows reviews in that language by default, with an option to see all
+- Likes and comments on other users' reviews
+- Follow other users and see their activity in a feed
+- Popular reviews and recent activity on each production page
 
-| Categoría | Qué evalúa |
+#### Review structure
+
+Each review has two parts: a rating by category and free text. Both are independently optional. A user can leave only the text, only the categories, or both.
+
+**Rating by category**
+
+Each category is scored from 1 to 5 stars. Leaving it empty means "no opinion" and does not affect that category's average or the production's overall rating:
+
+| Category | What it evaluates |
 |---|---|
-| ✍️ Texto | Dramaturgia, guión, adaptación o libreto |
-| 🎭 Interpretación | Trabajo actoral del elenco en conjunto |
-| 🎬 Dirección | Propuesta escénica, ritmo y coherencia de la puesta |
-| 🏛️ Escenografía | Diseño del espacio, utilería y elementos visuales |
-| 👗 Vestuario | Diseño de vestuario y caracterización |
-| 💡 Iluminación | Diseño lumínico y uso de la luz como herramienta dramática |
-| 🔊 Sonido | Diseño sonoro, musicalización y microfonía |
+| ✍ Text | Dramaturgy, script, adaptation or libretto |
+| 🎭 Acting | The cast's overall performance |
+| 🎬 Direction | Staging concept, pacing and coherence of the production |
+| 🏛 Set design | Design of the space, props and visual elements |
+| 👗 Costumes | Costume design and characterization |
+| 💡 Lighting | Lighting design and use of light as a dramatic tool |
+| 🔊 Sound | Sound design, music and microphone work |
 
-- La **valoración general** (0,5–5 estrellas, ya existente) permanece como campo separado y es la única que aparece en las cards del catálogo y rankings
-- Las categorías generan promedios independientes visibles en la ficha de cada producción, con gráfica de radar que muestra el perfil técnico de la obra según la comunidad
-- Un usuario puede filtrar reseñas de una producción por categoría destacada (p. ej. "ver solo reseñas que calificaron Iluminación")
+- The **overall rating** (0.5–5 stars, already existing) remains a separate field and is the only one shown on catalog cards and rankings
+- Categories produce independent averages shown on each production page, with a radar chart that displays the work's technical profile according to the community
+- A user can filter a production's reviews by a highlighted category (e.g. "show only reviews that rated Lighting")
 
-**Texto libre**
+**Free text**
 
-- Campo abierto sin estructura obligatoria
-- Spoiler-tag opcional que colapsa el texto hasta que el lector lo expanda
-- Mínimo 0 caracteres — una reseña puede existir solo con categorías y sin texto
+- Open field with no required structure
+- Optional spoiler tag that collapses the text until the reader expands it
+- Minimum of 0 characters: a review can exist with only categories and no text
 
-**Plantillas de reseña por rol** — opcional, sustituye o complementa el texto libre:
-- *Espectador:* "¿Qué te movió?" · "¿Volverías a verla?" · "¿A quién se la recomendarías?"
-- *Actor / Artista:* "¿Qué te enseñó como intérprete?" · "¿Qué decisión de dirección te llamó la atención?"
-- *Productor:* "¿Qué decisiones de producción destacarías?" · "¿Qué problema resolvieron de forma creativa?"
-- Las preguntas de las plantillas se muestran en el idioma activo de la sesión; el usuario responde en el idioma que eligió para la reseña
+**Role-based review templates** (optional, replace or complement free text):
+- *Audience member:* "What moved you?" · "Would you see it again?" · "Who would you recommend it to?"
+- *Actor / Artist:* "What did it teach you as a performer?" · "Which directing decision caught your attention?"
+- *Producer:* "Which production decisions would you highlight?" · "What problem did they solve creatively?"
+- Template questions are shown in the session's active language. The user answers in the language they chose for the review
 
-#### Consideraciones técnicas de las reseñas
+#### Technical notes on reviews
 
-- La tabla `reviews` almacena la valoración general y el texto; las categorías viven en una tabla `review_categories` con columnas `category` (enum) y `score` (smallint nullable) — `NULL` indica "no opino"
-- Los promedios por categoría se calculan excluyendo los `NULL`, de modo que una categoría sin votos no arrastra el promedio hacia abajo
-- La gráfica de radar se genera en el frontend con los promedios de la comunidad; requiere mínimo 3 valoraciones en la categoría para mostrarse (si hay menos, aparece el texto "pocos datos aún")
+- The `reviews` table stores the overall rating and the text. Categories live in a `review_categories` table with columns `category` (enum) and `score` (nullable smallint), where `NULL` means "no opinion"
+- Category averages are computed excluding `NULL`, so a category with no votes does not pull the average down
+- The radar chart is rendered on the frontend from community averages. It needs at least 3 ratings in a category to display (with fewer, it shows "not enough data yet")
 
-- Likes y comentarios en reseñas de otros usuarios
-- Seguir a otros usuarios y ver su actividad en un feed
-- Reseñas populares y actividad reciente en la página de cada producción
+### Discovery
 
-### Descubrimiento
+- Home page personalized by the user's region, with popular plays this week, upcoming premieres and activity from people they follow
+- **"Now showing"** tab with separate views for Mexico, Broadway and the rest of the world
+- **"Traveling"** section: plays showing in cities outside the user's country, useful for planning a trip to New York or London
+- Recommendations based on plays seen and rated, regardless of the country where they were seen
+- Featured community lists
 
-- Página de inicio personalizada según la región del usuario, con obras populares esta semana, estrenos próximos y actividad de seguidos
-- Pestaña **"En cartelera"** con vistas separadas para México, Broadway y resto del mundo
-- Sección **"De viaje"**: obras en cartelera en ciudades fuera del país del usuario, útil para planear un viaje a Nueva York o Londres
-- Recomendaciones basadas en obras vistas y valoradas, sin importar el país donde se vieron
-- Listas destacadas de la comunidad
+### Daily retention
 
-### Retención diaria
+The app gives users reasons to open it between shows, not only after going to the theatre:
 
-La app ofrece razones para abrirse entre funciones, no solo después de ir al teatro:
+- **On This Day:** a notification and profile card recalling shows the user saw on the same date in previous years
+- **Question of the day:** a short, playful question tied to the catalog ("which play would you see tonight if you could?"), answered with one tap. Results are aggregated and visible to the community
+- **Weekly streak:** a visible counter of consecutive weeks with at least one logged action (show seen, review, game completed). It resets if a week passes with no activity
+- **Season count:** when following a company, the app shows how many plays of its current season the user has seen and how many are left
 
-- **On This Day** — notificación y tarjeta en el perfil recordando funciones que el usuario vio en esta misma fecha en años anteriores
-- **Pregunta del día** — una pregunta breve y lúdica ligada al catálogo ("¿qué obra verías esta noche si pudieras?"), respondida con un tap; los resultados se agregan y son visibles en comunidad
-- **Racha semanal** — contador visible de semanas consecutivas con al menos una acción registrada (función vista, reseña, juego completado); se reinicia si la semana pasa sin actividad
-- **Conteo de temporada** — al seguir a una compañía, la app muestra cuántas obras de su temporada activa lleva vistas el usuario y cuántas faltan
+### Content management (admin)
 
-### Gestión de contenido (admin)
-
-- Panel para agregar y editar obras, producciones, compañías, teatros y personas (directores, actores)
-- Las producciones se crean bajo una obra existente y se asocian a un país, ciudad y teatro concretos
-- Moderación de reseñas
+- Panel to add and edit plays, productions, companies, theatres and people (directors, actors)
+- Productions are created under an existing play and tied to a specific country, city and theatre
+- Review moderation
 
 ### Onboarding
 
-El flujo de activación guía al usuario nuevo en los primeros cinco minutos para que la app no llegue vacía:
+The activation flow guides new users through their first five minutes so the app doesn't feel empty:
 
-1. **Selección de idioma** — primera pantalla: español o inglés; define tanto la interfaz como el idioma por defecto de las reseñas, ambos modificables después de forma independiente
-2. **Wizard de gustos** — selecciona géneros favoritos (musical, drama, danza…) y una región principal; personaliza la cartelera desde el primer acceso
-3. **Importar historial** — campo de fecha libre para registrar obras pasadas de golpe, sin obligar a recordar detalles exactos (teatro y sala son opcionales en este modo)
-4. **Sugerencia de primer registro** — la app propone tres obras en cartelera cerca de la ciudad del usuario para registrar como "quiero ver"
-5. **Perfil mínimo viable** — hasta que el usuario tenga 5 funciones registradas, el perfil muestra un indicador de progreso en lugar de estadísticas vacías
-
----
-
-## Diseño
-
-- Paleta oscura con acento en dorado o granate, evocando la atmósfera de un teatro
-- Tipografía serif para títulos y sans-serif para cuerpo de texto
-- Cards de obras con imagen de producción, título y valoración media
-- Diseño responsive con la experiencia móvil como prioridad
-- Microinteracciones al registrar una obra vista o dar like a una reseña
-
-### Tarjetas compartibles
-
-La app genera imágenes estáticas listas para compartir fuera de la plataforma, sin requerir captura de pantalla:
-
-- **Resumen anual** — tarjeta tipo Wrapped con funciones vistas, países, género favorito y obra del año; se genera cada enero y está disponible todo el año en el perfil
-- **Playbill firmado** — tarjeta visual con la portada del playbill, el nombre del artista que firmó y la fecha de la función; diseño que imita la estética de un programa de mano
-- **Resultado de juego** — tarjeta por cada juego de identidad completado (p. ej. "Viviría en el mundo de *Into the Woods*")
-- **Insignia desbloqueada** — tarjeta de celebración al obtener una insignia nueva (Broadway Debut, Espectador Global…)
-- Todas las tarjetas incluyen el logo de Palco y un QR al perfil público del usuario; formato optimizado para stories (9:16) y feed (1:1)
+1. **Language selection:** first screen, Spanish or English. It sets both the interface and the default review language, and both can be changed independently later
+2. **Taste wizard:** choose favorite genres (musical, drama, dance…) and a main region. This personalizes the listings from the first visit
+3. **Import history:** a free-form date field to log past plays in bulk, without forcing the user to remember exact details (theatre and seat section are optional in this mode)
+4. **First log suggestion:** the app proposes three plays showing near the user's city to add as "want to see"
+5. **Minimum viable profile:** until the user has logged 5 shows, the profile shows a progress indicator instead of empty stats
 
 ---
 
-## Gamificación
+## Design
 
-La plataforma incluye cinco juegos de identidad teatral que el usuario completa en su perfil. No son cuestionarios genéricos: cada respuesta se elige directamente del catálogo, lo que genera datos de afinidad reales y hace el perfil visitable y compartible.
+- Dark palette with a gold or garnet accent, evoking the atmosphere of a theatre
+- Serif typography for titles and sans-serif for body text
+- Play cards with a production image, title and average rating
+- Responsive design with mobile as the priority
+- Micro-interactions when logging a play or liking a review
 
----
+### Shareable cards
 
-### 1. 🎭 Tu reparto ideal — *"Si pudieras elegir cualquier papel"*
+The app generates static images ready to share outside the platform, with no need for a screenshot:
 
-El usuario elige **un rol de una obra del catálogo** que interpretaría si pudiera actuar. Solo uno, sin cambios.
-
-- Se muestra en el perfil como tarjeta destacada: portada de la obra + nombre del personaje
-- Genera un ranking público: "Los 10 personajes más deseados en Palco esta semana"
-- Variante social: ver qué personaje eligió cada persona que sigues
-
-**Dato que genera:** afinidad por género dramático, tipo de personaje (protagonista/antagonista/secundario), obra y compañía
-
----
-
-### 2. 🔁 La obra de las mil veces — *"La verías una y otra vez"*
-
-Una sola obra (cualquier producción del catálogo) que el usuario vería sin límite de veces. Puede cambiarla una vez al mes.
-
-- Aparece en el perfil con contador público: "X personas elegirían esta obra mil veces"
-- Las obras más elegidas suben en un ranking semanal de la comunidad
-- Al cambiarla queda en el historial del usuario ("antes elegías *Hamilton*")
-
-**Dato que genera:** obra con mayor valor emocional percibido, diferente a la mejor valorada
+- **Year in review:** a Wrapped-style card with shows seen, countries, favorite genre and play of the year. It is generated every January and available all year on the profile
+- **Signed playbill:** a visual card with the playbill cover, the name of the artist who signed it and the date of the show. The design imitates the look of a theatre programme
+- **Game result:** a card for each completed identity game (e.g. "I would live in the world of *Into the Woods*")
+- **Badge unlocked:** a celebration card when earning a new badge (Broadway Debut, Global Spectator…)
+- All cards include the Palco logo and a QR code to the user's public profile. Formats are optimized for stories (9:16) and feed (1:1)
 
 ---
 
-### 3. 🏠 La obra en la que vivirías — *"Su mundo sería el tuyo"*
+## Gamification
 
-El usuario elige la obra cuyo universo habitaría: el mundo de *Mamma Mia*, la Verona de *Romeo y Julieta*, la Chicago de los años 20.
-
-- Pregunta de seguimiento (opcional): "¿Serías personaje principal o secundario?" — booleano, sin texto libre
-- Genera agrupaciones automáticas: "Otros usuarios que vivirían en el mismo universo"
-- Comparación entre amigos: "Tú en *Cabaret*, tu seguido en *Into the Woods*"
-
-**Dato que genera:** preferencia por ambientación, época y tono emocional del mundo ficticio
+The platform includes five theatre identity games that the user completes on their profile. They are not generic quizzes: every answer is picked directly from the catalog, which produces real affinity data and makes the profile worth visiting and sharing.
 
 ---
 
-### 4. ✂️ Elimina una, salva tres — *"Kill, Spare, Spare, Spare"*
+### 1. 🎭 Your ideal cast: *"If you could pick any role"*
 
-Se presentan cuatro obras al azar del catálogo (filtradas por las que el usuario ya vio). Debe **eliminar una** y quedarse con las otras tres. Puede jugar las veces que quiera; cada ronda es nueva.
+The user picks **one role from a play in the catalog** that they would perform if they could act. Only one, no changes.
 
-- Cada partida genera un voto de "eliminación" y tres votos de "salvación" para esas obras
-- Tabla de resultados pública: las obras más eliminadas y más salvadas de la comunidad
-- Modo duelo: dos usuarios comparan sus elecciones en la misma ronda
+- Shown on the profile as a featured card: the play's cover plus the character's name
+- Generates a public ranking: "The 10 most wanted characters on Palco this week"
+- Social variant: see which character each person you follow picked
 
-**Dato que genera:** preferencias comparativas entre obras, útil para recomendaciones con ranking relativo
-
----
-
-### 5. 🌍 Tu pasaporte teatral — *"Los escenarios que has pisado (como espectador)"*
-
-No es un juego de elección sino de registro: se activa automáticamente conforme el usuario agrega funciones de distintos países y ciudades a su diario.
-
-- Mapa visual interactivo en el perfil con los países y ciudades donde el usuario ha visto teatro
-- Insignias desbloqueables por hitos geográficos:
-  - 🗽 **Broadway Debut** — primera función registrada en Nueva York
-  - 🎪 **Foro Alternativo** — primera función en un foro independiente mexicano
-  - 🌐 **Espectador Global** — funciones registradas en 3 países distintos
-  - 🔄 **Productor Viajero** — misma obra vista en dos países distintos
-  - 🏆 **Palco Veterano** — 50 funciones registradas en total
-- Las insignias son visibles en el perfil y se pueden compartir
-
-**Dato que genera:** movilidad teatral del usuario, densidad de registro por región, engagement con el módulo de viajes
+**Data generated:** affinity by dramatic genre, character type (protagonist/antagonist/supporting), play and company
 
 ---
 
-### Integración de los juegos en el perfil
+### 2. 🔁 The play you'd see a thousand times: *"You'd watch it again and again"*
 
-Cada juego ocupa una tarjeta en la sección **"Mi identidad teatral"** del perfil público. Las respuestas alimentan el motor de recomendaciones: si dos usuarios comparten el mismo rol deseado, la misma obra de las mil veces y el mismo universo, la plataforma los sugiere como "afinidad teatral alta".
+A single play (any production in the catalog) that the user would watch without limit. It can be changed once a month.
 
----
+- Appears on the profile with a public counter: "X people would pick this play a thousand times"
+- The most picked plays climb a weekly community ranking
+- When changed, the old choice stays in the user's history ("you used to pick *Hamilton*")
 
-## Roles de usuario
-
-La plataforma tiene cuatro tipos de cuenta. Un mismo usuario puede combinar roles (p. ej. un actor que también es espectador). Cada rol desbloquea un conjunto de acciones y vistas que los demás no tienen.
-
----
-
-### 👁️ Espectador *(rol base, todos los usuarios lo tienen)*
-
-Es el núcleo de la plataforma. Acceso completo a todas las funciones de consumo y expresión.
-
-**Acciones exclusivas o destacadas:**
-- Diario de funciones vistas con fecha, país, ciudad, teatro y sala
-- Valoraciones, reseñas y listas personalizadas
-- Colección de playbills con reparto de cada noche
-- Los cinco juegos de identidad teatral
-- Pasaporte teatral con mapa e insignias
-- Wishlist de obras pendientes por región
-- Seguir actores, productores y otros espectadores
-
-**Perfil público muestra:**
-- Funciones vistas, valoración media, reseñas destacadas
-- Identidad teatral (juegos completados)
-- Pasaporte con países visitados
-- Insignias desbloqueadas
+**Data generated:** the play with the highest perceived emotional value, which differs from the highest rated
 
 ---
 
-### 🎭 Actor / Artista
+### 3. 🏠 The play you'd live in: *"Its world would be yours"*
 
-Cuenta verificada vinculada a una persona del catálogo. La verificación la otorga un admin tras confirmar identidad.
+The user picks the play whose universe they would inhabit: the world of *Mamma Mia*, the Verona of *Romeo and Juliet*, 1920s Chicago.
 
-**Acciones exclusivas:**
-- **Panel de audiencia:** ve cuántos espectadores únicos han registrado funciones donde él/ella participó, por producción y ciudad
-- **"Mis fans más frecuentes":** lista de espectadores que lo han visto más veces en distintas funciones (con consentimiento del espectador — campo de privacidad)
-- **Reconocimiento al espectador:** puede enviar un agradecimiento público, una insignia exclusiva o un mensaje directo al espectador que lo ha visto más veces — el momento de reconocimiento entre artista y público es el diferenciador emocional central de la plataforma
-- **Muro de reseñas:** ve todas las reseñas de producciones en las que participó, filtradas por producción o fecha
-- **Estadísticas de carrera:** ciudades donde ha actuado según el registro de la comunidad, número de espectadores acumulados en Palco, obras con mejor recepción
-- **Responder reseñas:** puede dejar una respuesta pública en reseñas de obras donde participó (una por reseña, sin edición posterior)
-- **Anunciar actividad:** puede publicar en su perfil próximas funciones, audiciones abiertas o proyectos nuevos
+- Optional follow-up question: "Would you be a lead or a supporting character?" This is a boolean with no free text
+- Generates automatic groupings: "Other users who would live in the same universe"
+- Comparison between friends: "You in *Cabaret*, the person you follow in *Into the Woods*"
 
-**Perfil público muestra:**
-- Créditos de producción enlazados al catálogo
-- Estadísticas de audiencia en Palco (espectadores únicos, ciudades)
-- Reseñas destacadas de sus obras
+**Data generated:** preference for setting, era and the emotional tone of the fictional world
 
 ---
 
-### 🏭 Productor / Compañía
+### 4. ✂ Kill one, spare three: *"Kill, Spare, Spare, Spare"*
 
-Cuenta verificada vinculada a una compañía o productora del catálogo.
+Four random plays from the catalog are shown (filtered to those the user has already seen). The user must **eliminate one** and keep the other three. They can play as many times as they like, and every round is new.
 
-**Acciones exclusivas:**
-- **Gestión de producciones propias:** crear y editar las fichas de sus producciones (sujeto a aprobación de admin para datos sensibles como fechas y precios)
-- **Dashboard de producción:** métricas de cada obra — espectadores registrados en Palco, valoración promedio, reseñas por semana, ciudades con mayor interés
-- **Dinámicas de asistencia:** crear retos o incentivos para espectadores:
-  - *Reto de regreso* — "Vuelve a vernos antes del cierre y desbloquea una insignia exclusiva"
-  - *Check-in grupal* — "Si 5 amigos registran la misma función juntos, todos reciben una recompensa digital"
-  - *Crítico de estreno* — insignia especial para los primeros N espectadores que registren y reseñen la obra
-  - *Maratón de temporada* — insignia para quien vea todas las obras de la temporada de la compañía
-- **Publicar noticias y anuncios** en la página de la producción: cambios de elenco, extensiones de temporada, descuentos
-- **Responder reseñas** en nombre de la compañía (una por reseña)
-- **Exportar datos** de engagement (CSV): espectadores por fecha, valoraciones, ciudades de origen de la audiencia
+- Each game produces one "elimination" vote and three "spare" votes for those plays
+- Public results table: the most eliminated and most spared plays in the community
+- Duel mode: two users compare their choices in the same round
 
-**Perfil público muestra:**
-- Cartelera activa e histórica de la compañía
-- Valoración promedio de todas sus producciones
-- Dinámicas activas con sus condiciones
+**Data generated:** comparative preferences between plays, useful for recommendations with relative ranking
 
 ---
 
-### 🛡️ Admin
+### 5. 🌍 Your theatre passport: *"The stages you've been to (as an audience member)"*
 
-Control total de la plataforma. No es un rol combinable con los anteriores en producción.
+This is a logging mechanic rather than a choice game. It activates automatically as the user adds shows from different countries and cities to their diary.
 
-**Acciones exclusivas:**
-- Verificar y aprobar cuentas de Actor y Productor
-- Crear, editar y eliminar cualquier obra, producción, teatro, compañía o persona del catálogo
-- Moderar reseñas y comentarios (ocultar, eliminar, marcar como spoiler)
-- Gestionar dinámicas de productores (aprobar, pausar, terminar anticipadamente)
-- Ver métricas globales de la plataforma: registros nuevos, funciones loggeadas por región, obras más activas
-- Gestionar insignias y recompensas de la gamificación
-- Asignar y revocar roles a cualquier usuario
+- Interactive visual map on the profile with the countries and cities where the user has seen theatre
+- Badges unlocked by geographic milestones:
+  - 🗽 **Broadway Debut:** first show logged in New York
+  - 🎪 **Alternative Venue:** first show at an independent Mexican venue
+  - 🌐 **Global Spectator:** shows logged in 3 different countries
+  - 🔄 **Traveling Producer:** the same play seen in two different countries
+  - 🏆 **Palco Veteran:** 50 shows logged in total
+- Badges are visible on the profile and can be shared
+
+**Data generated:** the user's theatre mobility, logging density by region, engagement with the travel module
 
 ---
 
-### Matriz de permisos
+### How the games fit into the profile
 
-| Acción | Espectador | Actor | Productor | Admin |
+Each game has a card in the **"My theatre identity"** section of the public profile. The answers feed the recommendation engine: if two users share the same desired role, the same thousand-times play and the same universe, the platform suggests them to each other as "high theatre affinity".
+
+---
+
+## User roles
+
+The platform has four account types. One user can combine roles (e.g. an actor who is also an audience member). Each role unlocks a set of actions and views that the others don't have.
+
+---
+
+### 👁 Audience member *(base role, every user has it)*
+
+The core of the platform. Full access to all consumption and expression features.
+
+**Exclusive or highlighted actions:**
+- Diary of shows seen with date, country, city, theatre and seat section
+- Ratings, reviews and custom lists
+- Playbill collection with the cast of each night
+- The five theatre identity games
+- Theatre passport with map and badges
+- Wishlist of plays to see, by region
+- Follow actors, producers and other audience members
+
+**Public profile shows:**
+- Shows seen, average rating, featured reviews
+- Theatre identity (completed games)
+- Passport with countries visited
+- Unlocked badges
+
+---
+
+### 🎭 Actor / Artist
+
+A verified account linked to a person in the catalog. An admin grants verification after confirming identity.
+
+**Exclusive actions:**
+- **Audience panel:** see how many unique audience members have logged shows they took part in, by production and city
+- **"My most frequent fans":** a list of audience members who have seen them most often across different shows (with the audience member's consent, via a privacy setting)
+- **Audience recognition:** can send a public thank-you, an exclusive badge or a direct message to the audience member who has seen them the most. The moment of recognition between artist and audience is the platform's central emotional differentiator
+- **Review wall:** see all reviews of productions they took part in, filtered by production or date
+- **Career stats:** cities where they have performed according to the community's logs, total audience members accumulated on Palco, best received plays
+- **Reply to reviews:** can leave one public reply on reviews of plays they took part in (one per review, no later edits)
+- **Announce activity:** can post upcoming shows, open auditions or new projects on their profile
+
+**Public profile shows:**
+- Production credits linked to the catalog
+- Audience stats on Palco (unique audience members, cities)
+- Featured reviews of their plays
+
+---
+
+### 🏭 Producer / Company
+
+A verified account linked to a company or production house in the catalog.
+
+**Exclusive actions:**
+- **Manage own productions:** create and edit the pages for their productions (sensitive data such as dates and prices is subject to admin approval)
+- **Production dashboard:** metrics for each play: audience members registered on Palco, average rating, reviews per week, cities with the most interest
+- **Attendance campaigns:** create challenges or incentives for audience members:
+  - *Return challenge:* "Come back before closing and unlock an exclusive badge"
+  - *Group check-in:* "If 5 friends log the same show together, everyone gets a digital reward"
+  - *Opening-night critic:* a special badge for the first N audience members who log and review the play
+  - *Season marathon:* a badge for whoever sees every play in the company's season
+- **Publish news and announcements** on the production page: cast changes, season extensions, discounts
+- **Reply to reviews** on behalf of the company (one per review)
+- **Export engagement data** (CSV): audience by date, ratings, cities of origin of the audience
+
+**Public profile shows:**
+- The company's current and past listings
+- Average rating across all its productions
+- Active campaigns with their conditions
+
+---
+
+### 🛡 Admin
+
+Full control of the platform. Not combinable with the other roles in production.
+
+**Exclusive actions:**
+- Verify and approve Actor and Producer accounts
+- Create, edit and delete any play, production, theatre, company or person in the catalog
+- Moderate reviews and comments (hide, delete, mark as spoiler)
+- Manage producer campaigns (approve, pause, end early)
+- View global platform metrics: new sign-ups, shows logged by region, most active plays
+- Manage gamification badges and rewards
+- Assign and revoke roles for any user
+
+---
+
+### Permissions matrix
+
+| Action | Audience | Actor | Producer | Admin |
 |---|:---:|:---:|:---:|:---:|
-| Registrar función vista | ✅ | ✅ | ✅ | ✅ |
-| Escribir reseña | ✅ | ✅ | ✅ | ✅ |
-| Juegos de identidad teatral | ✅ | ✅ | ✅ | — |
-| Ver quién lo ha visto en vivo | — | ✅ | — | ✅ |
-| Crear dinámica de asistencia | — | — | ✅ | ✅ |
-| Dashboard de producción | — | — | ✅ | ✅ |
-| Responder reseñas de sus obras | — | ✅ | ✅ | ✅ |
-| Anunciar próximas funciones | — | ✅ | ✅ | ✅ |
-| Editar catálogo global | — | — | — | ✅ |
-| Moderar contenido | — | — | — | ✅ |
-| Verificar cuentas | — | — | — | ✅ |
-| Exportar datos de audiencia | — | — | ✅ | ✅ |
+| Log a show seen | ✅ | ✅ | ✅ | ✅ |
+| Write a review | ✅ | ✅ | ✅ | ✅ |
+| Theatre identity games | ✅ | ✅ | ✅ | — |
+| See who has watched them live | — | ✅ | — | ✅ |
+| Create an attendance campaign | — | — | ✅ | ✅ |
+| Production dashboard | — | — | ✅ | ✅ |
+| Reply to reviews of their plays | — | ✅ | ✅ | ✅ |
+| Announce upcoming shows | — | ✅ | ✅ | ✅ |
+| Edit the global catalog | — | — | — | ✅ |
+| Moderate content | — | — | — | ✅ |
+| Verify accounts | — | — | — | ✅ |
+| Export audience data | — | — | ✅ | ✅ |
 
 ---
 
-### Consideraciones técnicas de roles
+### Technical notes on roles
 
-- Los roles se almacenan en una tabla `user_roles` con relación muchos-a-muchos, permitiendo combinaciones (espectador + actor)
-- Los roles viven en la tabla `user_roles`; las API Routes validan el rol antes de exponer cada endpoint
-- La verificación de Actor y Productor es un flujo de dos pasos: solicitud del usuario → revisión y aprobación por admin → registro del rol verificado en `user_roles`
-- El campo de privacidad **"Permitir que actores vean que los he visto"** es opt-in en la configuración del espectador; por defecto está desactivado
+- Roles are stored in a `user_roles` table with a many-to-many relationship, which allows combinations (audience member + actor)
+- API Routes validate the role before exposing each endpoint
+- Actor and Producer verification is a two-step flow: user request → admin review and approval → verified role recorded in `user_roles`
+- The privacy setting **"Allow actors to see that I've watched them"** is opt-in in the audience member's settings and is off by default
 
-### Consideraciones técnicas de internacionalización (i18n)
+### Technical notes on internationalization (i18n)
 
-- La interfaz usa **next-intl** para manejar las traducciones ES/EN como archivos de mensajes por locale (`/messages/es.json`, `/messages/en.json`)
-- El locale activo se guarda en el perfil del usuario en base de datos y se sincroniza con una cookie de sesión; los usuarios no autenticados reciben el locale detectado por el header `Accept-Language`
-- Cada reseña almacena un campo `review_language` (`es` | `en`) independiente del locale del usuario que la escribió
-- Las fichas de obras del catálogo tienen campos de texto duplicados por idioma: `title_es`, `title_en`, `synopsis_es`, `synopsis_en`; si un campo en el idioma activo está vacío, se muestra el otro idioma con una etiqueta discreta ("Título en español no disponible")
-- Las plantillas de reseña por rol se definen también en ambos idiomas dentro de los archivos de mensajes
+- The interface uses **next-intl** to manage ES/EN translations as message files per locale (`/messages/es.json`, `/messages/en.json`)
+- The active locale is stored in the user's profile in the database and synced with a session cookie. Unauthenticated users get the locale detected from the `Accept-Language` header
+- Each review stores a `review_language` field (`es` | `en`) independent of the locale of the user who wrote it
+- Catalog play pages have duplicated text fields per language: `title_es`, `title_en`, `synopsis_es`, `synopsis_en`. If a field in the active language is empty, the other language is shown with a discreet label ("Title in English not available")
+- Role-based review templates are also defined in both languages inside the message files
 
 ---
 
-## Diferenciadores respecto a Letterboxd
+## How Palco differs from Letterboxd
 
-- Soporte para obras con **múltiples producciones** (la misma obra en distintos países, teatros y años)
-- El diario registra **dónde vio la función el usuario** (país + ciudad + teatro), no solo qué obra vio — un viaje a Broadway queda documentado igual que una noche en el Insurgentes
-- Campo **"sala"** en el log (platea, anfiteatro, paraíso, fila y número de asiento opcional)
-- Distinción entre **obra de texto, dirección y producción** como entidades separadas en la base de datos
-- Contenido editorial diferenciado por región: México, Broadway / Off-Broadway y resto del mundo
-- Sección **"De viaje"** para descubrir qué está en cartelera en la ciudad a la que el usuario va a viajar
-- **Sistema de roles** (espectador, actor, productor) con acciones y dashboards propios por tipo de cuenta
-- **Dinámicas de asistencia** creadas por productores para incentivar la vuelta al teatro
-- **Reconocimiento directo** del artista al espectador que más lo ha seguido en vivo
-- **Tarjetas compartibles** fuera de la app: resumen anual tipo Wrapped, playbills firmados y resultados de juegos de identidad para Instagram y WhatsApp
-- **Onboarding activo** con wizard de gustos e importación de historial para que el perfil no llegue vacío
-- **Loop de retención diaria** con On This Day, pregunta del día y racha semanal para usar la app entre funciones, no solo después de ir al teatro
-- **Reseñas bilingües** con idioma independiente de la región de la obra — un usuario mexicano puede reseñar Broadway en español y encontrar reseñas en su idioma escritas por otros hispanohablantes de esa misma función
-- **Reseñas estructuradas por categoría** (texto, interpretación, dirección, escenografía, vestuario, iluminación, sonido) con valoración independiente por aspecto y opción "no opino" que excluye la categoría del promedio — más información técnica que cualquier reseña de texto libre
-- Integración futura con APIs de venta de entradas: Ticketmaster MX, boletia.com, Telecharge (Broadway) y See Tickets (West End)
-# palcodeteatro
+- Support for plays with **multiple productions** (the same play in different countries, theatres and years)
+- The diary records **where the user saw the show** (country + city + theatre), not just which play they saw. A trip to Broadway is documented the same way as a night at the Insurgentes
+- A **seat section** field in the log (orchestra, balcony, gallery, optional row and seat number)
+- **Play text, direction and production** are separate entities in the database
+- Editorial content differentiated by region: Mexico, Broadway / Off-Broadway and rest of the world
+- **"Traveling"** section to discover what is showing in the city the user is about to visit
+- **Role system** (audience member, actor, producer) with its own actions and dashboards per account type
+- **Attendance campaigns** created by producers to encourage people to return to the theatre
+- **Direct recognition** from the artist to the audience member who has followed them live the most
+- **Shareable cards** outside the app: Wrapped-style year in review, signed playbills and identity game results for Instagram and WhatsApp
+- **Active onboarding** with a taste wizard and history import so the profile doesn't start empty
+- **Daily retention loop** with On This Day, question of the day and weekly streak, so people use the app between shows and not only after going to the theatre
+- **Bilingual reviews** with a language independent of the play's region. A Mexican user can review Broadway in Spanish and find Spanish-language reviews of that same show by other Spanish speakers
+- **Structured reviews by category** (text, acting, direction, set design, costumes, lighting, sound) with an independent rating per aspect and a "no opinion" option that excludes the category from the average. This gives more technical information than any free-text review
+- Future integration with ticketing APIs: Ticketmaster MX, boletia.com, Telecharge (Broadway) and See Tickets (West End)
