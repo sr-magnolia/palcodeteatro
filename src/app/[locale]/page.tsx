@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { HomeView } from "@/components/home/HomeView";
+import { RegisterButton } from "@/components/home/RegisterButton";
 
 // ---------------------------------------------------------------------------
 // Page
@@ -43,12 +44,8 @@ export default async function Home({
             West End y el resto del mundo.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
-              href="/registro"
-              className="inline-flex h-12 items-center rounded-md bg-palco-gold px-8 text-sm font-semibold text-palco-dark transition-opacity hover:opacity-90"
-            >
-              {t("register")}
-            </Link>
+            <RegisterButton />
+
             <Link
               href="/catalogo"
               className="inline-flex h-12 items-center rounded-md border border-palco-border px-8 text-sm text-gray-300 transition-colors hover:bg-palco-surface-2 hover:text-white"

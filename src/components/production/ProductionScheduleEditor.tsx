@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { authFetch, getIdToken } from "@/lib/client-auth";
@@ -17,6 +17,9 @@ type Props = {
   tourId: number | null;
   tourOrder: number | null;
   cancelled: boolean;
+  /** Current run dates (ISO strings) of this production. */
+  startDate: string | null;
+  endDate: string | null;
 };
 
 type TourOption = { id: number; name: string };
@@ -50,6 +53,8 @@ export function ProductionScheduleEditor({
   tourId,
   tourOrder,
   cancelled,
+  startDate,
+  endDate,
 }: Props) {
   const t = useTranslations("scheduleEditor");
   const locale = useLocale();
@@ -62,6 +67,8 @@ export function ProductionScheduleEditor({
   const [tour, setTour] = useState(tourId === null ? "" : String(tourId));
   const [order, setOrder] = useState(tourOrder === null ? "" : String(tourOrder));
   const [newTour, setNewTour] = useState("");
+  const [runStart, setRunStart] = useState(startDate ? startDate.slice(0, 10) : "");
+  const [runEnd, setRunEnd] = useState(endDate ? endDate.slice(0, 10) : "");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
 
@@ -142,6 +149,33 @@ export function ProductionScheduleEditor({
     );
   }
 
+  async function saveDates(e: FormEvent) {
+    e.preventDefault();
+    await run(() =>
+      putProduction({ start_date: runStart === "" ? null : runStart, end_date: runEnd === "" ? null : runEnd }),
+    );
+  }
+  async function deleteProduction() {
+    if (!window.confirm(t("confirmDeleteProduction"))) return;
+    setBusy(true);
+    setMessage(null);
+    try {
+      const res = await authFetch(`/api/productions/${productionId}`, { method: "DELETE" });
+      if (res.status === 409) {
+        setMessage({ kind: "error", text: t("deleteBlocked") });
+        return;
+      }
+      if (!res.ok) {
+        setMessage({ kind: "error", text: (await apiError(res)) ?? t("error") });
+        return;
+      }
+      router.push(`/catalogo/${playId}`);
+    } catch {
+      setMessage({ kind: "error", text: t("error") });
+    } finally {
+      setBusy(false);
+    }
+  }
   async function createTour() {
     const name = newTour.trim();
     if (!name) return;
@@ -273,6 +307,34 @@ export function ProductionScheduleEditor({
         </p>
 
         <h3 className="mt-6 text-sm font-medium uppercase tracking-wide text-gray-500">
+          {t("runDates")}
+        </h3>
+        <form onSubmit={saveDates} className="mt-2 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+          <label className="text-sm text-gray-300">
+            {t("runStart")}
+            <input
+              type="date"
+              value={runStart}
+              max={runEnd || undefined}
+              onChange={(e) => setRunStart(e.target.value)}
+              className={`${FIELD} mt-1`}
+            />
+          </label>
+          <label className="text-sm text-gray-300">
+            {t("runEnd")}
+            <input
+              type="date"
+              value={runEnd}
+              min={runStart || undefined}
+              onChange={(e) => setRunEnd(e.target.value)}
+              className={`${FIELD} mt-1`}
+            />
+          </label>
+          <Button type="submit" variant="secondary" loading={busy}>
+            {t("saveDates")}
+          </Button>
+        </form>
+        <h3 className="mt-6 text-sm font-medium uppercase tracking-wide text-gray-500">
           {t("tourTitle")}
         </h3>
         <form onSubmit={saveTour} className="mt-2 grid gap-3 sm:grid-cols-[1fr_8rem_auto] sm:items-end">
@@ -319,7 +381,7 @@ export function ProductionScheduleEditor({
           </Button>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap gap-3">
           <Button
             type="button"
             variant={cancelled ? "secondary" : "destructive"}
@@ -327,6 +389,9 @@ export function ProductionScheduleEditor({
             onClick={() => void run(() => putProduction({ status: cancelled ? "scheduled" : "cancelled" }))}
           >
             {cancelled ? t("reactivateProduction") : t("cancelProduction")}
+          </Button>
+          <Button type="button" variant="destructive" disabled={busy} onClick={() => void deleteProduction()}>
+            {t("deleteProduction")}
           </Button>
         </div>
       </Card>

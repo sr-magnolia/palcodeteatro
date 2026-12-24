@@ -271,6 +271,8 @@ export default async function ProductionPage({
         tourId={production.tour_id ?? null}
         tourOrder={production.tour_order ?? null}
         cancelled={cancelled}
+        startDate={production.start_date}
+        endDate={production.end_date}
       />
 
       <ProductionReviews productionId={production.id} />

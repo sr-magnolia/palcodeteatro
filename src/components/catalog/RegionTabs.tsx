@@ -124,7 +124,7 @@ export function RegionTabs() {
         )}
 
         {!error && result && result.data.length > 0 && (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
             {result.data.map((p) => (
               <li key={p.id}>
                 <Link href={`/producciones/${p.id}`} className="block h-full">
@@ -134,7 +134,7 @@ export function RegionTabs() {
                         src={p.play_photo_url || DEFAULT_POSTER_URL}
                         alt={playTitle(p.play, locale).text ?? ""}
                         loading="lazy"
-                        className={`aspect-[16/9] w-full ${p.play_photo_url ? "object-cover" : "bg-black object-contain"}`}
+                        className="aspect-[2/3] w-full object-cover"
                     />
                     <div className="p-4">
                     <h3 className="font-serif text-lg font-semibold text-white">

@@ -9,11 +9,17 @@
  *   Admin: partial update, may set approval_status.
  *   Producer: may edit only their own productions; the edit resets the
  *   production to "pending" until an admin approves it. Exception: changing only
- *   tour_id, tour_order or status (scheduled | cancelled) keeps it approved.
+ *   tour_id, tour_order, status (scheduled | cancelled) or the run dates keeps it approved.
+ *
+ * DELETE /api/productions/[id]
+ *   Admin, or the producer who submitted it. Removes the production with its
+ *   performances, cast links and photo. 409 if users' diary entries, reviews or
+ *   lists still reference it (cancel the run instead).
  */
 
 import { AuthError, authErrorResponse, getCurrentUser } from "@/lib/auth";
 import { HttpError, errorResponse, parseId, readJsonObject } from "@/lib/api";
+import { deleteEntity } from "@/lib/admin-catalog";
 import { validateProduction } from "@/lib/catalog-validation";
 import {
   assertProductionRules,
@@ -23,11 +29,11 @@ import {
 import { companiesInclude, flattenCompanies, replaceCompanyLinks } from "@/lib/production-companies";
 import { playPhotoUrl } from "@/lib/play-photo";
 import { prisma } from "@/lib/prisma";
-import { presignedMediaUrl } from "@/lib/storage";
+import { deleteMediaObject, presignedMediaUrl } from "@/lib/storage";
 import { getProductionRating, getProductionReviews } from "@/lib/ratings";
 
 /** Producer edits to only these fields keep the production approved. */
-const SCHEDULE_ONLY_FIELDS = ["tour_id", "tour_order", "status"];
+const SCHEDULE_ONLY_FIELDS = ["tour_id", "tour_order", "status", "start_date", "end_date"];
 
 export async function GET(request: Request, ctx: { params: Promise<{ id: string }> }) {
   try {
@@ -161,6 +167,32 @@ export async function PUT(request: Request, ctx: { params: Promise<{ id: string 
       },
     });
     return Response.json(production);
+  } catch (err) {
+    if (err instanceof HttpError) return errorResponse(err);
+    return authErrorResponse(err);
+  }
+}
+
+export async function DELETE(request: Request, ctx: { params: Promise<{ id: string }> }) {
+  try {
+    const { user, isAdmin } = await requireProductionWriter(request);
+    const id = parseId((await ctx.params).id);
+    const existing = await prisma.production.findUnique({
+      where: { id },
+      select: { created_by_sub: true, photo_key: true },
+    });
+    if (!existing) throw new HttpError(404, "Production not found.");
+    if (!isAdmin && existing.created_by_sub !== user.sub) {
+      throw new AuthError(403, "Producers can only delete their own productions.");
+    }
+    await deleteEntity("productions", id);
+    if (existing.photo_key) {
+      // The record is already gone; a storage hiccup must not turn this into an error.
+      await deleteMediaObject(existing.photo_key).catch((e) =>
+        console.error("Could not delete production photo", e),
+      );
+    }
+    return new Response(null, { status: 204 });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);

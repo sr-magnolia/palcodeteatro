@@ -393,6 +393,10 @@
     "statusCancelled": "Cancelled",
     "delete": "Delete",
     "confirmDelete": "Delete this performance?",
+    "runDates": "Run dates",
+    "runStart": "Start",
+    "runEnd": "End",
+    "saveDates": "Save dates",
     "tourTitle": "Tour",
     "noTour": "No tour",
     "tourOrder": "Stop no.",
@@ -401,6 +405,9 @@
     "createTour": "Create and assign",
     "cancelProduction": "Cancel this run",
     "reactivateProduction": "Reactivate run",
+    "deleteProduction": "Delete production",
+    "confirmDeleteProduction": "Delete this production and all its performances? This cannot be undone.",
+    "deleteBlocked": "Cannot delete: reviews, diary entries or lists still use it. Cancel the run instead.",
     "saved": "Changes saved.",
     "error": "Could not save."
   },
@@ -622,7 +629,6 @@
   },
   "adminDailyQuestion": {
     "title": "Daily questions",
-    "link": "Daily questions",
     "noAccess": "Only admins and verified producers can manage the daily questions.",
     "language": "Language",
     "question": "Question",
