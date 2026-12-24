@@ -29,6 +29,8 @@ export type HomeProduction = {
   end_date: string | null;
   /** Reviews + diary entries logged in the popularity window (popular section only). */
   activity?: number;
+  /** Short-lived pre-signed URL of the play poster (set by the travel section). */
+  photo_url?: string | null;
 };
 
 export type HomeActivityItem = Extract<FeedItem, { type: "diary" | "review" }>;
@@ -69,7 +71,7 @@ export const productionSelect = {
   country: true,
   start_date: true,
   end_date: true,
-  play: { select: { title_es: true, title_en: true } },
+  play: { select: { title_es: true, title_en: true, photo_key: true } },
 } as const;
 
 type ProductionRow = Prisma.ProductionGetPayload<{ select: typeof productionSelect }>;

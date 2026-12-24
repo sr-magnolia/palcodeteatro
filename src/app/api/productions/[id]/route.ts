@@ -21,6 +21,7 @@ import {
   requireProductionWriter,
 } from "@/lib/production-access";
 import { companiesInclude, flattenCompanies, replaceCompanyLinks } from "@/lib/production-companies";
+import { playPhotoUrl } from "@/lib/play-photo";
 import { prisma } from "@/lib/prisma";
 import { presignedMediaUrl } from "@/lib/storage";
 import { getProductionRating, getProductionReviews } from "@/lib/ratings";
@@ -84,7 +85,9 @@ export async function GET(request: Request, ctx: { params: Promise<{ id: string 
       getProductionReviews(id),
     ]);
 
-    const { persons, tour, ...rest } = flattenCompanies(production);
+    const { persons, tour, ...flat } = flattenCompanies(production);
+    const { photo_key: playPhotoKey, ...playRest } = flat.play;
+    const rest = { ...flat, play: { ...playRest, photo_url: await playPhotoUrl(playPhotoKey) } };
     let photo_url: string | null = null;
     if (production.photo_key) {
       try {

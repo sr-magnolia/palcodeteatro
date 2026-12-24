@@ -197,6 +197,8 @@ export function regionOf(country: string): Region {
 
 /** A production returned by GET /api/productions (list view). */
 export type ProductionListItem = Omit<ProductionSummary, "rating"> & {
+  /** Short-lived pre-signed URL of the play poster, if any. */
+  play_photo_url?: string | null;
   play: Omit<PlaySummary, "production_count" | "rating">;
   rating: RatingSummary;
 };

@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
 import { StarRating } from "@/components/ui/StarRating";
 import { LanguageFallbackLabel } from "@/components/catalog/LanguageFallbackLabel";
+import { PlayManager } from "@/components/catalog/PlayManager";
 import { fetchApi } from "@/lib/api-server";
 import {
   playTitle,
@@ -61,7 +62,22 @@ export default async function ProductionPage({
         {t("viewPlay")}
       </Link>
 
-      <header className="mt-4">
+      <header className="mt-4 flex flex-col gap-6 sm:flex-row">
+        <div className="relative aspect-[2/3] w-48 shrink-0 overflow-hidden rounded-lg border border-palco-border bg-palco-surface-2 sm:w-56">
+          {production.play.photo_url ? (
+            // Pre-signed S3 URL (expires); a plain <img> avoids image-optimizer caching of it.
+            <img
+              src={production.play.photo_url}
+              alt={tc("posterAlt", { title: title.text ?? "" })}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm text-gray-600">
+              {tc("noPoster")}
+            </div>
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
         {production.photo_url && (
           // Pre-signed S3 URL (expires); a plain <img> avoids image-optimizer caching of it.
           <img
@@ -131,7 +147,21 @@ export default async function ProductionPage({
             <FollowCompanyButton key={c.id} companyId={c.id} name={c.name} />
           ))}
         </div>
+        </div>
       </header>
+      <PlayManager
+        play={{
+          id: production.play_id,
+          title_es: production.play.title_es,
+          title_en: production.play.title_en,
+          synopsis_es: production.play.synopsis_es,
+          synopsis_en: production.play.synopsis_en,
+          genre: production.play.genre,
+          origin_country: production.play.origin_country,
+          premiere_year: production.play.premiere_year,
+          hasPoster: Boolean(production.play.photo_url),
+        }}
+      />
 
       {/* Cast */}
       <section className="mt-10">

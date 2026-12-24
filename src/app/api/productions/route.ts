@@ -29,6 +29,7 @@ import {
 import { validateProduction } from "@/lib/catalog-validation";
 import { REGION_COUNTRIES, REGIONS, type Region } from "@/lib/catalog";
 import { companiesInclude, createCompanyLinks, flattenCompanies } from "@/lib/production-companies";
+import { playPhotoUrl } from "@/lib/play-photo";
 import { prisma } from "@/lib/prisma";
 import { getProductionRating } from "@/lib/ratings";
 import type { Prisma } from "../../../../generated/prisma/client";
@@ -104,10 +105,14 @@ export async function GET(request: NextRequest) {
     ]);
 
     const data = await Promise.all(
-      productions.map(async ({ created_by_sub: _internal, ...production }) => ({
-        ...flattenCompanies(production),
-        rating: await getProductionRating(production.id),
-      })),
+      productions.map(async ({ created_by_sub: _internal, ...production }) => {
+        const { photo_key, ...play } = production.play;
+        return {
+          ...flattenCompanies({ ...production, play }),
+          rating: await getProductionRating(production.id),
+          play_photo_url: await playPhotoUrl(photo_key),
+        };
+      }),
     );
 
     return Response.json({ data, page, pageSize, total });
