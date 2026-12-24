@@ -401,6 +401,8 @@ export const ModelName = {
   Theater: 'Theater',
   Company: 'Company',
   Production: 'Production',
+  Tour: 'Tour',
+  Performance: 'Performance',
   ProductionCompany: 'ProductionCompany',
   Person: 'Person',
   ProductionPerson: 'ProductionPerson',
@@ -444,7 +446,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "play" | "theater" | "company" | "production" | "productionCompany" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "reviewReport" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition" | "engagementDynamic" | "dynamicCompletion" | "companyFollow" | "companyMember"
+    modelProps: "play" | "theater" | "company" | "production" | "tour" | "performance" | "productionCompany" | "person" | "productionPerson" | "user" | "userRole" | "roleRequest" | "follow" | "list" | "listItem" | "diaryEntry" | "review" | "reviewCategory" | "reviewLike" | "reviewReport" | "dailyQuestion" | "dailyAnswer" | "streak" | "identityGame" | "thousandTimesHistory" | "killSpareRound" | "killSpareVote" | "badge" | "userBadge" | "artistRecognition" | "engagementDynamic" | "dynamicCompletion" | "companyFollow" | "companyMember"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -741,6 +743,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ProductionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ProductionCountAggregateOutputType> | number
+        }
+      }
+    }
+    Tour: {
+      payload: Prisma.$TourPayload<ExtArgs>
+      fields: Prisma.TourFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TourFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TourFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload>
+        }
+        findFirst: {
+          args: Prisma.TourFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TourFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload>
+        }
+        findMany: {
+          args: Prisma.TourFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload>[]
+        }
+        create: {
+          args: Prisma.TourCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload>
+        }
+        createMany: {
+          args: Prisma.TourCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TourCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload>[]
+        }
+        delete: {
+          args: Prisma.TourDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload>
+        }
+        update: {
+          args: Prisma.TourUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload>
+        }
+        deleteMany: {
+          args: Prisma.TourDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TourUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TourUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload>[]
+        }
+        upsert: {
+          args: Prisma.TourUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TourPayload>
+        }
+        aggregate: {
+          args: Prisma.TourAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTour>
+        }
+        groupBy: {
+          args: Prisma.TourGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TourGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TourCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TourCountAggregateOutputType> | number
+        }
+      }
+    }
+    Performance: {
+      payload: Prisma.$PerformancePayload<ExtArgs>
+      fields: Prisma.PerformanceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PerformanceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PerformanceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload>
+        }
+        findFirst: {
+          args: Prisma.PerformanceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PerformanceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload>
+        }
+        findMany: {
+          args: Prisma.PerformanceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload>[]
+        }
+        create: {
+          args: Prisma.PerformanceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload>
+        }
+        createMany: {
+          args: Prisma.PerformanceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PerformanceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload>[]
+        }
+        delete: {
+          args: Prisma.PerformanceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload>
+        }
+        update: {
+          args: Prisma.PerformanceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload>
+        }
+        deleteMany: {
+          args: Prisma.PerformanceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PerformanceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PerformanceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload>[]
+        }
+        upsert: {
+          args: Prisma.PerformanceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerformancePayload>
+        }
+        aggregate: {
+          args: Prisma.PerformanceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePerformance>
+        }
+        groupBy: {
+          args: Prisma.PerformanceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PerformanceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PerformanceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PerformanceCountAggregateOutputType> | number
         }
       }
     }
@@ -2878,7 +3028,8 @@ export const TheaterScalarFieldEnum = {
   country: 'country',
   is_alternative_venue: 'is_alternative_venue',
   created_by_sub: 'created_by_sub',
-  updated_by_sub: 'updated_by_sub'
+  updated_by_sub: 'updated_by_sub',
+  timezone: 'timezone'
 } as const
 
 export type TheaterScalarFieldEnum = (typeof TheaterScalarFieldEnum)[keyof typeof TheaterScalarFieldEnum]
@@ -2908,10 +3059,43 @@ export const ProductionScalarFieldEnum = {
   created_at: 'created_at',
   approval_status: 'approval_status',
   created_by_sub: 'created_by_sub',
-  photo_key: 'photo_key'
+  photo_key: 'photo_key',
+  tour_id: 'tour_id',
+  tour_order: 'tour_order',
+  status: 'status',
+  ticket_url: 'ticket_url',
+  price_min: 'price_min',
+  price_max: 'price_max',
+  currency: 'currency'
 } as const
 
 export type ProductionScalarFieldEnum = (typeof ProductionScalarFieldEnum)[keyof typeof ProductionScalarFieldEnum]
+
+
+export const TourScalarFieldEnum = {
+  id: 'id',
+  play_id: 'play_id',
+  name: 'name',
+  start_date: 'start_date',
+  end_date: 'end_date',
+  status: 'status',
+  created_by_sub: 'created_by_sub',
+  created_at: 'created_at'
+} as const
+
+export type TourScalarFieldEnum = (typeof TourScalarFieldEnum)[keyof typeof TourScalarFieldEnum]
+
+
+export const PerformanceScalarFieldEnum = {
+  id: 'id',
+  production_id: 'production_id',
+  starts_at: 'starts_at',
+  hall: 'hall',
+  status: 'status',
+  created_at: 'created_at'
+} as const
+
+export type PerformanceScalarFieldEnum = (typeof PerformanceScalarFieldEnum)[keyof typeof PerformanceScalarFieldEnum]
 
 
 export const ProductionCompanyScalarFieldEnum = {
@@ -3350,6 +3534,48 @@ export type ListEnumApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'ProductionStatus'
+ */
+export type EnumProductionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ProductionStatus[]'
+ */
+export type ListEnumProductionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PerformanceStatus'
+ */
+export type EnumPerformanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PerformanceStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PerformanceStatus[]'
+ */
+export type ListEnumPerformanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PerformanceStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'PersonRole'
  */
 export type EnumPersonRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PersonRole'>
@@ -3416,20 +3642,6 @@ export type EnumUserRoleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'UserRoleType[]'
  */
 export type ListEnumUserRoleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRoleType[]'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal'
- */
-export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal[]'
- */
-export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -3699,6 +3911,8 @@ export type GlobalOmitConfig = {
   theater?: Prisma.TheaterOmit
   company?: Prisma.CompanyOmit
   production?: Prisma.ProductionOmit
+  tour?: Prisma.TourOmit
+  performance?: Prisma.PerformanceOmit
   productionCompany?: Prisma.ProductionCompanyOmit
   person?: Prisma.PersonOmit
   productionPerson?: Prisma.ProductionPersonOmit

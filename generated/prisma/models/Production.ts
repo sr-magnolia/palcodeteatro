@@ -30,12 +30,20 @@ export type ProductionAvgAggregateOutputType = {
   id: number | null
   play_id: number | null
   theater_id: number | null
+  tour_id: number | null
+  tour_order: number | null
+  price_min: runtime.Decimal | null
+  price_max: runtime.Decimal | null
 }
 
 export type ProductionSumAggregateOutputType = {
   id: number | null
   play_id: number | null
   theater_id: number | null
+  tour_id: number | null
+  tour_order: number | null
+  price_min: runtime.Decimal | null
+  price_max: runtime.Decimal | null
 }
 
 export type ProductionMinAggregateOutputType = {
@@ -51,6 +59,13 @@ export type ProductionMinAggregateOutputType = {
   approval_status: $Enums.ApprovalStatus | null
   created_by_sub: string | null
   photo_key: string | null
+  tour_id: number | null
+  tour_order: number | null
+  status: $Enums.ProductionStatus | null
+  ticket_url: string | null
+  price_min: runtime.Decimal | null
+  price_max: runtime.Decimal | null
+  currency: string | null
 }
 
 export type ProductionMaxAggregateOutputType = {
@@ -66,6 +81,13 @@ export type ProductionMaxAggregateOutputType = {
   approval_status: $Enums.ApprovalStatus | null
   created_by_sub: string | null
   photo_key: string | null
+  tour_id: number | null
+  tour_order: number | null
+  status: $Enums.ProductionStatus | null
+  ticket_url: string | null
+  price_min: runtime.Decimal | null
+  price_max: runtime.Decimal | null
+  currency: string | null
 }
 
 export type ProductionCountAggregateOutputType = {
@@ -81,6 +103,13 @@ export type ProductionCountAggregateOutputType = {
   approval_status: number
   created_by_sub: number
   photo_key: number
+  tour_id: number
+  tour_order: number
+  status: number
+  ticket_url: number
+  price_min: number
+  price_max: number
+  currency: number
   _all: number
 }
 
@@ -89,12 +118,20 @@ export type ProductionAvgAggregateInputType = {
   id?: true
   play_id?: true
   theater_id?: true
+  tour_id?: true
+  tour_order?: true
+  price_min?: true
+  price_max?: true
 }
 
 export type ProductionSumAggregateInputType = {
   id?: true
   play_id?: true
   theater_id?: true
+  tour_id?: true
+  tour_order?: true
+  price_min?: true
+  price_max?: true
 }
 
 export type ProductionMinAggregateInputType = {
@@ -110,6 +147,13 @@ export type ProductionMinAggregateInputType = {
   approval_status?: true
   created_by_sub?: true
   photo_key?: true
+  tour_id?: true
+  tour_order?: true
+  status?: true
+  ticket_url?: true
+  price_min?: true
+  price_max?: true
+  currency?: true
 }
 
 export type ProductionMaxAggregateInputType = {
@@ -125,6 +169,13 @@ export type ProductionMaxAggregateInputType = {
   approval_status?: true
   created_by_sub?: true
   photo_key?: true
+  tour_id?: true
+  tour_order?: true
+  status?: true
+  ticket_url?: true
+  price_min?: true
+  price_max?: true
+  currency?: true
 }
 
 export type ProductionCountAggregateInputType = {
@@ -140,6 +191,13 @@ export type ProductionCountAggregateInputType = {
   approval_status?: true
   created_by_sub?: true
   photo_key?: true
+  tour_id?: true
+  tour_order?: true
+  status?: true
+  ticket_url?: true
+  price_min?: true
+  price_max?: true
+  currency?: true
   _all?: true
 }
 
@@ -242,6 +300,13 @@ export type ProductionGroupByOutputType = {
   approval_status: $Enums.ApprovalStatus
   created_by_sub: string | null
   photo_key: string | null
+  tour_id: number | null
+  tour_order: number | null
+  status: $Enums.ProductionStatus
+  ticket_url: string | null
+  price_min: runtime.Decimal | null
+  price_max: runtime.Decimal | null
+  currency: string | null
   _count: ProductionCountAggregateOutputType | null
   _avg: ProductionAvgAggregateOutputType | null
   _sum: ProductionSumAggregateOutputType | null
@@ -280,6 +345,15 @@ export type ProductionWhereInput = {
   approval_status?: Prisma.EnumApprovalStatusFilter<"Production"> | $Enums.ApprovalStatus
   created_by_sub?: Prisma.StringNullableFilter<"Production"> | string | null
   photo_key?: Prisma.StringNullableFilter<"Production"> | string | null
+  tour_id?: Prisma.IntNullableFilter<"Production"> | number | null
+  tour_order?: Prisma.IntNullableFilter<"Production"> | number | null
+  status?: Prisma.EnumProductionStatusFilter<"Production"> | $Enums.ProductionStatus
+  ticket_url?: Prisma.StringNullableFilter<"Production"> | string | null
+  price_min?: Prisma.DecimalNullableFilter<"Production"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.DecimalNullableFilter<"Production"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringNullableFilter<"Production"> | string | null
+  tour?: Prisma.XOR<Prisma.TourNullableScalarRelationFilter, Prisma.TourWhereInput> | null
+  performances?: Prisma.PerformanceListRelationFilter
   play?: Prisma.XOR<Prisma.PlayScalarRelationFilter, Prisma.PlayWhereInput>
   companies?: Prisma.ProductionCompanyListRelationFilter
   theater?: Prisma.XOR<Prisma.TheaterNullableScalarRelationFilter, Prisma.TheaterWhereInput> | null
@@ -308,6 +382,15 @@ export type ProductionOrderByWithRelationInput = {
   approval_status?: Prisma.SortOrder
   created_by_sub?: Prisma.SortOrderInput | Prisma.SortOrder
   photo_key?: Prisma.SortOrderInput | Prisma.SortOrder
+  tour_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  tour_order?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
+  ticket_url?: Prisma.SortOrderInput | Prisma.SortOrder
+  price_min?: Prisma.SortOrderInput | Prisma.SortOrder
+  price_max?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrderInput | Prisma.SortOrder
+  tour?: Prisma.TourOrderByWithRelationInput
+  performances?: Prisma.PerformanceOrderByRelationAggregateInput
   play?: Prisma.PlayOrderByWithRelationInput
   companies?: Prisma.ProductionCompanyOrderByRelationAggregateInput
   theater?: Prisma.TheaterOrderByWithRelationInput
@@ -339,6 +422,15 @@ export type ProductionWhereUniqueInput = Prisma.AtLeast<{
   approval_status?: Prisma.EnumApprovalStatusFilter<"Production"> | $Enums.ApprovalStatus
   created_by_sub?: Prisma.StringNullableFilter<"Production"> | string | null
   photo_key?: Prisma.StringNullableFilter<"Production"> | string | null
+  tour_id?: Prisma.IntNullableFilter<"Production"> | number | null
+  tour_order?: Prisma.IntNullableFilter<"Production"> | number | null
+  status?: Prisma.EnumProductionStatusFilter<"Production"> | $Enums.ProductionStatus
+  ticket_url?: Prisma.StringNullableFilter<"Production"> | string | null
+  price_min?: Prisma.DecimalNullableFilter<"Production"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.DecimalNullableFilter<"Production"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringNullableFilter<"Production"> | string | null
+  tour?: Prisma.XOR<Prisma.TourNullableScalarRelationFilter, Prisma.TourWhereInput> | null
+  performances?: Prisma.PerformanceListRelationFilter
   play?: Prisma.XOR<Prisma.PlayScalarRelationFilter, Prisma.PlayWhereInput>
   companies?: Prisma.ProductionCompanyListRelationFilter
   theater?: Prisma.XOR<Prisma.TheaterNullableScalarRelationFilter, Prisma.TheaterWhereInput> | null
@@ -367,6 +459,13 @@ export type ProductionOrderByWithAggregationInput = {
   approval_status?: Prisma.SortOrder
   created_by_sub?: Prisma.SortOrderInput | Prisma.SortOrder
   photo_key?: Prisma.SortOrderInput | Prisma.SortOrder
+  tour_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  tour_order?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
+  ticket_url?: Prisma.SortOrderInput | Prisma.SortOrder
+  price_min?: Prisma.SortOrderInput | Prisma.SortOrder
+  price_max?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProductionCountOrderByAggregateInput
   _avg?: Prisma.ProductionAvgOrderByAggregateInput
   _max?: Prisma.ProductionMaxOrderByAggregateInput
@@ -390,6 +489,13 @@ export type ProductionScalarWhereWithAggregatesInput = {
   approval_status?: Prisma.EnumApprovalStatusWithAggregatesFilter<"Production"> | $Enums.ApprovalStatus
   created_by_sub?: Prisma.StringNullableWithAggregatesFilter<"Production"> | string | null
   photo_key?: Prisma.StringNullableWithAggregatesFilter<"Production"> | string | null
+  tour_id?: Prisma.IntNullableWithAggregatesFilter<"Production"> | number | null
+  tour_order?: Prisma.IntNullableWithAggregatesFilter<"Production"> | number | null
+  status?: Prisma.EnumProductionStatusWithAggregatesFilter<"Production"> | $Enums.ProductionStatus
+  ticket_url?: Prisma.StringNullableWithAggregatesFilter<"Production"> | string | null
+  price_min?: Prisma.DecimalNullableWithAggregatesFilter<"Production"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.DecimalNullableWithAggregatesFilter<"Production"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringNullableWithAggregatesFilter<"Production"> | string | null
 }
 
 export type ProductionCreateInput = {
@@ -402,6 +508,14 @@ export type ProductionCreateInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -430,6 +544,14 @@ export type ProductionUncheckedCreateInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -453,6 +575,14 @@ export type ProductionUpdateInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -481,6 +611,14 @@ export type ProductionUncheckedUpdateInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -507,6 +645,13 @@ export type ProductionCreateManyInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
 }
 
 export type ProductionUpdateManyMutationInput = {
@@ -519,6 +664,12 @@ export type ProductionUpdateManyMutationInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProductionUncheckedUpdateManyInput = {
@@ -534,6 +685,13 @@ export type ProductionUncheckedUpdateManyInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProductionListRelationFilter = {
@@ -559,12 +717,23 @@ export type ProductionCountOrderByAggregateInput = {
   approval_status?: Prisma.SortOrder
   created_by_sub?: Prisma.SortOrder
   photo_key?: Prisma.SortOrder
+  tour_id?: Prisma.SortOrder
+  tour_order?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  ticket_url?: Prisma.SortOrder
+  price_min?: Prisma.SortOrder
+  price_max?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
 }
 
 export type ProductionAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   play_id?: Prisma.SortOrder
   theater_id?: Prisma.SortOrder
+  tour_id?: Prisma.SortOrder
+  tour_order?: Prisma.SortOrder
+  price_min?: Prisma.SortOrder
+  price_max?: Prisma.SortOrder
 }
 
 export type ProductionMaxOrderByAggregateInput = {
@@ -580,6 +749,13 @@ export type ProductionMaxOrderByAggregateInput = {
   approval_status?: Prisma.SortOrder
   created_by_sub?: Prisma.SortOrder
   photo_key?: Prisma.SortOrder
+  tour_id?: Prisma.SortOrder
+  tour_order?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  ticket_url?: Prisma.SortOrder
+  price_min?: Prisma.SortOrder
+  price_max?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
 }
 
 export type ProductionMinOrderByAggregateInput = {
@@ -595,12 +771,23 @@ export type ProductionMinOrderByAggregateInput = {
   approval_status?: Prisma.SortOrder
   created_by_sub?: Prisma.SortOrder
   photo_key?: Prisma.SortOrder
+  tour_id?: Prisma.SortOrder
+  tour_order?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  ticket_url?: Prisma.SortOrder
+  price_min?: Prisma.SortOrder
+  price_max?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
 }
 
 export type ProductionSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   play_id?: Prisma.SortOrder
   theater_id?: Prisma.SortOrder
+  tour_id?: Prisma.SortOrder
+  tour_order?: Prisma.SortOrder
+  price_min?: Prisma.SortOrder
+  price_max?: Prisma.SortOrder
 }
 
 export type ProductionScalarRelationFilter = {
@@ -703,6 +890,74 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type EnumApprovalStatusFieldUpdateOperationsInput = {
   set?: $Enums.ApprovalStatus
+}
+
+export type EnumProductionStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ProductionStatus
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type ProductionCreateNestedManyWithoutTourInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutTourInput, Prisma.ProductionUncheckedCreateWithoutTourInput> | Prisma.ProductionCreateWithoutTourInput[] | Prisma.ProductionUncheckedCreateWithoutTourInput[]
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutTourInput | Prisma.ProductionCreateOrConnectWithoutTourInput[]
+  createMany?: Prisma.ProductionCreateManyTourInputEnvelope
+  connect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
+}
+
+export type ProductionUncheckedCreateNestedManyWithoutTourInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutTourInput, Prisma.ProductionUncheckedCreateWithoutTourInput> | Prisma.ProductionCreateWithoutTourInput[] | Prisma.ProductionUncheckedCreateWithoutTourInput[]
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutTourInput | Prisma.ProductionCreateOrConnectWithoutTourInput[]
+  createMany?: Prisma.ProductionCreateManyTourInputEnvelope
+  connect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
+}
+
+export type ProductionUpdateManyWithoutTourNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutTourInput, Prisma.ProductionUncheckedCreateWithoutTourInput> | Prisma.ProductionCreateWithoutTourInput[] | Prisma.ProductionUncheckedCreateWithoutTourInput[]
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutTourInput | Prisma.ProductionCreateOrConnectWithoutTourInput[]
+  upsert?: Prisma.ProductionUpsertWithWhereUniqueWithoutTourInput | Prisma.ProductionUpsertWithWhereUniqueWithoutTourInput[]
+  createMany?: Prisma.ProductionCreateManyTourInputEnvelope
+  set?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
+  disconnect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
+  delete?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
+  connect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
+  update?: Prisma.ProductionUpdateWithWhereUniqueWithoutTourInput | Prisma.ProductionUpdateWithWhereUniqueWithoutTourInput[]
+  updateMany?: Prisma.ProductionUpdateManyWithWhereWithoutTourInput | Prisma.ProductionUpdateManyWithWhereWithoutTourInput[]
+  deleteMany?: Prisma.ProductionScalarWhereInput | Prisma.ProductionScalarWhereInput[]
+}
+
+export type ProductionUncheckedUpdateManyWithoutTourNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutTourInput, Prisma.ProductionUncheckedCreateWithoutTourInput> | Prisma.ProductionCreateWithoutTourInput[] | Prisma.ProductionUncheckedCreateWithoutTourInput[]
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutTourInput | Prisma.ProductionCreateOrConnectWithoutTourInput[]
+  upsert?: Prisma.ProductionUpsertWithWhereUniqueWithoutTourInput | Prisma.ProductionUpsertWithWhereUniqueWithoutTourInput[]
+  createMany?: Prisma.ProductionCreateManyTourInputEnvelope
+  set?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
+  disconnect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
+  delete?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
+  connect?: Prisma.ProductionWhereUniqueInput | Prisma.ProductionWhereUniqueInput[]
+  update?: Prisma.ProductionUpdateWithWhereUniqueWithoutTourInput | Prisma.ProductionUpdateWithWhereUniqueWithoutTourInput[]
+  updateMany?: Prisma.ProductionUpdateManyWithWhereWithoutTourInput | Prisma.ProductionUpdateManyWithWhereWithoutTourInput[]
+  deleteMany?: Prisma.ProductionScalarWhereInput | Prisma.ProductionScalarWhereInput[]
+}
+
+export type ProductionCreateNestedOneWithoutPerformancesInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutPerformancesInput, Prisma.ProductionUncheckedCreateWithoutPerformancesInput>
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutPerformancesInput
+  connect?: Prisma.ProductionWhereUniqueInput
+}
+
+export type ProductionUpdateOneRequiredWithoutPerformancesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductionCreateWithoutPerformancesInput, Prisma.ProductionUncheckedCreateWithoutPerformancesInput>
+  connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutPerformancesInput
+  upsert?: Prisma.ProductionUpsertWithoutPerformancesInput
+  connect?: Prisma.ProductionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductionUpdateToOneWithWhereWithoutPerformancesInput, Prisma.ProductionUpdateWithoutPerformancesInput>, Prisma.ProductionUncheckedUpdateWithoutPerformancesInput>
 }
 
 export type ProductionCreateNestedOneWithoutCompaniesInput = {
@@ -875,6 +1130,14 @@ export type ProductionCreateWithoutPlayInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
@@ -901,6 +1164,14 @@ export type ProductionUncheckedCreateWithoutPlayInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -956,6 +1227,13 @@ export type ProductionScalarWhereInput = {
   approval_status?: Prisma.EnumApprovalStatusFilter<"Production"> | $Enums.ApprovalStatus
   created_by_sub?: Prisma.StringNullableFilter<"Production"> | string | null
   photo_key?: Prisma.StringNullableFilter<"Production"> | string | null
+  tour_id?: Prisma.IntNullableFilter<"Production"> | number | null
+  tour_order?: Prisma.IntNullableFilter<"Production"> | number | null
+  status?: Prisma.EnumProductionStatusFilter<"Production"> | $Enums.ProductionStatus
+  ticket_url?: Prisma.StringNullableFilter<"Production"> | string | null
+  price_min?: Prisma.DecimalNullableFilter<"Production"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.DecimalNullableFilter<"Production"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringNullableFilter<"Production"> | string | null
 }
 
 export type ProductionCreateWithoutTheaterInput = {
@@ -968,6 +1246,14 @@ export type ProductionCreateWithoutTheaterInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
@@ -994,6 +1280,14 @@ export type ProductionUncheckedCreateWithoutTheaterInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -1033,6 +1327,243 @@ export type ProductionUpdateManyWithWhereWithoutTheaterInput = {
   data: Prisma.XOR<Prisma.ProductionUpdateManyMutationInput, Prisma.ProductionUncheckedUpdateManyWithoutTheaterInput>
 }
 
+export type ProductionCreateWithoutTourInput = {
+  country: string
+  city: string
+  start_date?: Date | string | null
+  end_date?: Date | string | null
+  language: string
+  created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
+  photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
+  play: Prisma.PlayCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
+  theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
+  persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
+  diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemCreateNestedManyWithoutProductionInput
+  dream_role_games?: Prisma.IdentityGameCreateNestedManyWithoutDream_roleInput
+  thousand_times_games?: Prisma.IdentityGameCreateNestedManyWithoutThousand_timesInput
+  would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
+  kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
+}
+
+export type ProductionUncheckedCreateWithoutTourInput = {
+  id?: number
+  play_id: number
+  country: string
+  city: string
+  theater_id?: number | null
+  start_date?: Date | string | null
+  end_date?: Date | string | null
+  language: string
+  created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
+  photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
+  persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
+  diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
+  dream_role_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutDream_roleInput
+  thousand_times_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutThousand_timesInput
+  would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
+  kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
+}
+
+export type ProductionCreateOrConnectWithoutTourInput = {
+  where: Prisma.ProductionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductionCreateWithoutTourInput, Prisma.ProductionUncheckedCreateWithoutTourInput>
+}
+
+export type ProductionCreateManyTourInputEnvelope = {
+  data: Prisma.ProductionCreateManyTourInput | Prisma.ProductionCreateManyTourInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProductionUpsertWithWhereUniqueWithoutTourInput = {
+  where: Prisma.ProductionWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductionUpdateWithoutTourInput, Prisma.ProductionUncheckedUpdateWithoutTourInput>
+  create: Prisma.XOR<Prisma.ProductionCreateWithoutTourInput, Prisma.ProductionUncheckedCreateWithoutTourInput>
+}
+
+export type ProductionUpdateWithWhereUniqueWithoutTourInput = {
+  where: Prisma.ProductionWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProductionUpdateWithoutTourInput, Prisma.ProductionUncheckedUpdateWithoutTourInput>
+}
+
+export type ProductionUpdateManyWithWhereWithoutTourInput = {
+  where: Prisma.ProductionScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductionUpdateManyMutationInput, Prisma.ProductionUncheckedUpdateManyWithoutTourInput>
+}
+
+export type ProductionCreateWithoutPerformancesInput = {
+  country: string
+  city: string
+  start_date?: Date | string | null
+  end_date?: Date | string | null
+  language: string
+  created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
+  photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  play: Prisma.PlayCreateNestedOneWithoutProductionsInput
+  companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
+  theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
+  persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
+  diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutProductionInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemCreateNestedManyWithoutProductionInput
+  dream_role_games?: Prisma.IdentityGameCreateNestedManyWithoutDream_roleInput
+  thousand_times_games?: Prisma.IdentityGameCreateNestedManyWithoutThousand_timesInput
+  would_live_in_games?: Prisma.IdentityGameCreateNestedManyWithoutWould_live_inInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryCreateNestedManyWithoutProductionInput
+  kill_spare_votes?: Prisma.KillSpareVoteCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicCreateNestedManyWithoutProductionInput
+}
+
+export type ProductionUncheckedCreateWithoutPerformancesInput = {
+  id?: number
+  play_id: number
+  country: string
+  city: string
+  theater_id?: number | null
+  start_date?: Date | string | null
+  end_date?: Date | string | null
+  language: string
+  created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
+  photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
+  persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
+  diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
+  list_items?: Prisma.ListItemUncheckedCreateNestedManyWithoutProductionInput
+  dream_role_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutDream_roleInput
+  thousand_times_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutThousand_timesInput
+  would_live_in_games?: Prisma.IdentityGameUncheckedCreateNestedManyWithoutWould_live_inInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedCreateNestedManyWithoutProductionInput
+  kill_spare_votes?: Prisma.KillSpareVoteUncheckedCreateNestedManyWithoutProductionInput
+  dynamics?: Prisma.EngagementDynamicUncheckedCreateNestedManyWithoutProductionInput
+}
+
+export type ProductionCreateOrConnectWithoutPerformancesInput = {
+  where: Prisma.ProductionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductionCreateWithoutPerformancesInput, Prisma.ProductionUncheckedCreateWithoutPerformancesInput>
+}
+
+export type ProductionUpsertWithoutPerformancesInput = {
+  update: Prisma.XOR<Prisma.ProductionUpdateWithoutPerformancesInput, Prisma.ProductionUncheckedUpdateWithoutPerformancesInput>
+  create: Prisma.XOR<Prisma.ProductionCreateWithoutPerformancesInput, Prisma.ProductionUncheckedCreateWithoutPerformancesInput>
+  where?: Prisma.ProductionWhereInput
+}
+
+export type ProductionUpdateToOneWithWhereWithoutPerformancesInput = {
+  where?: Prisma.ProductionWhereInput
+  data: Prisma.XOR<Prisma.ProductionUpdateWithoutPerformancesInput, Prisma.ProductionUncheckedUpdateWithoutPerformancesInput>
+}
+
+export type ProductionUpdateWithoutPerformancesInput = {
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
+  theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
+  persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
+  diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
+  dream_role_games?: Prisma.IdentityGameUpdateManyWithoutDream_roleNestedInput
+  thousand_times_games?: Prisma.IdentityGameUpdateManyWithoutThousand_timesNestedInput
+  would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
+  kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
+}
+
+export type ProductionUncheckedUpdateWithoutPerformancesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  play_id?: Prisma.IntFieldUpdateOperationsInput | number
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
+  persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
+  diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
+  dream_role_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutDream_roleNestedInput
+  thousand_times_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutThousand_timesNestedInput
+  would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
+  kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
+}
+
 export type ProductionCreateWithoutCompaniesInput = {
   country: string
   city: string
@@ -1043,6 +1574,14 @@ export type ProductionCreateWithoutCompaniesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
   persons?: Prisma.ProductionPersonCreateNestedManyWithoutProductionInput
@@ -1070,6 +1609,14 @@ export type ProductionUncheckedCreateWithoutCompaniesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -1108,6 +1655,14 @@ export type ProductionUpdateWithoutCompaniesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
@@ -1135,6 +1690,14 @@ export type ProductionUncheckedUpdateWithoutCompaniesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -1157,6 +1720,14 @@ export type ProductionCreateWithoutPersonsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -1184,6 +1755,14 @@ export type ProductionUncheckedCreateWithoutPersonsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -1222,6 +1801,14 @@ export type ProductionUpdateWithoutPersonsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -1249,6 +1836,14 @@ export type ProductionUncheckedUpdateWithoutPersonsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -1271,6 +1866,14 @@ export type ProductionCreateWithoutList_itemsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -1298,6 +1901,14 @@ export type ProductionUncheckedCreateWithoutList_itemsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -1336,6 +1947,14 @@ export type ProductionUpdateWithoutList_itemsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -1363,6 +1982,14 @@ export type ProductionUncheckedUpdateWithoutList_itemsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -1385,6 +2012,14 @@ export type ProductionCreateWithoutDiary_entriesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -1412,6 +2047,14 @@ export type ProductionUncheckedCreateWithoutDiary_entriesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductionInput
@@ -1450,6 +2093,14 @@ export type ProductionUpdateWithoutDiary_entriesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -1477,6 +2128,14 @@ export type ProductionUncheckedUpdateWithoutDiary_entriesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
@@ -1499,6 +2158,14 @@ export type ProductionCreateWithoutReviewsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -1526,6 +2193,14 @@ export type ProductionUncheckedCreateWithoutReviewsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -1564,6 +2239,14 @@ export type ProductionUpdateWithoutReviewsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -1591,6 +2274,14 @@ export type ProductionUncheckedUpdateWithoutReviewsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -1613,6 +2304,14 @@ export type ProductionCreateWithoutDream_role_gamesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -1640,6 +2339,14 @@ export type ProductionUncheckedCreateWithoutDream_role_gamesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -1667,6 +2374,14 @@ export type ProductionCreateWithoutThousand_times_gamesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -1694,6 +2409,14 @@ export type ProductionUncheckedCreateWithoutThousand_times_gamesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -1721,6 +2444,14 @@ export type ProductionCreateWithoutWould_live_in_gamesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -1748,6 +2479,14 @@ export type ProductionUncheckedCreateWithoutWould_live_in_gamesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -1786,6 +2525,14 @@ export type ProductionUpdateWithoutDream_role_gamesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -1813,6 +2560,14 @@ export type ProductionUncheckedUpdateWithoutDream_role_gamesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -1846,6 +2601,14 @@ export type ProductionUpdateWithoutThousand_times_gamesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -1873,6 +2636,14 @@ export type ProductionUncheckedUpdateWithoutThousand_times_gamesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -1906,6 +2677,14 @@ export type ProductionUpdateWithoutWould_live_in_gamesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -1933,6 +2712,14 @@ export type ProductionUncheckedUpdateWithoutWould_live_in_gamesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -1955,6 +2742,14 @@ export type ProductionCreateWithoutThousand_times_historyInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -1982,6 +2777,14 @@ export type ProductionUncheckedCreateWithoutThousand_times_historyInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -2020,6 +2823,14 @@ export type ProductionUpdateWithoutThousand_times_historyInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -2047,6 +2858,14 @@ export type ProductionUncheckedUpdateWithoutThousand_times_historyInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -2069,6 +2888,14 @@ export type ProductionCreateWithoutKill_spare_votesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -2096,6 +2923,14 @@ export type ProductionUncheckedCreateWithoutKill_spare_votesInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -2134,6 +2969,14 @@ export type ProductionUpdateWithoutKill_spare_votesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -2161,6 +3004,14 @@ export type ProductionUncheckedUpdateWithoutKill_spare_votesInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -2183,6 +3034,14 @@ export type ProductionCreateWithoutDynamicsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  tour?: Prisma.TourCreateNestedOneWithoutProductionsInput
+  performances?: Prisma.PerformanceCreateNestedManyWithoutProductionInput
   play: Prisma.PlayCreateNestedOneWithoutProductionsInput
   companies?: Prisma.ProductionCompanyCreateNestedManyWithoutProductionInput
   theater?: Prisma.TheaterCreateNestedOneWithoutProductionsInput
@@ -2210,6 +3069,14 @@ export type ProductionUncheckedCreateWithoutDynamicsInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  performances?: Prisma.PerformanceUncheckedCreateNestedManyWithoutProductionInput
   companies?: Prisma.ProductionCompanyUncheckedCreateNestedManyWithoutProductionInput
   persons?: Prisma.ProductionPersonUncheckedCreateNestedManyWithoutProductionInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutProductionInput
@@ -2248,6 +3115,14 @@ export type ProductionUpdateWithoutDynamicsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
@@ -2275,6 +3150,14 @@ export type ProductionUncheckedUpdateWithoutDynamicsInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -2299,6 +3182,13 @@ export type ProductionCreateManyPlayInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
 }
 
 export type ProductionUpdateWithoutPlayInput = {
@@ -2311,6 +3201,14 @@ export type ProductionUpdateWithoutPlayInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
@@ -2337,6 +3235,14 @@ export type ProductionUncheckedUpdateWithoutPlayInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -2362,6 +3268,13 @@ export type ProductionUncheckedUpdateManyWithoutPlayInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProductionCreateManyTheaterInput = {
@@ -2376,6 +3289,13 @@ export type ProductionCreateManyTheaterInput = {
   approval_status?: $Enums.ApprovalStatus
   created_by_sub?: string | null
   photo_key?: string | null
+  tour_id?: number | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
 }
 
 export type ProductionUpdateWithoutTheaterInput = {
@@ -2388,6 +3308,14 @@ export type ProductionUpdateWithoutTheaterInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour?: Prisma.TourUpdateOneWithoutProductionsNestedInput
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
   play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
   companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
@@ -2414,6 +3342,14 @@ export type ProductionUncheckedUpdateWithoutTheaterInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
   companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
   persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
@@ -2439,6 +3375,120 @@ export type ProductionUncheckedUpdateManyWithoutTheaterInput = {
   approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ProductionCreateManyTourInput = {
+  id?: number
+  play_id: number
+  country: string
+  city: string
+  theater_id?: number | null
+  start_date?: Date | string | null
+  end_date?: Date | string | null
+  language: string
+  created_at?: Date | string
+  approval_status?: $Enums.ApprovalStatus
+  created_by_sub?: string | null
+  photo_key?: string | null
+  tour_order?: number | null
+  status?: $Enums.ProductionStatus
+  ticket_url?: string | null
+  price_min?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+}
+
+export type ProductionUpdateWithoutTourInput = {
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUpdateManyWithoutProductionNestedInput
+  play?: Prisma.PlayUpdateOneRequiredWithoutProductionsNestedInput
+  companies?: Prisma.ProductionCompanyUpdateManyWithoutProductionNestedInput
+  theater?: Prisma.TheaterUpdateOneWithoutProductionsNestedInput
+  persons?: Prisma.ProductionPersonUpdateManyWithoutProductionNestedInput
+  diary_entries?: Prisma.DiaryEntryUpdateManyWithoutProductionNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUpdateManyWithoutProductionNestedInput
+  dream_role_games?: Prisma.IdentityGameUpdateManyWithoutDream_roleNestedInput
+  thousand_times_games?: Prisma.IdentityGameUpdateManyWithoutThousand_timesNestedInput
+  would_live_in_games?: Prisma.IdentityGameUpdateManyWithoutWould_live_inNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUpdateManyWithoutProductionNestedInput
+  kill_spare_votes?: Prisma.KillSpareVoteUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUpdateManyWithoutProductionNestedInput
+}
+
+export type ProductionUncheckedUpdateWithoutTourInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  play_id?: Prisma.IntFieldUpdateOperationsInput | number
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performances?: Prisma.PerformanceUncheckedUpdateManyWithoutProductionNestedInput
+  companies?: Prisma.ProductionCompanyUncheckedUpdateManyWithoutProductionNestedInput
+  persons?: Prisma.ProductionPersonUncheckedUpdateManyWithoutProductionNestedInput
+  diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutProductionNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductionNestedInput
+  list_items?: Prisma.ListItemUncheckedUpdateManyWithoutProductionNestedInput
+  dream_role_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutDream_roleNestedInput
+  thousand_times_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutThousand_timesNestedInput
+  would_live_in_games?: Prisma.IdentityGameUncheckedUpdateManyWithoutWould_live_inNestedInput
+  thousand_times_history?: Prisma.ThousandTimesHistoryUncheckedUpdateManyWithoutProductionNestedInput
+  kill_spare_votes?: Prisma.KillSpareVoteUncheckedUpdateManyWithoutProductionNestedInput
+  dynamics?: Prisma.EngagementDynamicUncheckedUpdateManyWithoutProductionNestedInput
+}
+
+export type ProductionUncheckedUpdateManyWithoutTourInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  play_id?: Prisma.IntFieldUpdateOperationsInput | number
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  theater_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  start_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approval_status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tour_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductionStatusFieldUpdateOperationsInput | $Enums.ProductionStatus
+  ticket_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price_min?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price_max?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -2447,6 +3497,7 @@ export type ProductionUncheckedUpdateManyWithoutTheaterInput = {
  */
 
 export type ProductionCountOutputType = {
+  performances: number
   companies: number
   persons: number
   diary_entries: number
@@ -2461,6 +3512,7 @@ export type ProductionCountOutputType = {
 }
 
 export type ProductionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  performances?: boolean | ProductionCountOutputTypeCountPerformancesArgs
   companies?: boolean | ProductionCountOutputTypeCountCompaniesArgs
   persons?: boolean | ProductionCountOutputTypeCountPersonsArgs
   diary_entries?: boolean | ProductionCountOutputTypeCountDiary_entriesArgs
@@ -2482,6 +3534,13 @@ export type ProductionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
    * Select specific fields to fetch from the ProductionCountOutputType
    */
   select?: Prisma.ProductionCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProductionCountOutputType without action
+ */
+export type ProductionCountOutputTypeCountPerformancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PerformanceWhereInput
 }
 
 /**
@@ -2575,6 +3634,15 @@ export type ProductionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   approval_status?: boolean
   created_by_sub?: boolean
   photo_key?: boolean
+  tour_id?: boolean
+  tour_order?: boolean
+  status?: boolean
+  ticket_url?: boolean
+  price_min?: boolean
+  price_max?: boolean
+  currency?: boolean
+  tour?: boolean | Prisma.Production$tourArgs<ExtArgs>
+  performances?: boolean | Prisma.Production$performancesArgs<ExtArgs>
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
   companies?: boolean | Prisma.Production$companiesArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
@@ -2604,6 +3672,14 @@ export type ProductionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   approval_status?: boolean
   created_by_sub?: boolean
   photo_key?: boolean
+  tour_id?: boolean
+  tour_order?: boolean
+  status?: boolean
+  ticket_url?: boolean
+  price_min?: boolean
+  price_max?: boolean
+  currency?: boolean
+  tour?: boolean | Prisma.Production$tourArgs<ExtArgs>
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
 }, ExtArgs["result"]["production"]>
@@ -2621,6 +3697,14 @@ export type ProductionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   approval_status?: boolean
   created_by_sub?: boolean
   photo_key?: boolean
+  tour_id?: boolean
+  tour_order?: boolean
+  status?: boolean
+  ticket_url?: boolean
+  price_min?: boolean
+  price_max?: boolean
+  currency?: boolean
+  tour?: boolean | Prisma.Production$tourArgs<ExtArgs>
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
 }, ExtArgs["result"]["production"]>
@@ -2638,10 +3722,19 @@ export type ProductionSelectScalar = {
   approval_status?: boolean
   created_by_sub?: boolean
   photo_key?: boolean
+  tour_id?: boolean
+  tour_order?: boolean
+  status?: boolean
+  ticket_url?: boolean
+  price_min?: boolean
+  price_max?: boolean
+  currency?: boolean
 }
 
-export type ProductionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "play_id" | "country" | "city" | "theater_id" | "start_date" | "end_date" | "language" | "created_at" | "approval_status" | "created_by_sub" | "photo_key", ExtArgs["result"]["production"]>
+export type ProductionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "play_id" | "country" | "city" | "theater_id" | "start_date" | "end_date" | "language" | "created_at" | "approval_status" | "created_by_sub" | "photo_key" | "tour_id" | "tour_order" | "status" | "ticket_url" | "price_min" | "price_max" | "currency", ExtArgs["result"]["production"]>
 export type ProductionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  tour?: boolean | Prisma.Production$tourArgs<ExtArgs>
+  performances?: boolean | Prisma.Production$performancesArgs<ExtArgs>
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
   companies?: boolean | Prisma.Production$companiesArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
@@ -2658,10 +3751,12 @@ export type ProductionInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   _count?: boolean | Prisma.ProductionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  tour?: boolean | Prisma.Production$tourArgs<ExtArgs>
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
 }
 export type ProductionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  tour?: boolean | Prisma.Production$tourArgs<ExtArgs>
   play?: boolean | Prisma.PlayDefaultArgs<ExtArgs>
   theater?: boolean | Prisma.Production$theaterArgs<ExtArgs>
 }
@@ -2669,6 +3764,8 @@ export type ProductionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 export type $ProductionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Production"
   objects: {
+    tour: Prisma.$TourPayload<ExtArgs> | null
+    performances: Prisma.$PerformancePayload<ExtArgs>[]
     play: Prisma.$PlayPayload<ExtArgs>
     companies: Prisma.$ProductionCompanyPayload<ExtArgs>[]
     theater: Prisma.$TheaterPayload<ExtArgs> | null
@@ -2696,6 +3793,13 @@ export type $ProductionPayload<ExtArgs extends runtime.Types.Extensions.Internal
     approval_status: $Enums.ApprovalStatus
     created_by_sub: string | null
     photo_key: string | null
+    tour_id: number | null
+    tour_order: number | null
+    status: $Enums.ProductionStatus
+    ticket_url: string | null
+    price_min: runtime.Decimal | null
+    price_max: runtime.Decimal | null
+    currency: string | null
   }, ExtArgs["result"]["production"]>
   composites: {}
 }
@@ -3090,6 +4194,8 @@ readonly fields: ProductionFieldRefs;
  */
 export interface Prisma__ProductionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  tour<T extends Prisma.Production$tourArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$tourArgs<ExtArgs>>): Prisma.Prisma__TourClient<runtime.Types.Result.GetResult<Prisma.$TourPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  performances<T extends Prisma.Production$performancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$performancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerformancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   play<T extends Prisma.PlayDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlayDefaultArgs<ExtArgs>>): Prisma.Prisma__PlayClient<runtime.Types.Result.GetResult<Prisma.$PlayPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   companies<T extends Prisma.Production$companiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$companiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionCompanyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   theater<T extends Prisma.Production$theaterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Production$theaterArgs<ExtArgs>>): Prisma.Prisma__TheaterClient<runtime.Types.Result.GetResult<Prisma.$TheaterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3144,6 +4250,13 @@ export interface ProductionFieldRefs {
   readonly approval_status: Prisma.FieldRef<"Production", 'ApprovalStatus'>
   readonly created_by_sub: Prisma.FieldRef<"Production", 'String'>
   readonly photo_key: Prisma.FieldRef<"Production", 'String'>
+  readonly tour_id: Prisma.FieldRef<"Production", 'Int'>
+  readonly tour_order: Prisma.FieldRef<"Production", 'Int'>
+  readonly status: Prisma.FieldRef<"Production", 'ProductionStatus'>
+  readonly ticket_url: Prisma.FieldRef<"Production", 'String'>
+  readonly price_min: Prisma.FieldRef<"Production", 'Decimal'>
+  readonly price_max: Prisma.FieldRef<"Production", 'Decimal'>
+  readonly currency: Prisma.FieldRef<"Production", 'String'>
 }
     
 
@@ -3542,6 +4655,49 @@ export type ProductionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Productions to delete.
    */
   limit?: number
+}
+
+/**
+ * Production.tour
+ */
+export type Production$tourArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Tour
+   */
+  select?: Prisma.TourSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Tour
+   */
+  omit?: Prisma.TourOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TourInclude<ExtArgs> | null
+  where?: Prisma.TourWhereInput
+}
+
+/**
+ * Production.performances
+ */
+export type Production$performancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Performance
+   */
+  select?: Prisma.PerformanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Performance
+   */
+  omit?: Prisma.PerformanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PerformanceInclude<ExtArgs> | null
+  where?: Prisma.PerformanceWhereInput
+  orderBy?: Prisma.PerformanceOrderByWithRelationInput | Prisma.PerformanceOrderByWithRelationInput[]
+  cursor?: Prisma.PerformanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PerformanceScalarFieldEnum | Prisma.PerformanceScalarFieldEnum[]
 }
 
 /**

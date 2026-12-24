@@ -7,6 +7,7 @@
 import type { Prisma } from "../../generated/prisma/client";
 import { REGION_COUNTRIES } from "@/lib/catalog";
 import { toHomeProduction, productionSelect, type HomeProduction } from "@/lib/home";
+import { playPhotoUrl } from "@/lib/play-photo";
 import { prisma } from "@/lib/prisma";
 
 export const TRAVEL_PAGE_SIZE = 24;
@@ -113,7 +114,12 @@ export async function getTravelBillboard(
   return {
     origin_country: origin,
     destination: dest,
-    data: rows.map((p) => toHomeProduction(p)),
+    data: await Promise.all(
+      rows.map(async (p) => ({
+        ...toHomeProduction(p),
+        photo_url: await playPhotoUrl(p.play.photo_key),
+      })),
+    ),
     total,
   };
 }

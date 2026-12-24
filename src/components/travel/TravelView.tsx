@@ -117,7 +117,17 @@ function Results({ data, locale }: { data: TravelData; locale: string }) {
             {data.data.map((p) => (
               <li key={p.id}>
                 <Link href={`/producciones/${p.id}`} className="block h-full">
-                  <Card className="h-full transition-colors hover:border-palco-gold/40">
+                  <Card noPadding className="h-full overflow-hidden transition-colors hover:border-palco-gold/40">
+                    {p.photo_url && (
+                      // Pre-signed, short-lived URL: plain <img> avoids optimizer caching.
+                      <img
+                        src={p.photo_url}
+                        alt={playTitle(p, locale).text ?? ""}
+                        loading="lazy"
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                    )}
+                    <div className="p-4">
                     <h3 className="font-serif text-base font-semibold text-white">
                       {playTitle(p, locale).text}
                     </h3>
@@ -131,6 +141,7 @@ function Results({ data, locale }: { data: TravelData; locale: string }) {
                           {t("until", { date: formatDate(p.end_date, locale) })}
                         </span>
                       )}
+                    </div>
                     </div>
                   </Card>
                 </Link>

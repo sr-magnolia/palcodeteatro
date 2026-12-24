@@ -128,7 +128,17 @@ export function RegionTabs() {
             {result.data.map((p) => (
               <li key={p.id}>
                 <Link href={`/producciones/${p.id}`} className="block h-full">
-                  <Card className="h-full transition-colors hover:border-palco-gold/40">
+                  <Card noPadding className="h-full overflow-hidden transition-colors hover:border-palco-gold/40">
+                    {p.play_photo_url && (
+                      // Pre-signed, short-lived URL: plain <img> avoids optimizer caching.
+                      <img
+                        src={p.play_photo_url}
+                        alt={playTitle(p.play, locale).text ?? ""}
+                        loading="lazy"
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                    )}
+                    <div className="p-4">
                     <h3 className="font-serif text-lg font-semibold text-white">
                       {playTitle(p.play, locale).text}
                     </h3>
@@ -140,6 +150,7 @@ export function RegionTabs() {
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-gray-400">
                       <Badge variant="success">{tp("onStage")}</Badge>
                       <span>{formatRunDates(p.start_date, p.end_date, locale, tp)}</span>
+                    </div>
                     </div>
                   </Card>
                 </Link>
