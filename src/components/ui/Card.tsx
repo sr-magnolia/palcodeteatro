@@ -1,4 +1,5 @@
 import { type HTMLAttributes, forwardRef } from "react";
+import { DEFAULT_POSTER_URL } from "@/lib/catalog";
 // Posters are short-lived pre-signed S3 URLs; a plain <img> avoids image-optimizer caching of them.
 
 // ---------------------------------------------------------------------------
@@ -69,31 +70,12 @@ export function PlayCard({
     >
       {/* Image */}
       <div className="relative aspect-[2/3] w-full overflow-hidden bg-palco-surface-2">
-        {imageUrl ? (
-          <img
-            src={imageUrl}
-            alt={imageAlt ?? title}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-gray-700">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-12 w-12"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={1}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"
-              />
-            </svg>
-          </div>
-        )}
+        <img
+          src={imageUrl || DEFAULT_POSTER_URL}
+          alt={imageAlt ?? title}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
       </div>
 
       {/* Info */}
