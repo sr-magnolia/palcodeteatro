@@ -45,12 +45,20 @@ const FIELDS: Record<Entity, Field[]> = {
     { key: "start_date", type: "date" },
     { key: "end_date", type: "date" },
     { key: "approval_status", type: "select", options: ["approved", "pending", "rejected"] },
+    { key: "status", type: "select", options: ["scheduled", "cancelled"] },
+    { key: "tour_id", type: "number" },
+    { key: "tour_order", type: "number" },
+    { key: "ticket_url", type: "text" },
+    { key: "price_min", type: "number" },
+    { key: "price_max", type: "number" },
+    { key: "currency", type: "text" },
   ],
   theaters: [
     { key: "name", type: "text", required: true },
     { key: "city", type: "text", required: true },
     { key: "country", type: "country", required: true },
     { key: "is_alternative_venue", type: "checkbox" },
+    { key: "timezone", type: "text" },
   ],
   companies: [
     { key: "name", type: "text", required: true },
@@ -73,6 +81,7 @@ function emptyForm(entity: Entity): FormValues {
     if (f.type === "checkbox") values[f.key] = false;
     else if (f.type === "multiref") values[f.key] = [];
     else if (f.key === "approval_status") values[f.key] = "approved";
+    else if (f.key === "status") values[f.key] = "scheduled";
     else if (f.key === "role") values[f.key] = "actor";
     else if (f.key === "language") values[f.key] = "es";
     else values[f.key] = "";
@@ -104,7 +113,7 @@ function formToBody(entity: Entity, values: FormValues) {
     if (f.type === "checkbox") body[f.key] = v === true;
     else if (f.type === "multiref") body[f.key] = (v as CompanyTag[]).map((c) => c.id);
     else if (v === "" || v === undefined) {
-      if (!f.required) body[f.key] = f.key === "approval_status" ? undefined : null;
+      if (!f.required) body[f.key] = f.key === "approval_status" || f.key === "status" ? undefined : null;
     } else if (f.type === "number" || f.type === "ref") body[f.key] = Number(v);
     else body[f.key] = v;
   }
@@ -387,7 +396,10 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
         f.type === "select"
           ? (f.options ?? []).map((o) => ({
               value: o,
-              text: f.key === "approval_status" ? t(`status_${o}` as Parameters<typeof t>[0]) : o,
+              text:
+                f.key === "approval_status" || f.key === "status"
+                  ? t(`status_${o}` as Parameters<typeof t>[0])
+                  : o,
             }))
           : (refs[f.ref!] ?? []).map((r) => ({
               value: String(r.id),
@@ -415,6 +427,7 @@ export function AdminCatalog({ initialEntity = "plays" }: { initialEntity?: Enti
         <input
           id={id}
           type={f.type}
+          step={f.key.startsWith("price_") ? "0.01" : undefined}
           value={String(value)}
           required={f.required}
           onChange={(e) => set(e.target.value)}

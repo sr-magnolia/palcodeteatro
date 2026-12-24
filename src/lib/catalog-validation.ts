@@ -12,6 +12,8 @@ import {
   str,
 } from "@/lib/api";
 import { CANONICAL_COUNTRY, FILTER_COUNTRY_KEYS, filterCountryOf } from "@/lib/catalog";
+import { isValidTimeZone } from "@/lib/schedule-logic";
+import { PRODUCTION_STATUSES, oneOf } from "@/lib/schedule-validation";
 
 const PLAY_FIELDS = [
   "title_es",
@@ -55,6 +57,13 @@ const PRODUCTION_FIELDS = [
   "end_date",
   "language",
   "approval_status",
+  "tour_id",
+  "tour_order",
+  "status",
+  "ticket_url",
+  "price_min",
+  "price_max",
+  "currency",
 ] as const;
 
 export const APPROVAL_STATUSES = ["pending", "approved", "rejected"] as const;
@@ -77,6 +86,46 @@ function idList(body: Record<string, unknown>, key: string): number[] | undefine
     );
   }
   return [...new Set(v as number[])];
+}
+
+/** Optional non-negative amount with at most two decimals. */
+function money(body: Record<string, unknown>, key: string): number | null | undefined {
+  const v = body[key];
+  if (v === undefined || v === null) return v;
+  if (
+    typeof v !== "number" ||
+    !Number.isFinite(v) ||
+    v < 0 ||
+    v > 99_999_999.99 ||
+    Math.round(v * 100) / 100 !== v
+  ) {
+    throw new HttpError(400, `"${key}" must be a non-negative number with at most 2 decimals.`);
+  }
+  return v;
+}
+
+/** Optional http(s) link; rejects other schemes such as javascript:. */
+function webUrl(body: Record<string, unknown>, key: string): string | null | undefined {
+  const raw = str(body, key, { max: 500, nullable: true });
+  if (!raw) return raw;
+  let ok = false;
+  try {
+    const u = new URL(raw);
+    ok = u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    ok = false;
+  }
+  if (!ok) throw new HttpError(400, `"${key}" must be an http(s) URL.`);
+  return raw;
+}
+
+function currencyCode(body: Record<string, unknown>): string | null | undefined {
+  const raw = str(body, "currency", { max: 3, nullable: true });
+  if (!raw) return raw;
+  if (!/^[A-Za-z]{3}$/.test(raw)) {
+    throw new HttpError(400, `"currency" must be a 3-letter ISO 4217 code such as "MXN".`);
+  }
+  return raw.toUpperCase();
 }
 
 export function validateProduction(body: Record<string, unknown>, partial: boolean) {
@@ -111,6 +160,13 @@ export function validateProduction(body: Record<string, unknown>, partial: boole
     start_date,
     end_date,
     language,
+    tour_id: int(body, "tour_id", { min: 1, max: 2_147_483_647, nullable: true }),
+    tour_order: int(body, "tour_order", { min: 1, max: 1000, nullable: true }),
+    status: oneOf(body, "status", PRODUCTION_STATUSES),
+    ticket_url: webUrl(body, "ticket_url"),
+    price_min: money(body, "price_min"),
+    price_max: money(body, "price_max"),
+    currency: currencyCode(body),
   });
 
   if (partial && Object.keys(data).length === 0 && approval_status === undefined) {
@@ -147,13 +203,18 @@ function supportedCountry(body: Record<string, unknown>, required: boolean): str
   return CANONICAL_COUNTRY[key];
 }
 export function validateTheater(body: Record<string, unknown>, partial: boolean) {
-  rejectUnknownKeys(body, ["name", "city", "country", "is_alternative_venue"]);
+  rejectUnknownKeys(body, ["name", "city", "country", "is_alternative_venue", "timezone"]);
   const req = !partial;
+  const timezone = str(body, "timezone", { max: 64, nullable: true });
+  if (timezone && !isValidTimeZone(timezone)) {
+    throw new HttpError(400, `"timezone" must be an IANA time zone such as "America/Mexico_City".`);
+  }
   const data = definedOnly({
     name: str(body, "name", { required: req, max: 200 }) as string | undefined,
     city: str(body, "city", { required: req, max: 120 }) as string | undefined,
     country: supportedCountry(body, req),
     is_alternative_venue: bool(body, "is_alternative_venue"),
+    timezone,
   });
   requireSomething(data, partial);
   return data;

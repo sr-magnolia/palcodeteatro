@@ -14,7 +14,8 @@ import {
   type CastMember,
   type ProductionDetail,
 } from "@/lib/catalog";
-import { formatRunDates } from "@/lib/format";
+import { formatPerformance, formatPrice, formatRunDates } from "@/lib/format";
+import { ProductionScheduleEditor } from "@/components/production/ProductionScheduleEditor";
 import { MarkSeenButton } from "@/components/diary/MarkSeenButton";
 import { AddToListButton } from "@/components/lists/AddToListButton";
 import { FollowCompanyButton } from "@/components/profile/FollowCompanyButton";
@@ -39,6 +40,11 @@ export default async function ProductionPage({
 
   const title = playTitle(production.play, locale);
   const status = runStatus(production.start_date, production.end_date);
+  const cancelled = production.status === "cancelled";
+  const timeZone = production.theater?.timezone ?? null;
+  const now = new Date();
+  const upcomingShows = production.performances.filter((p) => new Date(p.starts_at) >= now);
+  const price = formatPrice(production.price_min, production.price_max, production.currency, locale);
   const roleLabel: Record<CastMember["role"], string> = {
     actor: t("roleActor"),
     director: t("roleDirector"),
@@ -93,6 +99,26 @@ export default async function ProductionPage({
               : tc("unrated")}
           </span>
         </div>
+        {(cancelled || price || production.ticket_url) && (
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-gray-300">
+            {cancelled && <Badge variant="crimson">{t("cancelled")}</Badge>}
+            {price && (
+              <span>
+                {t("prices")}: {price}
+              </span>
+            )}
+            {production.ticket_url && (
+              <a
+                href={production.ticket_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-palco-gold hover:underline"
+              >
+                {t("buyTickets")}
+              </a>
+            )}
+          </div>
+        )}
         <div className="mt-4 flex flex-wrap items-start gap-3">
           <MarkSeenButton
             productionId={production.id}
@@ -146,10 +172,25 @@ export default async function ProductionPage({
         )}
       </section>
 
-      {/* Upcoming performances (derived from the run dates; no per-show data yet) */}
+      {/* Upcoming performances: the individual shows when they are loaded, else the run dates */}
       <section className="mt-10">
         <h2 className="mb-4 font-serif text-2xl font-semibold text-white">{t("upcoming")}</h2>
-        {status === "active" || status === "upcoming" ? (
+        {upcomingShows.length > 0 ? (
+          <ul className="space-y-2">
+            {upcomingShows.map((p) => (
+              <li key={p.id}>
+                <Card>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm text-white">{formatPerformance(p.starts_at, locale, timeZone)}</span>
+                    {p.hall && <span className="text-xs text-gray-500">{p.hall}</span>}
+                    {p.status === "sold_out" && <Badge variant="warning">{t("soldOut")}</Badge>}
+                    {p.status === "cancelled" && <Badge variant="crimson">{t("performanceCancelled")}</Badge>}
+                  </div>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        ) : (status === "active" || status === "upcoming") && !cancelled ? (
           <Card>
             <div className="flex items-center gap-2">
               <Badge variant={status === "active" ? "success" : "info"}>
@@ -164,6 +205,53 @@ export default async function ProductionPage({
           <p className="text-sm text-gray-400">{t("noUpcoming")}</p>
         )}
       </section>
+      {/* Tour: every stop of the tour this run belongs to */}
+      {production.tour && production.tour.stops.length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-4 font-serif text-2xl font-semibold text-white">
+            {t("tour")}: {production.tour.name}
+          </h2>
+          <ol className="space-y-2">
+            {production.tour.stops.map((stop) => {
+              const here = stop.id === production.id;
+              return (
+                <li key={stop.id}>
+                  <Card className={here ? "border-palco-gold/50" : ""}>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {here ? (
+                        <span className="font-medium text-palco-gold">
+                          {stop.city}, {stop.country}
+                        </span>
+                      ) : (
+                        <Link
+                          href={`/producciones/${stop.id}`}
+                          className="font-medium text-white hover:underline"
+                        >
+                          {stop.city}, {stop.country}
+                        </Link>
+                      )}
+                      {here && <Badge variant="gold">{t("tourHere")}</Badge>}
+                      {stop.status === "cancelled" && <Badge variant="crimson">{t("cancelled")}</Badge>}
+                    </div>
+                    <p className="mt-1 text-sm text-gray-400">
+                      {stop.theater ? `${stop.theater.name} · ` : ""}
+                      {formatRunDates(stop.start_date, stop.end_date, locale, t)}
+                    </p>
+                  </Card>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+      <ProductionScheduleEditor
+        productionId={production.id}
+        playId={production.play_id}
+        timeZone={timeZone}
+        tourId={production.tour_id ?? null}
+        tourOrder={production.tour_order ?? null}
+        cancelled={cancelled}
+      />
 
       <ProductionReviews productionId={production.id} />
     </div>

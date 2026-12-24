@@ -62,6 +62,16 @@ export type Company = Prisma.CompanyModel
  */
 export type Production = Prisma.ProductionModel
 /**
+ * Model Tour
+ * 
+ */
+export type Tour = Prisma.TourModel
+/**
+ * Model Performance
+ * 
+ */
+export type Performance = Prisma.PerformanceModel
+/**
  * Model ProductionCompany
  * 
  */

@@ -28,6 +28,23 @@ export const ApprovalStatus = {
 export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus]
 
 
+export const ProductionStatus = {
+  scheduled: 'scheduled',
+  cancelled: 'cancelled'
+} as const
+
+export type ProductionStatus = (typeof ProductionStatus)[keyof typeof ProductionStatus]
+
+
+export const PerformanceStatus = {
+  available: 'available',
+  sold_out: 'sold_out',
+  cancelled: 'cancelled'
+} as const
+
+export type PerformanceStatus = (typeof PerformanceStatus)[keyof typeof PerformanceStatus]
+
+
 export const ReviewLanguage = {
   es: 'es',
   en: 'en'

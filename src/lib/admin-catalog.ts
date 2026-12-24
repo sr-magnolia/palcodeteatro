@@ -13,7 +13,7 @@ import {
   validateTheater,
 } from "@/lib/catalog-validation";
 import { FILTER_COUNTRIES, FILTER_COUNTRY_KEYS, type FilterCountry } from "@/lib/catalog";
-import { assertReferencesExist } from "@/lib/production-access";
+import { assertProductionRules, assertReferencesExist, productionExtras } from "@/lib/production-access";
 import { createCompanyLinks, flattenCompanies, replaceCompanyLinks } from "@/lib/production-companies";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "../../generated/prisma/client";
@@ -157,8 +157,10 @@ export async function createEntity(
     case "productions": {
       const { data, approval_status } = validateProduction(body, false);
       await assertReferencesExist(data);
+      await assertProductionRules(null, data);
       return prisma.production.create({
         data: {
+          ...productionExtras(data),
           play_id: data.play_id!,
           country: data.country!,
           city: data.city!,
@@ -209,6 +211,7 @@ export async function updateEntity(
         throw new HttpError(400, `"end_date" cannot be before "start_date".`);
       }
       await assertReferencesExist(data);
+      await assertProductionRules(existing, data, id);
       const { company_ids, ...fields } = data;
       return prisma.production.update({
         where: { id },

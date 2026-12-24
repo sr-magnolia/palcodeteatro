@@ -261,6 +261,7 @@ export type PlayWhereInput = {
   created_at?: Prisma.DateTimeFilter<"Play"> | Date | string
   photo_key?: Prisma.StringNullableFilter<"Play"> | string | null
   productions?: Prisma.ProductionListRelationFilter
+  tours?: Prisma.TourListRelationFilter
 }
 
 export type PlayOrderByWithRelationInput = {
@@ -275,6 +276,7 @@ export type PlayOrderByWithRelationInput = {
   created_at?: Prisma.SortOrder
   photo_key?: Prisma.SortOrderInput | Prisma.SortOrder
   productions?: Prisma.ProductionOrderByRelationAggregateInput
+  tours?: Prisma.TourOrderByRelationAggregateInput
 }
 
 export type PlayWhereUniqueInput = Prisma.AtLeast<{
@@ -292,6 +294,7 @@ export type PlayWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"Play"> | Date | string
   photo_key?: Prisma.StringNullableFilter<"Play"> | string | null
   productions?: Prisma.ProductionListRelationFilter
+  tours?: Prisma.TourListRelationFilter
 }, "id">
 
 export type PlayOrderByWithAggregationInput = {
@@ -339,6 +342,7 @@ export type PlayCreateInput = {
   created_at?: Date | string
   photo_key?: string | null
   productions?: Prisma.ProductionCreateNestedManyWithoutPlayInput
+  tours?: Prisma.TourCreateNestedManyWithoutPlayInput
 }
 
 export type PlayUncheckedCreateInput = {
@@ -353,6 +357,7 @@ export type PlayUncheckedCreateInput = {
   created_at?: Date | string
   photo_key?: string | null
   productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutPlayInput
+  tours?: Prisma.TourUncheckedCreateNestedManyWithoutPlayInput
 }
 
 export type PlayUpdateInput = {
@@ -366,6 +371,7 @@ export type PlayUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productions?: Prisma.ProductionUpdateManyWithoutPlayNestedInput
+  tours?: Prisma.TourUpdateManyWithoutPlayNestedInput
 }
 
 export type PlayUncheckedUpdateInput = {
@@ -380,6 +386,7 @@ export type PlayUncheckedUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productions?: Prisma.ProductionUncheckedUpdateManyWithoutPlayNestedInput
+  tours?: Prisma.TourUncheckedUpdateManyWithoutPlayNestedInput
 }
 
 export type PlayCreateManyInput = {
@@ -516,6 +523,20 @@ export type PlayUpdateOneRequiredWithoutProductionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PlayUpdateToOneWithWhereWithoutProductionsInput, Prisma.PlayUpdateWithoutProductionsInput>, Prisma.PlayUncheckedUpdateWithoutProductionsInput>
 }
 
+export type PlayCreateNestedOneWithoutToursInput = {
+  create?: Prisma.XOR<Prisma.PlayCreateWithoutToursInput, Prisma.PlayUncheckedCreateWithoutToursInput>
+  connectOrCreate?: Prisma.PlayCreateOrConnectWithoutToursInput
+  connect?: Prisma.PlayWhereUniqueInput
+}
+
+export type PlayUpdateOneRequiredWithoutToursNestedInput = {
+  create?: Prisma.XOR<Prisma.PlayCreateWithoutToursInput, Prisma.PlayUncheckedCreateWithoutToursInput>
+  connectOrCreate?: Prisma.PlayCreateOrConnectWithoutToursInput
+  upsert?: Prisma.PlayUpsertWithoutToursInput
+  connect?: Prisma.PlayWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PlayUpdateToOneWithWhereWithoutToursInput, Prisma.PlayUpdateWithoutToursInput>, Prisma.PlayUncheckedUpdateWithoutToursInput>
+}
+
 export type PlayCreateWithoutProductionsInput = {
   title_es: string
   title_en: string
@@ -526,6 +547,7 @@ export type PlayCreateWithoutProductionsInput = {
   premiere_year?: number | null
   created_at?: Date | string
   photo_key?: string | null
+  tours?: Prisma.TourCreateNestedManyWithoutPlayInput
 }
 
 export type PlayUncheckedCreateWithoutProductionsInput = {
@@ -539,6 +561,7 @@ export type PlayUncheckedCreateWithoutProductionsInput = {
   premiere_year?: number | null
   created_at?: Date | string
   photo_key?: string | null
+  tours?: Prisma.TourUncheckedCreateNestedManyWithoutPlayInput
 }
 
 export type PlayCreateOrConnectWithoutProductionsInput = {
@@ -567,6 +590,7 @@ export type PlayUpdateWithoutProductionsInput = {
   premiere_year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tours?: Prisma.TourUpdateManyWithoutPlayNestedInput
 }
 
 export type PlayUncheckedUpdateWithoutProductionsInput = {
@@ -580,6 +604,77 @@ export type PlayUncheckedUpdateWithoutProductionsInput = {
   premiere_year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tours?: Prisma.TourUncheckedUpdateManyWithoutPlayNestedInput
+}
+
+export type PlayCreateWithoutToursInput = {
+  title_es: string
+  title_en: string
+  synopsis_es?: string | null
+  synopsis_en?: string | null
+  genre: string
+  origin_country: string
+  premiere_year?: number | null
+  created_at?: Date | string
+  photo_key?: string | null
+  productions?: Prisma.ProductionCreateNestedManyWithoutPlayInput
+}
+
+export type PlayUncheckedCreateWithoutToursInput = {
+  id?: number
+  title_es: string
+  title_en: string
+  synopsis_es?: string | null
+  synopsis_en?: string | null
+  genre: string
+  origin_country: string
+  premiere_year?: number | null
+  created_at?: Date | string
+  photo_key?: string | null
+  productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutPlayInput
+}
+
+export type PlayCreateOrConnectWithoutToursInput = {
+  where: Prisma.PlayWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlayCreateWithoutToursInput, Prisma.PlayUncheckedCreateWithoutToursInput>
+}
+
+export type PlayUpsertWithoutToursInput = {
+  update: Prisma.XOR<Prisma.PlayUpdateWithoutToursInput, Prisma.PlayUncheckedUpdateWithoutToursInput>
+  create: Prisma.XOR<Prisma.PlayCreateWithoutToursInput, Prisma.PlayUncheckedCreateWithoutToursInput>
+  where?: Prisma.PlayWhereInput
+}
+
+export type PlayUpdateToOneWithWhereWithoutToursInput = {
+  where?: Prisma.PlayWhereInput
+  data: Prisma.XOR<Prisma.PlayUpdateWithoutToursInput, Prisma.PlayUncheckedUpdateWithoutToursInput>
+}
+
+export type PlayUpdateWithoutToursInput = {
+  title_es?: Prisma.StringFieldUpdateOperationsInput | string
+  title_en?: Prisma.StringFieldUpdateOperationsInput | string
+  synopsis_es?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  synopsis_en?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  genre?: Prisma.StringFieldUpdateOperationsInput | string
+  origin_country?: Prisma.StringFieldUpdateOperationsInput | string
+  premiere_year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productions?: Prisma.ProductionUpdateManyWithoutPlayNestedInput
+}
+
+export type PlayUncheckedUpdateWithoutToursInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title_es?: Prisma.StringFieldUpdateOperationsInput | string
+  title_en?: Prisma.StringFieldUpdateOperationsInput | string
+  synopsis_es?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  synopsis_en?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  genre?: Prisma.StringFieldUpdateOperationsInput | string
+  origin_country?: Prisma.StringFieldUpdateOperationsInput | string
+  premiere_year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  photo_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productions?: Prisma.ProductionUncheckedUpdateManyWithoutPlayNestedInput
 }
 
 
@@ -589,10 +684,12 @@ export type PlayUncheckedUpdateWithoutProductionsInput = {
 
 export type PlayCountOutputType = {
   productions: number
+  tours: number
 }
 
 export type PlayCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productions?: boolean | PlayCountOutputTypeCountProductionsArgs
+  tours?: boolean | PlayCountOutputTypeCountToursArgs
 }
 
 /**
@@ -612,6 +709,13 @@ export type PlayCountOutputTypeCountProductionsArgs<ExtArgs extends runtime.Type
   where?: Prisma.ProductionWhereInput
 }
 
+/**
+ * PlayCountOutputType without action
+ */
+export type PlayCountOutputTypeCountToursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TourWhereInput
+}
+
 
 export type PlaySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -625,6 +729,7 @@ export type PlaySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   created_at?: boolean
   photo_key?: boolean
   productions?: boolean | Prisma.Play$productionsArgs<ExtArgs>
+  tours?: boolean | Prisma.Play$toursArgs<ExtArgs>
   _count?: boolean | Prisma.PlayCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["play"]>
 
@@ -670,6 +775,7 @@ export type PlaySelectScalar = {
 export type PlayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title_es" | "title_en" | "synopsis_es" | "synopsis_en" | "genre" | "origin_country" | "premiere_year" | "created_at" | "photo_key", ExtArgs["result"]["play"]>
 export type PlayInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productions?: boolean | Prisma.Play$productionsArgs<ExtArgs>
+  tours?: boolean | Prisma.Play$toursArgs<ExtArgs>
   _count?: boolean | Prisma.PlayCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PlayIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -679,6 +785,7 @@ export type $PlayPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "Play"
   objects: {
     productions: Prisma.$ProductionPayload<ExtArgs>[]
+    tours: Prisma.$TourPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1086,6 +1193,7 @@ readonly fields: PlayFieldRefs;
 export interface Prisma__PlayClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   productions<T extends Prisma.Play$productionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Play$productionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tours<T extends Prisma.Play$toursArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Play$toursArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TourPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1539,6 +1647,30 @@ export type Play$productionsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ProductionScalarFieldEnum | Prisma.ProductionScalarFieldEnum[]
+}
+
+/**
+ * Play.tours
+ */
+export type Play$toursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Tour
+   */
+  select?: Prisma.TourSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Tour
+   */
+  omit?: Prisma.TourOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TourInclude<ExtArgs> | null
+  where?: Prisma.TourWhereInput
+  orderBy?: Prisma.TourOrderByWithRelationInput | Prisma.TourOrderByWithRelationInput[]
+  cursor?: Prisma.TourWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TourScalarFieldEnum | Prisma.TourScalarFieldEnum[]
 }
 
 /**

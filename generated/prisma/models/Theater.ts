@@ -42,6 +42,7 @@ export type TheaterMinAggregateOutputType = {
   is_alternative_venue: boolean | null
   created_by_sub: string | null
   updated_by_sub: string | null
+  timezone: string | null
 }
 
 export type TheaterMaxAggregateOutputType = {
@@ -52,6 +53,7 @@ export type TheaterMaxAggregateOutputType = {
   is_alternative_venue: boolean | null
   created_by_sub: string | null
   updated_by_sub: string | null
+  timezone: string | null
 }
 
 export type TheaterCountAggregateOutputType = {
@@ -62,6 +64,7 @@ export type TheaterCountAggregateOutputType = {
   is_alternative_venue: number
   created_by_sub: number
   updated_by_sub: number
+  timezone: number
   _all: number
 }
 
@@ -82,6 +85,7 @@ export type TheaterMinAggregateInputType = {
   is_alternative_venue?: true
   created_by_sub?: true
   updated_by_sub?: true
+  timezone?: true
 }
 
 export type TheaterMaxAggregateInputType = {
@@ -92,6 +96,7 @@ export type TheaterMaxAggregateInputType = {
   is_alternative_venue?: true
   created_by_sub?: true
   updated_by_sub?: true
+  timezone?: true
 }
 
 export type TheaterCountAggregateInputType = {
@@ -102,6 +107,7 @@ export type TheaterCountAggregateInputType = {
   is_alternative_venue?: true
   created_by_sub?: true
   updated_by_sub?: true
+  timezone?: true
   _all?: true
 }
 
@@ -199,6 +205,7 @@ export type TheaterGroupByOutputType = {
   is_alternative_venue: boolean
   created_by_sub: string | null
   updated_by_sub: string | null
+  timezone: string | null
   _count: TheaterCountAggregateOutputType | null
   _avg: TheaterAvgAggregateOutputType | null
   _sum: TheaterSumAggregateOutputType | null
@@ -232,6 +239,7 @@ export type TheaterWhereInput = {
   is_alternative_venue?: Prisma.BoolFilter<"Theater"> | boolean
   created_by_sub?: Prisma.StringNullableFilter<"Theater"> | string | null
   updated_by_sub?: Prisma.StringNullableFilter<"Theater"> | string | null
+  timezone?: Prisma.StringNullableFilter<"Theater"> | string | null
   productions?: Prisma.ProductionListRelationFilter
   diary_entries?: Prisma.DiaryEntryListRelationFilter
 }
@@ -244,6 +252,7 @@ export type TheaterOrderByWithRelationInput = {
   is_alternative_venue?: Prisma.SortOrder
   created_by_sub?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_by_sub?: Prisma.SortOrderInput | Prisma.SortOrder
+  timezone?: Prisma.SortOrderInput | Prisma.SortOrder
   productions?: Prisma.ProductionOrderByRelationAggregateInput
   diary_entries?: Prisma.DiaryEntryOrderByRelationAggregateInput
 }
@@ -259,6 +268,7 @@ export type TheaterWhereUniqueInput = Prisma.AtLeast<{
   is_alternative_venue?: Prisma.BoolFilter<"Theater"> | boolean
   created_by_sub?: Prisma.StringNullableFilter<"Theater"> | string | null
   updated_by_sub?: Prisma.StringNullableFilter<"Theater"> | string | null
+  timezone?: Prisma.StringNullableFilter<"Theater"> | string | null
   productions?: Prisma.ProductionListRelationFilter
   diary_entries?: Prisma.DiaryEntryListRelationFilter
 }, "id">
@@ -271,6 +281,7 @@ export type TheaterOrderByWithAggregationInput = {
   is_alternative_venue?: Prisma.SortOrder
   created_by_sub?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_by_sub?: Prisma.SortOrderInput | Prisma.SortOrder
+  timezone?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TheaterCountOrderByAggregateInput
   _avg?: Prisma.TheaterAvgOrderByAggregateInput
   _max?: Prisma.TheaterMaxOrderByAggregateInput
@@ -289,6 +300,7 @@ export type TheaterScalarWhereWithAggregatesInput = {
   is_alternative_venue?: Prisma.BoolWithAggregatesFilter<"Theater"> | boolean
   created_by_sub?: Prisma.StringNullableWithAggregatesFilter<"Theater"> | string | null
   updated_by_sub?: Prisma.StringNullableWithAggregatesFilter<"Theater"> | string | null
+  timezone?: Prisma.StringNullableWithAggregatesFilter<"Theater"> | string | null
 }
 
 export type TheaterCreateInput = {
@@ -298,6 +310,7 @@ export type TheaterCreateInput = {
   is_alternative_venue?: boolean
   created_by_sub?: string | null
   updated_by_sub?: string | null
+  timezone?: string | null
   productions?: Prisma.ProductionCreateNestedManyWithoutTheaterInput
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutTheaterInput
 }
@@ -310,6 +323,7 @@ export type TheaterUncheckedCreateInput = {
   is_alternative_venue?: boolean
   created_by_sub?: string | null
   updated_by_sub?: string | null
+  timezone?: string | null
   productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutTheaterInput
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutTheaterInput
 }
@@ -321,6 +335,7 @@ export type TheaterUpdateInput = {
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productions?: Prisma.ProductionUpdateManyWithoutTheaterNestedInput
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutTheaterNestedInput
 }
@@ -333,6 +348,7 @@ export type TheaterUncheckedUpdateInput = {
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productions?: Prisma.ProductionUncheckedUpdateManyWithoutTheaterNestedInput
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutTheaterNestedInput
 }
@@ -345,6 +361,7 @@ export type TheaterCreateManyInput = {
   is_alternative_venue?: boolean
   created_by_sub?: string | null
   updated_by_sub?: string | null
+  timezone?: string | null
 }
 
 export type TheaterUpdateManyMutationInput = {
@@ -354,6 +371,7 @@ export type TheaterUpdateManyMutationInput = {
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TheaterUncheckedUpdateManyInput = {
@@ -364,6 +382,7 @@ export type TheaterUncheckedUpdateManyInput = {
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TheaterCountOrderByAggregateInput = {
@@ -374,6 +393,7 @@ export type TheaterCountOrderByAggregateInput = {
   is_alternative_venue?: Prisma.SortOrder
   created_by_sub?: Prisma.SortOrder
   updated_by_sub?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
 }
 
 export type TheaterAvgOrderByAggregateInput = {
@@ -388,6 +408,7 @@ export type TheaterMaxOrderByAggregateInput = {
   is_alternative_venue?: Prisma.SortOrder
   created_by_sub?: Prisma.SortOrder
   updated_by_sub?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
 }
 
 export type TheaterMinOrderByAggregateInput = {
@@ -398,6 +419,7 @@ export type TheaterMinOrderByAggregateInput = {
   is_alternative_venue?: Prisma.SortOrder
   created_by_sub?: Prisma.SortOrder
   updated_by_sub?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
 }
 
 export type TheaterSumOrderByAggregateInput = {
@@ -452,6 +474,7 @@ export type TheaterCreateWithoutProductionsInput = {
   is_alternative_venue?: boolean
   created_by_sub?: string | null
   updated_by_sub?: string | null
+  timezone?: string | null
   diary_entries?: Prisma.DiaryEntryCreateNestedManyWithoutTheaterInput
 }
 
@@ -463,6 +486,7 @@ export type TheaterUncheckedCreateWithoutProductionsInput = {
   is_alternative_venue?: boolean
   created_by_sub?: string | null
   updated_by_sub?: string | null
+  timezone?: string | null
   diary_entries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutTheaterInput
 }
 
@@ -489,6 +513,7 @@ export type TheaterUpdateWithoutProductionsInput = {
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   diary_entries?: Prisma.DiaryEntryUpdateManyWithoutTheaterNestedInput
 }
 
@@ -500,6 +525,7 @@ export type TheaterUncheckedUpdateWithoutProductionsInput = {
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   diary_entries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutTheaterNestedInput
 }
 
@@ -510,6 +536,7 @@ export type TheaterCreateWithoutDiary_entriesInput = {
   is_alternative_venue?: boolean
   created_by_sub?: string | null
   updated_by_sub?: string | null
+  timezone?: string | null
   productions?: Prisma.ProductionCreateNestedManyWithoutTheaterInput
 }
 
@@ -521,6 +548,7 @@ export type TheaterUncheckedCreateWithoutDiary_entriesInput = {
   is_alternative_venue?: boolean
   created_by_sub?: string | null
   updated_by_sub?: string | null
+  timezone?: string | null
   productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutTheaterInput
 }
 
@@ -547,6 +575,7 @@ export type TheaterUpdateWithoutDiary_entriesInput = {
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productions?: Prisma.ProductionUpdateManyWithoutTheaterNestedInput
 }
 
@@ -558,6 +587,7 @@ export type TheaterUncheckedUpdateWithoutDiary_entriesInput = {
   is_alternative_venue?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productions?: Prisma.ProductionUncheckedUpdateManyWithoutTheaterNestedInput
 }
 
@@ -609,6 +639,7 @@ export type TheaterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   is_alternative_venue?: boolean
   created_by_sub?: boolean
   updated_by_sub?: boolean
+  timezone?: boolean
   productions?: boolean | Prisma.Theater$productionsArgs<ExtArgs>
   diary_entries?: boolean | Prisma.Theater$diary_entriesArgs<ExtArgs>
   _count?: boolean | Prisma.TheaterCountOutputTypeDefaultArgs<ExtArgs>
@@ -622,6 +653,7 @@ export type TheaterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   is_alternative_venue?: boolean
   created_by_sub?: boolean
   updated_by_sub?: boolean
+  timezone?: boolean
 }, ExtArgs["result"]["theater"]>
 
 export type TheaterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -632,6 +664,7 @@ export type TheaterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   is_alternative_venue?: boolean
   created_by_sub?: boolean
   updated_by_sub?: boolean
+  timezone?: boolean
 }, ExtArgs["result"]["theater"]>
 
 export type TheaterSelectScalar = {
@@ -642,9 +675,10 @@ export type TheaterSelectScalar = {
   is_alternative_venue?: boolean
   created_by_sub?: boolean
   updated_by_sub?: boolean
+  timezone?: boolean
 }
 
-export type TheaterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "city" | "country" | "is_alternative_venue" | "created_by_sub" | "updated_by_sub", ExtArgs["result"]["theater"]>
+export type TheaterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "city" | "country" | "is_alternative_venue" | "created_by_sub" | "updated_by_sub" | "timezone", ExtArgs["result"]["theater"]>
 export type TheaterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productions?: boolean | Prisma.Theater$productionsArgs<ExtArgs>
   diary_entries?: boolean | Prisma.Theater$diary_entriesArgs<ExtArgs>
@@ -667,6 +701,7 @@ export type $TheaterPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     is_alternative_venue: boolean
     created_by_sub: string | null
     updated_by_sub: string | null
+    timezone: string | null
   }, ExtArgs["result"]["theater"]>
   composites: {}
 }
@@ -1099,6 +1134,7 @@ export interface TheaterFieldRefs {
   readonly is_alternative_venue: Prisma.FieldRef<"Theater", 'Boolean'>
   readonly created_by_sub: Prisma.FieldRef<"Theater", 'String'>
   readonly updated_by_sub: Prisma.FieldRef<"Theater", 'String'>
+  readonly timezone: Prisma.FieldRef<"Theater", 'String'>
 }
     
 

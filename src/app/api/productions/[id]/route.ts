@@ -1,23 +1,32 @@
 /**
  * GET /api/productions/[id]
- *   Production detail: play, companies, theater, cast/crew, rating and reviews.
+ *   Production detail: play, companies, theater, cast/crew, performances (funciones),
+ *   the tour it belongs to with all its stops, rating and reviews.
  *   Unapproved productions are only visible to admins and to the producer who
  *   submitted them (404 for everyone else).
  *
  * PUT /api/productions/[id]
  *   Admin: partial update, may set approval_status.
  *   Producer: may edit only their own productions; the edit resets the
- *   production to "pending" until an admin approves it.
+ *   production to "pending" until an admin approves it. Exception: changing only
+ *   tour_id, tour_order or status (scheduled | cancelled) keeps it approved.
  */
 
 import { AuthError, authErrorResponse, getCurrentUser } from "@/lib/auth";
 import { HttpError, errorResponse, parseId, readJsonObject } from "@/lib/api";
 import { validateProduction } from "@/lib/catalog-validation";
-import { assertReferencesExist, requireProductionWriter } from "@/lib/production-access";
+import {
+  assertProductionRules,
+  assertReferencesExist,
+  requireProductionWriter,
+} from "@/lib/production-access";
 import { companiesInclude, flattenCompanies, replaceCompanyLinks } from "@/lib/production-companies";
 import { prisma } from "@/lib/prisma";
 import { presignedMediaUrl } from "@/lib/storage";
 import { getProductionRating, getProductionReviews } from "@/lib/ratings";
+
+/** Producer edits to only these fields keep the production approved. */
+const SCHEDULE_ONLY_FIELDS = ["tour_id", "tour_order", "status"];
 
 export async function GET(request: Request, ctx: { params: Promise<{ id: string }> }) {
   try {
@@ -28,6 +37,33 @@ export async function GET(request: Request, ctx: { params: Promise<{ id: string 
         play: true,
         ...companiesInclude,
         theater: true,
+        performances: {
+          orderBy: { starts_at: "asc" },
+          select: { id: true, starts_at: true, hall: true, status: true },
+        },
+        tour: {
+          select: {
+            id: true,
+            name: true,
+            start_date: true,
+            end_date: true,
+            status: true,
+            productions: {
+              where: { approval_status: "approved" },
+              orderBy: [{ tour_order: "asc" }, { start_date: "asc" }, { id: "asc" }],
+              select: {
+                id: true,
+                city: true,
+                country: true,
+                start_date: true,
+                end_date: true,
+                status: true,
+                tour_order: true,
+                theater: { select: { id: true, name: true } },
+              },
+            },
+          },
+        },
         persons: {
           include: { person: true },
           orderBy: [{ person: { role: "asc" } }, { person_id: "asc" }],
@@ -48,7 +84,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ id: string 
       getProductionReviews(id),
     ]);
 
-    const { persons, ...rest } = flattenCompanies(production);
+    const { persons, tour, ...rest } = flattenCompanies(production);
     let photo_url: string | null = null;
     if (production.photo_key) {
       try {
@@ -62,6 +98,16 @@ export async function GET(request: Request, ctx: { params: Promise<{ id: string 
       created_by_sub: undefined, // internal; never exposed
       photo_key: undefined, // internal; clients get `photo_url`
       photo_url,
+      tour: tour
+        ? {
+            id: tour.id,
+            name: tour.name,
+            start_date: tour.start_date,
+            end_date: tour.end_date,
+            status: tour.status,
+            stops: tour.productions,
+          }
+        : null,
       cast: persons.map((pp) => ({
         person_id: pp.person_id,
         name: pp.person.name,
@@ -99,14 +145,16 @@ export async function PUT(request: Request, ctx: { params: Promise<{ id: string 
       throw new HttpError(400, `"end_date" cannot be before "start_date".`);
     }
     await assertReferencesExist(data);
-
+    await assertProductionRules(existing, data, id);
     const { company_ids, ...fields } = data;
+    const scheduleOnly = Object.keys(fields).every((k) => SCHEDULE_ONLY_FIELDS.includes(k));
     const production = await prisma.production.update({
       where: { id },
       data: {
         ...fields,
         companies: replaceCompanyLinks(company_ids),
-        approval_status: isAdmin ? approval_status : "pending",
+        // Moving a run between tours or cancelling it does not need a new review.
+        approval_status: isAdmin ? approval_status : scheduleOnly ? undefined : "pending",
       },
     });
     return Response.json(production);

@@ -35,6 +35,7 @@ model Play {
   photo_key String?
 
   productions Production[]
+  tours       Tour[]
 
   @@map("plays")
 }
@@ -47,6 +48,8 @@ model Theater {
   is_alternative_venue Boolean @default(false)
   created_by_sub       String?
   updated_by_sub       String?
+  // IANA time zone ("America/Mexico_City"): performance times are read and shown in it.
+  timezone             String?
 
   productions   Production[]
   diary_entries DiaryEntry[]
@@ -88,6 +91,19 @@ model Production {
   // S3 object key of the production photo (private bucket; served via pre-signed URL).
   photo_key String?
 
+  // A production is one run (season) of a play in one theater/city. A tour groups the
+  // runs of the same play in different cities; tour_order is the stop number.
+  tour_id    Int?
+  tour_order Int?
+  status     ProductionStatus @default(scheduled)
+  // Ticketing (all optional). Prices are a range in currency (ISO 4217, e.g. "MXN").
+  ticket_url String?
+  price_min  Decimal?         @db.Decimal(10, 2)
+  price_max  Decimal?         @db.Decimal(10, 2)
+  currency   String?          @db.VarChar(3)
+
+  tour                   Tour?                  @relation(fields: [tour_id], references: [id], onDelete: SetNull)
+  performances           Performance[]
   play                   Play                   @relation(fields: [play_id], references: [id])
   companies              ProductionCompany[]
   theater                Theater?               @relation(fields: [theater_id], references: [id])
@@ -102,7 +118,56 @@ model Production {
   kill_spare_votes       KillSpareVote[]
   dynamics               EngagementDynamic[]
 
+  @@index([tour_id])
+  @@index([play_id])
+  @@index([theater_id])
   @@map("productions")
+}
+
+enum ProductionStatus {
+  scheduled
+  cancelled
+}
+
+enum PerformanceStatus {
+  available
+  sold_out
+  cancelled
+}
+
+// A tour (gira): the productions of one play that travel through several cities.
+model Tour {
+  id             Int              @id @default(autoincrement())
+  play_id        Int
+  name           String
+  start_date     DateTime?        @db.Date
+  end_date       DateTime?        @db.Date
+  status         ProductionStatus @default(scheduled)
+  created_by_sub String?
+  created_at     DateTime         @default(now())
+
+  play        Play         @relation(fields: [play_id], references: [id], onDelete: Cascade)
+  productions Production[]
+
+  @@index([play_id])
+  @@map("tours")
+}
+
+// One show (funcion) inside a production. starts_at is an absolute instant (UTC);
+// show it in the theater's time zone.
+model Performance {
+  id            Int               @id @default(autoincrement())
+  production_id Int
+  starts_at     DateTime          @db.Timestamptz(3)
+  hall          String?
+  status        PerformanceStatus @default(available)
+  created_at    DateTime          @default(now())
+
+  production Production @relation(fields: [production_id], references: [id], onDelete: Cascade)
+
+  @@unique([production_id, starts_at])
+  @@index([starts_at])
+  @@map("performances")
 }
 
 // A production can be made by several companies (co-productions).

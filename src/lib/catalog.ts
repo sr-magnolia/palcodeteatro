@@ -29,7 +29,14 @@ export type PlaysPage = {
   total: number;
 };
 
-export type Theater = { id: number; name: string; city: string; country: string };
+export type Theater = {
+  id: number;
+  name: string;
+  city: string;
+  country: string;
+  /** IANA time zone ("America/Mexico_City"); performance times are shown in it. */
+  timezone?: string | null;
+};
 export type Company = { id: number; name: string; country: string; verified: boolean };
 
 export type ProductionSummary = {
@@ -43,6 +50,42 @@ export type ProductionSummary = {
   companies: Company[];
   theater: Theater | null;
   rating: RatingSummary;
+  status?: "scheduled" | "cancelled";
+  tour_id?: number | null;
+  tour_order?: number | null;
+  ticket_url?: string | null;
+  /** Decimal amounts arrive as strings ("150" / "450.50"). */
+  price_min?: string | null;
+  price_max?: string | null;
+  /** ISO 4217 code of the prices. */
+  currency?: string | null;
+};
+
+export type PerformanceStatus = "available" | "sold_out" | "cancelled";
+export type PerformanceItem = {
+  id: number;
+  /** Absolute UTC instant. */
+  starts_at: string;
+  hall: string | null;
+  status: PerformanceStatus;
+};
+export type TourStop = {
+  id: number;
+  city: string;
+  country: string;
+  start_date: string | null;
+  end_date: string | null;
+  status: "scheduled" | "cancelled";
+  tour_order: number | null;
+  theater: { id: number; name: string } | null;
+};
+export type TourInfo = {
+  id: number;
+  name: string;
+  start_date: string | null;
+  end_date: string | null;
+  status: "scheduled" | "cancelled";
+  stops: TourStop[];
 };
 
 export type PlayDetail = Omit<PlaySummary, "production_count"> & {
@@ -81,6 +124,8 @@ export type ProductionDetail = Omit<ProductionSummary, "rating"> & {
   photo_url?: string | null;
   rating: RatingSummary;
   reviews: Review[];
+  performances: PerformanceItem[];
+  tour: TourInfo | null;
 };
 
 export type LocalizedText = {
