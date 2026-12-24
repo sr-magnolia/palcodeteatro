@@ -1,14 +1,16 @@
 /**
  * GET /api/plays/[id]   Play detail with its approved productions (public).
- * PUT /api/plays/[id]   Update a play (admin only, partial update).
+ * PUT /api/plays/[id]   Partial update. Admin, or a verified producer of that play.
  */
 
-import { authErrorResponse, requireRole } from "@/lib/auth";
+import { authErrorResponse } from "@/lib/auth";
 import { HttpError, errorResponse, parseId, readJsonObject } from "@/lib/api";
 import { validatePlay } from "@/lib/catalog-validation";
+import { requirePlayEditor } from "@/lib/production-access";
 import { companiesInclude, flattenCompanies } from "@/lib/production-companies";
 import { prisma } from "@/lib/prisma";
 import { getPlayRatings, getProductionRating } from "@/lib/ratings";
+import { playPhotoUrl } from "@/lib/play-photo";
 
 export async function GET(_request: Request, ctx: { params: Promise<{ id: string }> }) {
   try {
@@ -32,6 +34,8 @@ export async function GET(_request: Request, ctx: { params: Promise<{ id: string
 
     return Response.json({
       ...play,
+      photo_key: undefined, // internal; clients get `photo_url`
+      photo_url: await playPhotoUrl(play.photo_key),
       rating,
       productions: play.productions.map(({ created_by_sub: _owner, ...p }, i) => ({
         ...flattenCompanies(p),
@@ -45,15 +49,11 @@ export async function GET(_request: Request, ctx: { params: Promise<{ id: string
 
 export async function PUT(request: Request, ctx: { params: Promise<{ id: string }> }) {
   try {
-    await requireRole(request, "admin");
     const id = parseId((await ctx.params).id);
+    await requirePlayEditor(request, id);
     const data = validatePlay(await readJsonObject(request), true);
-
-    const existing = await prisma.play.findUnique({ where: { id }, select: { id: true } });
-    if (!existing) throw new HttpError(404, "Play not found.");
-
-    const play = await prisma.play.update({ where: { id }, data });
-    return Response.json(play);
+    const { photo_key, ...play } = await prisma.play.update({ where: { id }, data });
+    return Response.json({ ...play, photo_url: await playPhotoUrl(photo_key) });
   } catch (err) {
     if (err instanceof HttpError) return errorResponse(err);
     return authErrorResponse(err);

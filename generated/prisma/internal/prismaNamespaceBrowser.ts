@@ -55,6 +55,8 @@ export const ModelName = {
   Theater: 'Theater',
   Company: 'Company',
   Production: 'Production',
+  Tour: 'Tour',
+  Performance: 'Performance',
   ProductionCompany: 'ProductionCompany',
   Person: 'Person',
   ProductionPerson: 'ProductionPerson',
@@ -110,7 +112,8 @@ export const PlayScalarFieldEnum = {
   genre: 'genre',
   origin_country: 'origin_country',
   premiere_year: 'premiere_year',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  photo_key: 'photo_key'
 } as const
 
 export type PlayScalarFieldEnum = (typeof PlayScalarFieldEnum)[keyof typeof PlayScalarFieldEnum]
@@ -123,7 +126,8 @@ export const TheaterScalarFieldEnum = {
   country: 'country',
   is_alternative_venue: 'is_alternative_venue',
   created_by_sub: 'created_by_sub',
-  updated_by_sub: 'updated_by_sub'
+  updated_by_sub: 'updated_by_sub',
+  timezone: 'timezone'
 } as const
 
 export type TheaterScalarFieldEnum = (typeof TheaterScalarFieldEnum)[keyof typeof TheaterScalarFieldEnum]
@@ -153,10 +157,43 @@ export const ProductionScalarFieldEnum = {
   created_at: 'created_at',
   approval_status: 'approval_status',
   created_by_sub: 'created_by_sub',
-  photo_key: 'photo_key'
+  photo_key: 'photo_key',
+  tour_id: 'tour_id',
+  tour_order: 'tour_order',
+  status: 'status',
+  ticket_url: 'ticket_url',
+  price_min: 'price_min',
+  price_max: 'price_max',
+  currency: 'currency'
 } as const
 
 export type ProductionScalarFieldEnum = (typeof ProductionScalarFieldEnum)[keyof typeof ProductionScalarFieldEnum]
+
+
+export const TourScalarFieldEnum = {
+  id: 'id',
+  play_id: 'play_id',
+  name: 'name',
+  start_date: 'start_date',
+  end_date: 'end_date',
+  status: 'status',
+  created_by_sub: 'created_by_sub',
+  created_at: 'created_at'
+} as const
+
+export type TourScalarFieldEnum = (typeof TourScalarFieldEnum)[keyof typeof TourScalarFieldEnum]
+
+
+export const PerformanceScalarFieldEnum = {
+  id: 'id',
+  production_id: 'production_id',
+  starts_at: 'starts_at',
+  hall: 'hall',
+  status: 'status',
+  created_at: 'created_at'
+} as const
+
+export type PerformanceScalarFieldEnum = (typeof PerformanceScalarFieldEnum)[keyof typeof PerformanceScalarFieldEnum]
 
 
 export const ProductionCompanyScalarFieldEnum = {

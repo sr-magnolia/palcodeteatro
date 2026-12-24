@@ -1,5 +1,5 @@
 import { type HTMLAttributes, forwardRef } from "react";
-import Image from "next/image";
+// Posters are short-lived pre-signed S3 URLs; a plain <img> avoids image-optimizer caching of them.
 
 // ---------------------------------------------------------------------------
 // Base Card
@@ -70,12 +70,11 @@ export function PlayCard({
       {/* Image */}
       <div className="relative aspect-[2/3] w-full overflow-hidden bg-palco-surface-2">
         {imageUrl ? (
-          <Image
+          <img
             src={imageUrl}
             alt={imageAlt ?? title}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-gray-700">

@@ -6,14 +6,9 @@ import { Card } from "@/components/ui/Card";
 import { RegionTag } from "@/components/ui/RegionTag";
 import { StarRating } from "@/components/ui/StarRating";
 import { LanguageFallbackLabel } from "@/components/catalog/LanguageFallbackLabel";
+import { PlayManager } from "@/components/catalog/PlayManager";
 import { fetchApi } from "@/lib/api-server";
-import {
-  pickText,
-  playTitle,
-  regionOf,
-  runStatus,
-  type PlayDetail,
-} from "@/lib/catalog";
+import { pickText, playTitle, regionOf, runStatus, type PlayDetail } from "@/lib/catalog";
 import { formatRunDates } from "@/lib/format";
 
 export default async function PlayPage({
@@ -41,26 +36,56 @@ export default async function PlayPage({
         {t("backToCatalog")}
       </Link>
 
-      <header className="mt-4">
-        <h1 className="font-serif text-4xl font-bold text-white">
-          {title.text}
-          {title.isFallback && <LanguageFallbackLabel lang={title.lang} />}
-        </h1>
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-gray-400">
-          <Badge variant="gold">{play.genre}</Badge>
-          <RegionTag region={regionOf(play.origin_country)} />
-          <span>{play.origin_country}</span>
-          {play.premiere_year && <span>· {t("premiered", { year: play.premiere_year })}</span>}
+      <header className="mt-4 flex flex-col gap-6 sm:flex-row">
+        <div className="relative aspect-[2/3] w-48 shrink-0 overflow-hidden rounded-lg border border-palco-border bg-palco-surface-2 sm:w-56">
+          {play.photo_url ? (
+            // Pre-signed S3 URL (expires); a plain <img> avoids image-optimizer caching of it.
+            <img
+              src={play.photo_url}
+              alt={t("posterAlt", { title: title.text ?? "" })}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm text-gray-600">
+              {t("noPoster")}
+            </div>
+          )}
         </div>
-        <div className="mt-3 flex items-center gap-2 text-sm text-gray-400">
-          <StarRating value={play.rating.average ?? 0} readOnly starSize={18} />
-          <span>
-            {play.rating.average !== null
-              ? `${play.rating.average.toFixed(1)} (${play.rating.count})`
-              : t("unrated")}
-          </span>
+        <div className="min-w-0 flex-1">
+          <h1 className="font-serif text-4xl font-bold text-white">
+            {title.text}
+            {title.isFallback && <LanguageFallbackLabel lang={title.lang} />}
+          </h1>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-gray-400">
+            <Badge variant="gold">{play.genre}</Badge>
+            <RegionTag region={regionOf(play.origin_country)} />
+            <span>{play.origin_country}</span>
+            {play.premiere_year && <span>· {t("premiered", { year: play.premiere_year })}</span>}
+          </div>
+          <div className="mt-3 flex items-center gap-2 text-sm text-gray-400">
+            <StarRating value={play.rating.average ?? 0} readOnly starSize={18} />
+            <span>
+              {play.rating.average !== null
+                ? `${play.rating.average.toFixed(1)} (${play.rating.count})`
+                : t("unrated")}
+            </span>
+          </div>
         </div>
       </header>
+
+      <PlayManager
+        play={{
+          id: play.id,
+          title_es: play.title_es,
+          title_en: play.title_en,
+          synopsis_es: play.synopsis_es,
+          synopsis_en: play.synopsis_en,
+          genre: play.genre,
+          origin_country: play.origin_country,
+          premiere_year: play.premiere_year,
+          hasPoster: Boolean(play.photo_url),
+        }}
+      />
 
       <section className="mt-10">
         <h2 className="mb-3 font-serif text-2xl font-semibold text-white">{tp("synopsis")}</h2>
@@ -75,17 +100,7 @@ export default async function PlayPage({
       </section>
 
       <section className="mt-10">
-        <h2 className="mb-3 font-serif text-2xl font-semibold text-white">{t("photos")}</h2>
-        {/* Production photos arrive with the storage work (task 39). */}
-        <div className="rounded-lg border border-dashed border-palco-border p-8 text-center text-sm text-gray-500">
-          {t("noPhotos")}
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="mb-4 font-serif text-2xl font-semibold text-white">
-          {tp("productions")}
-        </h2>
+        <h2 className="mb-4 font-serif text-2xl font-semibold text-white">{tp("productions")}</h2>
         {play.productions.length === 0 ? (
           <p className="text-sm text-gray-400">{tp("noProductions")}</p>
         ) : (

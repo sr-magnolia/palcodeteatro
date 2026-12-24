@@ -1,7 +1,7 @@
 /**
  * S3 storage helpers (AWS SDK v3).
  *
- * - Production photos: private objects in BUCKET_NAME, read through
+ * - Production photos and play posters: private objects in BUCKET_NAME, read through
  *   short-lived pre-signed URLs.
  * - Generated share cards: public objects under `cards/` (see `uploadCard`
  *   in ./cards.ts); `publicCardUrl` builds their URL.
@@ -52,27 +52,47 @@ export function productionPhotoKey(productionId: number, ext: string): string {
   return `productions/${productionId}/${Date.now()}-${randomUUID().slice(0, 8)}.${ext}`;
 }
 
-/** Uploads a validated production photo to the private media bucket; returns its key. */
-export async function uploadProductionPhoto(
-  productionId: number,
+export function playPhotoKey(playId: number, ext: string): string {
+  return `plays/${playId}/${Date.now()}-${randomUUID().slice(0, 8)}.${ext}`;
+}
+
+async function putImage(
+  key: (ext: string) => string,
   bytes: Uint8Array,
   contentType: string,
 ): Promise<string> {
   const { ext } = validatePhoto(bytes, contentType);
   const { bucket, region } = mediaConfig();
-  const key = productionPhotoKey(productionId, ext);
+  const objectKey = key(ext);
   await s3(region).send(
     new PutObjectCommand({
       Bucket: bucket,
-      Key: key,
+      Key: objectKey,
       Body: bytes,
       ContentType: contentType,
       CacheControl: "private, max-age=31536000, immutable",
     }),
   );
-  return key;
+  return objectKey;
 }
 
+/** Uploads a validated production photo to the private media bucket; returns its key. */
+export function uploadProductionPhoto(
+  productionId: number,
+  bytes: Uint8Array,
+  contentType: string,
+): Promise<string> {
+  return putImage((ext) => productionPhotoKey(productionId, ext), bytes, contentType);
+}
+
+/** Uploads a validated play poster to the private media bucket; returns its key. */
+export function uploadPlayPhoto(
+  playId: number,
+  bytes: Uint8Array,
+  contentType: string,
+): Promise<string> {
+  return putImage((ext) => playPhotoKey(playId, ext), bytes, contentType);
+}
 export async function deleteMediaObject(key: string): Promise<void> {
   const { bucket, region } = mediaConfig();
   await s3(region).send(new DeleteObjectCommand({ Bucket: bucket, Key: key }));
